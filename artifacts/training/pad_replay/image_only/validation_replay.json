@@ -1,0 +1,5025 @@
+{
+  "mode": "image_only",
+  "seed": 42,
+  "epochs": 30,
+  "samples": [
+    {
+      "img_id": "PAT_101_1041_898.png",
+      "label": "BCC",
+      "prompt": "This is a 59-year-old male with a 20.0mm, elevated, itchy and painful and bleeding, growing lesion on the neck and smoking history and alcohol consumption and Fitzpatrick skin type 2."
+    },
+    {
+      "img_id": "PAT_1063_270_593.png",
+      "label": "ACK",
+      "prompt": "This is a 65-year-old elderly patient with a itchy lesion on the arm."
+    },
+    {
+      "img_id": "PAT_1064_273_980.png",
+      "label": "ACK",
+      "prompt": "This is a 44-year-old adult with a itchy lesion on the forearm."
+    },
+    {
+      "img_id": "PAT_1066_281_99.png",
+      "label": "ACK",
+      "prompt": "This is a 47-year-old adult with a itchy lesion on the forearm."
+    },
+    {
+      "img_id": "PAT_106_158_249.png",
+      "label": "BCC",
+      "prompt": "This is a 71-year-old elderly female patient with a 15.0mm, itchy and painful and bleeding, growing lesion on the forearm and family history of skin cancer and family history of cancer and Fitzpatrick skin type 1."
+    },
+    {
+      "img_id": "PAT_106_158_270.png",
+      "label": "BCC",
+      "prompt": "This is a 71-year-old elderly female patient with a 15.0mm, itchy and painful and bleeding, growing lesion on the forearm and family history of skin cancer and family history of cancer and Fitzpatrick skin type 1."
+    },
+    {
+      "img_id": "PAT_1102_408_613.png",
+      "label": "ACK",
+      "prompt": "This is a 57-year-old adult with a itchy lesion on the face."
+    },
+    {
+      "img_id": "PAT_1136_517_92.png",
+      "label": "NEV",
+      "prompt": "This is a 40-year-old adult with a elevated, growing lesion on the chest."
+    },
+    {
+      "img_id": "PAT_114_173_213.png",
+      "label": "BCC",
+      "prompt": "This is a 82-year-old elderly male patient with a 22.0mm, elevated, itchy and painful and bleeding lesion on the face."
+    },
+    {
+      "img_id": "PAT_1180_651_559.png",
+      "label": "NEV",
+      "prompt": "This is a 56-year-old adult with a elevated lesion on the back."
+    },
+    {
+      "img_id": "PAT_1269_936_965.png",
+      "label": "SEK",
+      "prompt": "This is a 72-year-old elderly patient with a elevated lesion on the chest."
+    },
+    {
+      "img_id": "PAT_1273_953_510.png",
+      "label": "NEV",
+      "prompt": "This is a 32-year-old adult with a elevated, growing lesion on the back."
+    },
+    {
+      "img_id": "PAT_1286_999_824.png",
+      "label": "SEK",
+      "prompt": "This is a 73-year-old elderly patient with a elevated lesion on the face."
+    },
+    {
+      "img_id": "PAT_1306_1086_124.png",
+      "label": "SEK",
+      "prompt": "This is a 52-year-old adult with a elevated lesion on the back."
+    },
+    {
+      "img_id": "PAT_1306_1086_762.png",
+      "label": "SEK",
+      "prompt": "This is a 52-year-old adult with a elevated lesion on the back."
+    },
+    {
+      "img_id": "PAT_1331_1173_380.png",
+      "label": "NEV",
+      "prompt": "This is a 31-year-old adult with a elevated, growing lesion on the back."
+    },
+    {
+      "img_id": "PAT_20_30_44.png",
+      "label": "SCC",
+      "prompt": "This is a 66-year-old elderly female patient with a 6.0mm, elevated, itchy lesion on the forearm and family history of skin cancer and Fitzpatrick skin type 2."
+    },
+    {
+      "img_id": "PAT_216_331_678.png",
+      "label": "SCC",
+      "prompt": "This is a 71-year-old elderly male patient with a 10.0mm lesion on the forearm."
+    },
+    {
+      "img_id": "PAT_220_338_339.png",
+      "label": "SCC",
+      "prompt": "This is a 67-year-old elderly female patient with a 17.0mm, elevated, itchy and painful and bleeding, growing lesion on the lip and family history of skin cancer and Fitzpatrick skin type 2."
+    },
+    {
+      "img_id": "PAT_271_418_92.png",
+      "label": "SCC",
+      "prompt": "This is a 79-year-old elderly female patient with a 12.0mm, elevated, itchy and painful lesion on the chest and family history of cancer and Fitzpatrick skin type 2."
+    },
+    {
+      "img_id": "PAT_611_1158_156.png",
+      "label": "MEL",
+      "prompt": "This is a 68-year-old elderly female patient with a 6.0mm, growing lesion on the thigh and family history of cancer and Fitzpatrick skin type 2."
+    },
+    {
+      "img_id": "PAT_746_1407_708.png",
+      "label": "MEL",
+      "prompt": "This is a 71-year-old elderly female patient with a 20.0mm, elevated, itchy, growing and changing lesion on the back and family history of skin cancer and family history of cancer and Fitzpatrick skin type 3."
+    },
+    {
+      "img_id": "PAT_884_1683_538.png",
+      "label": "MEL",
+      "prompt": "This is a 50-year-old male with a 25.0mm, changing lesion on the back."
+    },
+    {
+      "img_id": "PAT_995_1867_165.png",
+      "label": "MEL",
+      "prompt": "This is a 49-year-old female with a 23.0mm, elevated, growing and changing lesion on the thigh and Fitzpatrick skin type 2."
+    }
+  ],
+  "frames": [
+    {
+      "epoch": 0,
+      "train_loss": null,
+      "val_loss": 1.7953804347826088,
+      "val_accuracy": 0.15217391304347827,
+      "val_macro_f1": 0.09062712516553921,
+      "validation_matrix": [
+        [
+          0,
+          5,
+          0,
+          0,
+          3,
+          17
+        ],
+        [
+          0,
+          21,
+          0,
+          0,
+          55,
+          8
+        ],
+        [
+          0,
+          15,
+          0,
+          1,
+          42,
+          15
+        ],
+        [
+          0,
+          7,
+          0,
+          0,
+          3,
+          14
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          12,
+          3
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "elapsed_seconds": 0,
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.1751217246055603
+        },
+        {
+          "label": "MEL",
+          "score": 0.17553728818893433
+        },
+        {
+          "label": "MEL",
+          "score": 0.18040572106838226
+        },
+        {
+          "label": "SCC",
+          "score": 0.1738610565662384
+        },
+        {
+          "label": "SCC",
+          "score": 0.17475569248199463
+        },
+        {
+          "label": "SCC",
+          "score": 0.17440085113048553
+        },
+        {
+          "label": "MEL",
+          "score": 0.1738959103822708
+        },
+        {
+          "label": "MEL",
+          "score": 0.17477849125862122
+        },
+        {
+          "label": "SCC",
+          "score": 0.1778351366519928
+        },
+        {
+          "label": "MEL",
+          "score": 0.17878581583499908
+        },
+        {
+          "label": "SCC",
+          "score": 0.1751510202884674
+        },
+        {
+          "label": "MEL",
+          "score": 0.17279525101184845
+        },
+        {
+          "label": "MEL",
+          "score": 0.1772955358028412
+        },
+        {
+          "label": "BCC",
+          "score": 0.17851877212524414
+        },
+        {
+          "label": "BCC",
+          "score": 0.18052886426448822
+        },
+        {
+          "label": "BCC",
+          "score": 0.17515361309051514
+        },
+        {
+          "label": "BCC",
+          "score": 0.1734481304883957
+        },
+        {
+          "label": "SCC",
+          "score": 0.17692211270332336
+        },
+        {
+          "label": "SCC",
+          "score": 0.1796802431344986
+        },
+        {
+          "label": "MEL",
+          "score": 0.17900243401527405
+        },
+        {
+          "label": "MEL",
+          "score": 0.17719212174415588
+        },
+        {
+          "label": "BCC",
+          "score": 0.17781037092208862
+        },
+        {
+          "label": "BCC",
+          "score": 0.18326759338378906
+        },
+        {
+          "label": "BCC",
+          "score": 0.17767634987831116
+        }
+      ]
+    },
+    {
+      "epoch": 1,
+      "train_loss": 1.2558026230126096,
+      "val_loss": 0.7847465173057888,
+      "val_accuracy": 0.7565217391304347,
+      "val_balanced_accuracy": 0.6873004142777034,
+      "val_macro_f1": 0.6875991793217091,
+      "learning_rate": 0.0001,
+      "elapsed_seconds": 109.83025805500802,
+      "validation_matrix": [
+        [
+          19,
+          2,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          1,
+          73,
+          9,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          56,
+          4,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          21,
+          0,
+          0
+        ],
+        [
+          1,
+          10,
+          7,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          4
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.8632219433784485
+        },
+        {
+          "label": "ACK",
+          "score": 0.6564603447914124
+        },
+        {
+          "label": "ACK",
+          "score": 0.6285558938980103
+        },
+        {
+          "label": "BCC",
+          "score": 0.29295504093170166
+        },
+        {
+          "label": "BCC",
+          "score": 0.5056052803993225
+        },
+        {
+          "label": "BCC",
+          "score": 0.6000524759292603
+        },
+        {
+          "label": "ACK",
+          "score": 0.3836498260498047
+        },
+        {
+          "label": "SEK",
+          "score": 0.371117502450943
+        },
+        {
+          "label": "BCC",
+          "score": 0.8204918503761292
+        },
+        {
+          "label": "NEV",
+          "score": 0.5067300796508789
+        },
+        {
+          "label": "SEK",
+          "score": 0.43732526898384094
+        },
+        {
+          "label": "NEV",
+          "score": 0.6773083209991455
+        },
+        {
+          "label": "SEK",
+          "score": 0.677222728729248
+        },
+        {
+          "label": "SEK",
+          "score": 0.7908571362495422
+        },
+        {
+          "label": "SEK",
+          "score": 0.8754528760910034
+        },
+        {
+          "label": "NEV",
+          "score": 0.8016970157623291
+        },
+        {
+          "label": "SCC",
+          "score": 0.22529835999011993
+        },
+        {
+          "label": "BCC",
+          "score": 0.7061281204223633
+        },
+        {
+          "label": "BCC",
+          "score": 0.5144210457801819
+        },
+        {
+          "label": "BCC",
+          "score": 0.5312888026237488
+        },
+        {
+          "label": "MEL",
+          "score": 0.3824440836906433
+        },
+        {
+          "label": "SEK",
+          "score": 0.3784310519695282
+        },
+        {
+          "label": "MEL",
+          "score": 0.46937820315361023
+        },
+        {
+          "label": "MEL",
+          "score": 0.5476535558700562
+        }
+      ]
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.9024828860634252,
+      "val_loss": 0.6709000297214673,
+      "val_accuracy": 0.7695652173913043,
+      "val_balanced_accuracy": 0.6988322690287362,
+      "val_macro_f1": 0.7019932602055506,
+      "learning_rate": 9.972609476841367e-05,
+      "elapsed_seconds": 124.45020505099092,
+      "validation_matrix": [
+        [
+          20,
+          2,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          72,
+          10,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          59,
+          2,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          21,
+          0,
+          0
+        ],
+        [
+          1,
+          10,
+          7,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          4
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9136156439781189
+        },
+        {
+          "label": "ACK",
+          "score": 0.8155596256256104
+        },
+        {
+          "label": "ACK",
+          "score": 0.7981482148170471
+        },
+        {
+          "label": "ACK",
+          "score": 0.4955269992351532
+        },
+        {
+          "label": "BCC",
+          "score": 0.5932303071022034
+        },
+        {
+          "label": "BCC",
+          "score": 0.6891247630119324
+        },
+        {
+          "label": "ACK",
+          "score": 0.6181117296218872
+        },
+        {
+          "label": "NEV",
+          "score": 0.37146031856536865
+        },
+        {
+          "label": "BCC",
+          "score": 0.886370062828064
+        },
+        {
+          "label": "NEV",
+          "score": 0.5886251926422119
+        },
+        {
+          "label": "SEK",
+          "score": 0.4400905966758728
+        },
+        {
+          "label": "NEV",
+          "score": 0.8645833730697632
+        },
+        {
+          "label": "SEK",
+          "score": 0.8007116317749023
+        },
+        {
+          "label": "SEK",
+          "score": 0.9056602120399475
+        },
+        {
+          "label": "SEK",
+          "score": 0.9585168957710266
+        },
+        {
+          "label": "NEV",
+          "score": 0.9277087450027466
+        },
+        {
+          "label": "SCC",
+          "score": 0.27500981092453003
+        },
+        {
+          "label": "BCC",
+          "score": 0.7681660652160645
+        },
+        {
+          "label": "BCC",
+          "score": 0.5701156258583069
+        },
+        {
+          "label": "BCC",
+          "score": 0.5582970380783081
+        },
+        {
+          "label": "MEL",
+          "score": 0.4783417880535126
+        },
+        {
+          "label": "SEK",
+          "score": 0.42972832918167114
+        },
+        {
+          "label": "MEL",
+          "score": 0.6478726267814636
+        },
+        {
+          "label": "MEL",
+          "score": 0.6885685324668884
+        }
+      ]
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.8059129547654537,
+      "val_loss": 0.6310650369395381,
+      "val_accuracy": 0.7782608695652173,
+      "val_balanced_accuracy": 0.7189361817786475,
+      "val_macro_f1": 0.7022036367289531,
+      "learning_rate": 9.890738003669029e-05,
+      "elapsed_seconds": 138.39271157601615,
+      "validation_matrix": [
+        [
+          20,
+          2,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          71,
+          11,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          64,
+          1,
+          0,
+          0
+        ],
+        [
+          3,
+          1,
+          1,
+          19,
+          0,
+          0
+        ],
+        [
+          1,
+          9,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9302648901939392
+        },
+        {
+          "label": "ACK",
+          "score": 0.8989153504371643
+        },
+        {
+          "label": "ACK",
+          "score": 0.8754615783691406
+        },
+        {
+          "label": "ACK",
+          "score": 0.6516040563583374
+        },
+        {
+          "label": "BCC",
+          "score": 0.5450910329818726
+        },
+        {
+          "label": "BCC",
+          "score": 0.616793155670166
+        },
+        {
+          "label": "ACK",
+          "score": 0.7273954749107361
+        },
+        {
+          "label": "NEV",
+          "score": 0.39714211225509644
+        },
+        {
+          "label": "BCC",
+          "score": 0.8766465187072754
+        },
+        {
+          "label": "NEV",
+          "score": 0.632889986038208
+        },
+        {
+          "label": "SEK",
+          "score": 0.3306627869606018
+        },
+        {
+          "label": "NEV",
+          "score": 0.9053065776824951
+        },
+        {
+          "label": "SEK",
+          "score": 0.756873369216919
+        },
+        {
+          "label": "SEK",
+          "score": 0.8705412745475769
+        },
+        {
+          "label": "SEK",
+          "score": 0.9498192667961121
+        },
+        {
+          "label": "NEV",
+          "score": 0.9516274929046631
+        },
+        {
+          "label": "ACK",
+          "score": 0.35899150371551514
+        },
+        {
+          "label": "BCC",
+          "score": 0.6924009323120117
+        },
+        {
+          "label": "BCC",
+          "score": 0.4800770878791809
+        },
+        {
+          "label": "BCC",
+          "score": 0.42904040217399597
+        },
+        {
+          "label": "MEL",
+          "score": 0.7616495490074158
+        },
+        {
+          "label": "MEL",
+          "score": 0.7252944707870483
+        },
+        {
+          "label": "MEL",
+          "score": 0.874054491519928
+        },
+        {
+          "label": "MEL",
+          "score": 0.8736127018928528
+        }
+      ]
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.7782909995631168,
+      "val_loss": 0.6057853372200676,
+      "val_accuracy": 0.7869565217391304,
+      "val_balanced_accuracy": 0.7423709101520926,
+      "val_macro_f1": 0.7466994393201306,
+      "learning_rate": 9.755282581475769e-05,
+      "elapsed_seconds": 152.649742693,
+      "validation_matrix": [
+        [
+          20,
+          2,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          73,
+          9,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          61,
+          2,
+          1,
+          0
+        ],
+        [
+          3,
+          1,
+          1,
+          19,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          8,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9255444407463074
+        },
+        {
+          "label": "ACK",
+          "score": 0.9065529108047485
+        },
+        {
+          "label": "ACK",
+          "score": 0.8959975838661194
+        },
+        {
+          "label": "ACK",
+          "score": 0.7529476881027222
+        },
+        {
+          "label": "BCC",
+          "score": 0.6263532638549805
+        },
+        {
+          "label": "BCC",
+          "score": 0.6826778054237366
+        },
+        {
+          "label": "ACK",
+          "score": 0.7982725501060486
+        },
+        {
+          "label": "NEV",
+          "score": 0.39525458216667175
+        },
+        {
+          "label": "BCC",
+          "score": 0.9032970666885376
+        },
+        {
+          "label": "NEV",
+          "score": 0.6210665106773376
+        },
+        {
+          "label": "SEK",
+          "score": 0.35064932703971863
+        },
+        {
+          "label": "NEV",
+          "score": 0.9289437532424927
+        },
+        {
+          "label": "SEK",
+          "score": 0.8119924068450928
+        },
+        {
+          "label": "SEK",
+          "score": 0.9109417200088501
+        },
+        {
+          "label": "SEK",
+          "score": 0.9688584208488464
+        },
+        {
+          "label": "NEV",
+          "score": 0.9688165783882141
+        },
+        {
+          "label": "SCC",
+          "score": 0.3329004645347595
+        },
+        {
+          "label": "BCC",
+          "score": 0.8152914047241211
+        },
+        {
+          "label": "BCC",
+          "score": 0.46799007058143616
+        },
+        {
+          "label": "SCC",
+          "score": 0.4416801333427429
+        },
+        {
+          "label": "MEL",
+          "score": 0.8159863352775574
+        },
+        {
+          "label": "MEL",
+          "score": 0.768387496471405
+        },
+        {
+          "label": "MEL",
+          "score": 0.9009454846382141
+        },
+        {
+          "label": "MEL",
+          "score": 0.919037938117981
+        }
+      ]
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.7465945795962685,
+      "val_loss": 0.5982910166616026,
+      "val_accuracy": 0.7782608695652173,
+      "val_balanced_accuracy": 0.7183382257012395,
+      "val_macro_f1": 0.7028760431649678,
+      "learning_rate": 9.567727288213003e-05,
+      "elapsed_seconds": 166.4037097739929,
+      "validation_matrix": [
+        [
+          20,
+          2,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          73,
+          9,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          62,
+          2,
+          1,
+          0
+        ],
+        [
+          3,
+          1,
+          1,
+          19,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9395278096199036
+        },
+        {
+          "label": "ACK",
+          "score": 0.9242545962333679
+        },
+        {
+          "label": "ACK",
+          "score": 0.8880173563957214
+        },
+        {
+          "label": "ACK",
+          "score": 0.76288902759552
+        },
+        {
+          "label": "BCC",
+          "score": 0.6204278469085693
+        },
+        {
+          "label": "BCC",
+          "score": 0.6626606583595276
+        },
+        {
+          "label": "ACK",
+          "score": 0.7924376726150513
+        },
+        {
+          "label": "NEV",
+          "score": 0.4321974813938141
+        },
+        {
+          "label": "BCC",
+          "score": 0.9056221842765808
+        },
+        {
+          "label": "NEV",
+          "score": 0.5735231637954712
+        },
+        {
+          "label": "SEK",
+          "score": 0.31241345405578613
+        },
+        {
+          "label": "NEV",
+          "score": 0.9479792714118958
+        },
+        {
+          "label": "SEK",
+          "score": 0.843040943145752
+        },
+        {
+          "label": "SEK",
+          "score": 0.9410589337348938
+        },
+        {
+          "label": "SEK",
+          "score": 0.9778298735618591
+        },
+        {
+          "label": "NEV",
+          "score": 0.9762477278709412
+        },
+        {
+          "label": "ACK",
+          "score": 0.3613586127758026
+        },
+        {
+          "label": "BCC",
+          "score": 0.7758967876434326
+        },
+        {
+          "label": "BCC",
+          "score": 0.49659037590026855
+        },
+        {
+          "label": "BCC",
+          "score": 0.48161542415618896
+        },
+        {
+          "label": "MEL",
+          "score": 0.7718765735626221
+        },
+        {
+          "label": "MEL",
+          "score": 0.7053786516189575
+        },
+        {
+          "label": "MEL",
+          "score": 0.8785997629165649
+        },
+        {
+          "label": "MEL",
+          "score": 0.9029505252838135
+        }
+      ]
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.731654920076069,
+      "val_loss": 0.5890762992527174,
+      "val_accuracy": 0.7695652173913043,
+      "val_balanced_accuracy": 0.7134942378777995,
+      "val_macro_f1": 0.6904281949934123,
+      "learning_rate": 9.330127018922194e-05,
+      "elapsed_seconds": 180.26644198200665,
+      "validation_matrix": [
+        [
+          21,
+          2,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          73,
+          9,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          11,
+          60,
+          1,
+          1,
+          0
+        ],
+        [
+          3,
+          2,
+          1,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          7,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9490378499031067
+        },
+        {
+          "label": "ACK",
+          "score": 0.9401413798332214
+        },
+        {
+          "label": "ACK",
+          "score": 0.9003819227218628
+        },
+        {
+          "label": "ACK",
+          "score": 0.8286072015762329
+        },
+        {
+          "label": "BCC",
+          "score": 0.7111502885818481
+        },
+        {
+          "label": "BCC",
+          "score": 0.7518298625946045
+        },
+        {
+          "label": "ACK",
+          "score": 0.829038679599762
+        },
+        {
+          "label": "NEV",
+          "score": 0.37113648653030396
+        },
+        {
+          "label": "BCC",
+          "score": 0.927697479724884
+        },
+        {
+          "label": "NEV",
+          "score": 0.7210213541984558
+        },
+        {
+          "label": "BCC",
+          "score": 0.3236526846885681
+        },
+        {
+          "label": "NEV",
+          "score": 0.9347519278526306
+        },
+        {
+          "label": "SEK",
+          "score": 0.7542800307273865
+        },
+        {
+          "label": "SEK",
+          "score": 0.8834449052810669
+        },
+        {
+          "label": "SEK",
+          "score": 0.956810474395752
+        },
+        {
+          "label": "NEV",
+          "score": 0.9843630194664001
+        },
+        {
+          "label": "BCC",
+          "score": 0.35644105076789856
+        },
+        {
+          "label": "BCC",
+          "score": 0.8475017547607422
+        },
+        {
+          "label": "BCC",
+          "score": 0.5962185859680176
+        },
+        {
+          "label": "BCC",
+          "score": 0.5449399352073669
+        },
+        {
+          "label": "MEL",
+          "score": 0.846588134765625
+        },
+        {
+          "label": "MEL",
+          "score": 0.8279714584350586
+        },
+        {
+          "label": "MEL",
+          "score": 0.920153796672821
+        },
+        {
+          "label": "MEL",
+          "score": 0.9387444257736206
+        }
+      ]
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.693259456701446,
+      "val_loss": 0.5783319877541584,
+      "val_accuracy": 0.782608695652174,
+      "val_balanced_accuracy": 0.7209203087627745,
+      "val_macro_f1": 0.7068294870690893,
+      "learning_rate": 9.045084971874738e-05,
+      "elapsed_seconds": 193.67736773600336,
+      "validation_matrix": [
+        [
+          20,
+          2,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          72,
+          10,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          64,
+          1,
+          1,
+          0
+        ],
+        [
+          3,
+          1,
+          1,
+          19,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9519172310829163
+        },
+        {
+          "label": "ACK",
+          "score": 0.9570301175117493
+        },
+        {
+          "label": "ACK",
+          "score": 0.9049290418624878
+        },
+        {
+          "label": "ACK",
+          "score": 0.8811525106430054
+        },
+        {
+          "label": "BCC",
+          "score": 0.6897834539413452
+        },
+        {
+          "label": "BCC",
+          "score": 0.7282178401947021
+        },
+        {
+          "label": "ACK",
+          "score": 0.8604620099067688
+        },
+        {
+          "label": "NEV",
+          "score": 0.3572521507740021
+        },
+        {
+          "label": "BCC",
+          "score": 0.9310385584831238
+        },
+        {
+          "label": "NEV",
+          "score": 0.5726763010025024
+        },
+        {
+          "label": "SEK",
+          "score": 0.2859194278717041
+        },
+        {
+          "label": "NEV",
+          "score": 0.9561101198196411
+        },
+        {
+          "label": "SEK",
+          "score": 0.9088029861450195
+        },
+        {
+          "label": "SEK",
+          "score": 0.9668271541595459
+        },
+        {
+          "label": "SEK",
+          "score": 0.9855360388755798
+        },
+        {
+          "label": "NEV",
+          "score": 0.9740675091743469
+        },
+        {
+          "label": "ACK",
+          "score": 0.3957260847091675
+        },
+        {
+          "label": "BCC",
+          "score": 0.825874924659729
+        },
+        {
+          "label": "BCC",
+          "score": 0.5041921138763428
+        },
+        {
+          "label": "BCC",
+          "score": 0.42715227603912354
+        },
+        {
+          "label": "MEL",
+          "score": 0.8722802996635437
+        },
+        {
+          "label": "MEL",
+          "score": 0.8247271776199341
+        },
+        {
+          "label": "MEL",
+          "score": 0.9367345571517944
+        },
+        {
+          "label": "MEL",
+          "score": 0.9440682530403137
+        }
+      ]
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.6748882427550199,
+      "val_loss": 0.5587291541306869,
+      "val_accuracy": 0.7913043478260869,
+      "val_balanced_accuracy": 0.7446752154358499,
+      "val_macro_f1": 0.7382083757894334,
+      "learning_rate": 8.715724127386972e-05,
+      "elapsed_seconds": 208.18179582300945,
+      "validation_matrix": [
+        [
+          21,
+          2,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          72,
+          10,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          63,
+          1,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          1,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          8,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9611759185791016
+        },
+        {
+          "label": "ACK",
+          "score": 0.9392210841178894
+        },
+        {
+          "label": "ACK",
+          "score": 0.8981549143791199
+        },
+        {
+          "label": "ACK",
+          "score": 0.8823372721672058
+        },
+        {
+          "label": "BCC",
+          "score": 0.674526572227478
+        },
+        {
+          "label": "BCC",
+          "score": 0.7161833047866821
+        },
+        {
+          "label": "ACK",
+          "score": 0.8513592481613159
+        },
+        {
+          "label": "NEV",
+          "score": 0.4648423492908478
+        },
+        {
+          "label": "BCC",
+          "score": 0.9328601956367493
+        },
+        {
+          "label": "NEV",
+          "score": 0.7410711050033569
+        },
+        {
+          "label": "NEV",
+          "score": 0.37681958079338074
+        },
+        {
+          "label": "NEV",
+          "score": 0.9778901934623718
+        },
+        {
+          "label": "SEK",
+          "score": 0.85858553647995
+        },
+        {
+          "label": "SEK",
+          "score": 0.9388284683227539
+        },
+        {
+          "label": "SEK",
+          "score": 0.9800319671630859
+        },
+        {
+          "label": "NEV",
+          "score": 0.9891675710678101
+        },
+        {
+          "label": "SCC",
+          "score": 0.34450438618659973
+        },
+        {
+          "label": "BCC",
+          "score": 0.8240315914154053
+        },
+        {
+          "label": "BCC",
+          "score": 0.4775468409061432
+        },
+        {
+          "label": "SCC",
+          "score": 0.4844954311847687
+        },
+        {
+          "label": "MEL",
+          "score": 0.9152448177337646
+        },
+        {
+          "label": "MEL",
+          "score": 0.8832635879516602
+        },
+        {
+          "label": "MEL",
+          "score": 0.9592328071594238
+        },
+        {
+          "label": "MEL",
+          "score": 0.9641256928443909
+        }
+      ]
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.6831610662895337,
+      "val_loss": 0.5553855564283288,
+      "val_accuracy": 0.7956521739130434,
+      "val_balanced_accuracy": 0.7398715395795424,
+      "val_macro_f1": 0.7285163018314557,
+      "learning_rate": 8.345653031794292e-05,
+      "elapsed_seconds": 223.7565537180053,
+      "validation_matrix": [
+        [
+          21,
+          2,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          74,
+          8,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          63,
+          1,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          1,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          11,
+          6,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9651937484741211
+        },
+        {
+          "label": "ACK",
+          "score": 0.950086236000061
+        },
+        {
+          "label": "ACK",
+          "score": 0.907255232334137
+        },
+        {
+          "label": "ACK",
+          "score": 0.8938113451004028
+        },
+        {
+          "label": "BCC",
+          "score": 0.7160699963569641
+        },
+        {
+          "label": "BCC",
+          "score": 0.7475478053092957
+        },
+        {
+          "label": "ACK",
+          "score": 0.840942919254303
+        },
+        {
+          "label": "NEV",
+          "score": 0.4006800055503845
+        },
+        {
+          "label": "BCC",
+          "score": 0.9492127895355225
+        },
+        {
+          "label": "NEV",
+          "score": 0.7910730242729187
+        },
+        {
+          "label": "NEV",
+          "score": 0.3266119658946991
+        },
+        {
+          "label": "NEV",
+          "score": 0.9739904999732971
+        },
+        {
+          "label": "SEK",
+          "score": 0.8452886343002319
+        },
+        {
+          "label": "SEK",
+          "score": 0.9466967582702637
+        },
+        {
+          "label": "SEK",
+          "score": 0.9811505079269409
+        },
+        {
+          "label": "NEV",
+          "score": 0.9909207820892334
+        },
+        {
+          "label": "SCC",
+          "score": 0.34928977489471436
+        },
+        {
+          "label": "BCC",
+          "score": 0.8413224816322327
+        },
+        {
+          "label": "BCC",
+          "score": 0.5041505098342896
+        },
+        {
+          "label": "SCC",
+          "score": 0.46856245398521423
+        },
+        {
+          "label": "MEL",
+          "score": 0.9278109669685364
+        },
+        {
+          "label": "MEL",
+          "score": 0.8983017206192017
+        },
+        {
+          "label": "MEL",
+          "score": 0.9668907523155212
+        },
+        {
+          "label": "MEL",
+          "score": 0.9693571329116821
+        }
+      ]
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.6825496439348188,
+      "val_loss": 0.5507698390794837,
+      "val_accuracy": 0.7956521739130434,
+      "val_balanced_accuracy": 0.7469583204586808,
+      "val_macro_f1": 0.7404734225706092,
+      "learning_rate": 7.938926261462366e-05,
+      "elapsed_seconds": 238.247918226989,
+      "validation_matrix": [
+        [
+          21,
+          2,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          72,
+          10,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          64,
+          1,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          1,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          6,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9628210067749023
+        },
+        {
+          "label": "ACK",
+          "score": 0.9507282376289368
+        },
+        {
+          "label": "ACK",
+          "score": 0.9041966795921326
+        },
+        {
+          "label": "ACK",
+          "score": 0.898601233959198
+        },
+        {
+          "label": "BCC",
+          "score": 0.6994476318359375
+        },
+        {
+          "label": "BCC",
+          "score": 0.7211868762969971
+        },
+        {
+          "label": "ACK",
+          "score": 0.8530480861663818
+        },
+        {
+          "label": "NEV",
+          "score": 0.40065819025039673
+        },
+        {
+          "label": "BCC",
+          "score": 0.9384576082229614
+        },
+        {
+          "label": "NEV",
+          "score": 0.648117184638977
+        },
+        {
+          "label": "NEV",
+          "score": 0.3184047341346741
+        },
+        {
+          "label": "NEV",
+          "score": 0.9622042179107666
+        },
+        {
+          "label": "SEK",
+          "score": 0.858666181564331
+        },
+        {
+          "label": "SEK",
+          "score": 0.9625893235206604
+        },
+        {
+          "label": "SEK",
+          "score": 0.9850906133651733
+        },
+        {
+          "label": "NEV",
+          "score": 0.9852981567382812
+        },
+        {
+          "label": "SCC",
+          "score": 0.3551101088523865
+        },
+        {
+          "label": "BCC",
+          "score": 0.8302568197250366
+        },
+        {
+          "label": "BCC",
+          "score": 0.5145970582962036
+        },
+        {
+          "label": "SCC",
+          "score": 0.47997337579727173
+        },
+        {
+          "label": "MEL",
+          "score": 0.9109940528869629
+        },
+        {
+          "label": "MEL",
+          "score": 0.8714258074760437
+        },
+        {
+          "label": "MEL",
+          "score": 0.9589716196060181
+        },
+        {
+          "label": "MEL",
+          "score": 0.9641637206077576
+        }
+      ]
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.6488144774185983,
+      "val_loss": 0.5577592269234035,
+      "val_accuracy": 0.8,
+      "val_balanced_accuracy": 0.7424536226410776,
+      "val_macro_f1": 0.7307227373982165,
+      "learning_rate": 7.500000000000001e-05,
+      "elapsed_seconds": 252.64153399399947,
+      "validation_matrix": [
+        [
+          21,
+          2,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          73,
+          9,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          65,
+          1,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          1,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          5,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9554848074913025
+        },
+        {
+          "label": "ACK",
+          "score": 0.9572944045066833
+        },
+        {
+          "label": "ACK",
+          "score": 0.9180282354354858
+        },
+        {
+          "label": "ACK",
+          "score": 0.9166694283485413
+        },
+        {
+          "label": "BCC",
+          "score": 0.6227865815162659
+        },
+        {
+          "label": "BCC",
+          "score": 0.6435114145278931
+        },
+        {
+          "label": "ACK",
+          "score": 0.8915508985519409
+        },
+        {
+          "label": "NEV",
+          "score": 0.4338952600955963
+        },
+        {
+          "label": "BCC",
+          "score": 0.9355085492134094
+        },
+        {
+          "label": "NEV",
+          "score": 0.693884015083313
+        },
+        {
+          "label": "NEV",
+          "score": 0.3430609107017517
+        },
+        {
+          "label": "NEV",
+          "score": 0.9694159030914307
+        },
+        {
+          "label": "SEK",
+          "score": 0.8245790004730225
+        },
+        {
+          "label": "SEK",
+          "score": 0.924778163433075
+        },
+        {
+          "label": "SEK",
+          "score": 0.9769163727760315
+        },
+        {
+          "label": "NEV",
+          "score": 0.9874204993247986
+        },
+        {
+          "label": "SCC",
+          "score": 0.3578144311904907
+        },
+        {
+          "label": "BCC",
+          "score": 0.8025460839271545
+        },
+        {
+          "label": "BCC",
+          "score": 0.47407588362693787
+        },
+        {
+          "label": "BCC",
+          "score": 0.48055750131607056
+        },
+        {
+          "label": "MEL",
+          "score": 0.9317190051078796
+        },
+        {
+          "label": "MEL",
+          "score": 0.9043040871620178
+        },
+        {
+          "label": "MEL",
+          "score": 0.9708027839660645
+        },
+        {
+          "label": "MEL",
+          "score": 0.9768310785293579
+        }
+      ]
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.6393087621320758,
+      "val_loss": 0.5570894334627234,
+      "val_accuracy": 0.8,
+      "val_balanced_accuracy": 0.7451568418763804,
+      "val_macro_f1": 0.7395596090876655,
+      "learning_rate": 7.033683215379003e-05,
+      "elapsed_seconds": 267.22916615300346,
+      "validation_matrix": [
+        [
+          20,
+          2,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          71,
+          11,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          67,
+          0,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          1,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          10,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9496058225631714
+        },
+        {
+          "label": "ACK",
+          "score": 0.9738987684249878
+        },
+        {
+          "label": "ACK",
+          "score": 0.9270288348197937
+        },
+        {
+          "label": "ACK",
+          "score": 0.9369348287582397
+        },
+        {
+          "label": "BCC",
+          "score": 0.5793879628181458
+        },
+        {
+          "label": "BCC",
+          "score": 0.581410825252533
+        },
+        {
+          "label": "ACK",
+          "score": 0.9039371609687805
+        },
+        {
+          "label": "SEK",
+          "score": 0.3925396800041199
+        },
+        {
+          "label": "BCC",
+          "score": 0.9152648448944092
+        },
+        {
+          "label": "NEV",
+          "score": 0.6898393034934998
+        },
+        {
+          "label": "NEV",
+          "score": 0.34291189908981323
+        },
+        {
+          "label": "NEV",
+          "score": 0.9716814756393433
+        },
+        {
+          "label": "SEK",
+          "score": 0.8483142256736755
+        },
+        {
+          "label": "SEK",
+          "score": 0.9354362487792969
+        },
+        {
+          "label": "SEK",
+          "score": 0.9791783094406128
+        },
+        {
+          "label": "NEV",
+          "score": 0.9876134395599365
+        },
+        {
+          "label": "SCC",
+          "score": 0.38992685079574585
+        },
+        {
+          "label": "BCC",
+          "score": 0.7142859101295471
+        },
+        {
+          "label": "BCC",
+          "score": 0.42523545026779175
+        },
+        {
+          "label": "SCC",
+          "score": 0.5269746780395508
+        },
+        {
+          "label": "MEL",
+          "score": 0.9338342547416687
+        },
+        {
+          "label": "MEL",
+          "score": 0.9144960045814514
+        },
+        {
+          "label": "MEL",
+          "score": 0.9738154411315918
+        },
+        {
+          "label": "MEL",
+          "score": 0.9782153964042664
+        }
+      ]
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.6421300235547518,
+      "val_loss": 0.5450829215671705,
+      "val_accuracy": 0.808695652173913,
+      "val_balanced_accuracy": 0.7602964603289045,
+      "val_macro_f1": 0.7571707766843513,
+      "learning_rate": 6.545084971874738e-05,
+      "elapsed_seconds": 282.23793936599395,
+      "validation_matrix": [
+        [
+          21,
+          2,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          72,
+          10,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          66,
+          1,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          1,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          10,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9591274261474609
+        },
+        {
+          "label": "ACK",
+          "score": 0.9691239595413208
+        },
+        {
+          "label": "ACK",
+          "score": 0.9215388894081116
+        },
+        {
+          "label": "ACK",
+          "score": 0.9380524158477783
+        },
+        {
+          "label": "BCC",
+          "score": 0.6191743016242981
+        },
+        {
+          "label": "BCC",
+          "score": 0.621451199054718
+        },
+        {
+          "label": "ACK",
+          "score": 0.8586047887802124
+        },
+        {
+          "label": "NEV",
+          "score": 0.3831673562526703
+        },
+        {
+          "label": "BCC",
+          "score": 0.9312545657157898
+        },
+        {
+          "label": "NEV",
+          "score": 0.7610509395599365
+        },
+        {
+          "label": "NEV",
+          "score": 0.32487615942955017
+        },
+        {
+          "label": "NEV",
+          "score": 0.9688632488250732
+        },
+        {
+          "label": "SEK",
+          "score": 0.8553780913352966
+        },
+        {
+          "label": "SEK",
+          "score": 0.9419856071472168
+        },
+        {
+          "label": "SEK",
+          "score": 0.9804282784461975
+        },
+        {
+          "label": "NEV",
+          "score": 0.9914458990097046
+        },
+        {
+          "label": "SCC",
+          "score": 0.4031931161880493
+        },
+        {
+          "label": "BCC",
+          "score": 0.7833899259567261
+        },
+        {
+          "label": "SCC",
+          "score": 0.4315412640571594
+        },
+        {
+          "label": "SCC",
+          "score": 0.4941372275352478
+        },
+        {
+          "label": "MEL",
+          "score": 0.905998170375824
+        },
+        {
+          "label": "MEL",
+          "score": 0.8655523657798767
+        },
+        {
+          "label": "MEL",
+          "score": 0.9593349695205688
+        },
+        {
+          "label": "MEL",
+          "score": 0.9674785733222961
+        }
+      ]
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.631837526957194,
+      "val_loss": 0.5462543653405231,
+      "val_accuracy": 0.8173913043478261,
+      "val_balanced_accuracy": 0.7778403199780272,
+      "val_macro_f1": 0.7783166837379017,
+      "learning_rate": 6.039558454088797e-05,
+      "elapsed_seconds": 296.5434281369962,
+      "validation_matrix": [
+        [
+          21,
+          2,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          72,
+          10,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          66,
+          1,
+          2,
+          0
+        ],
+        [
+          4,
+          1,
+          1,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          7,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9673988819122314
+        },
+        {
+          "label": "ACK",
+          "score": 0.9698491096496582
+        },
+        {
+          "label": "ACK",
+          "score": 0.9243117570877075
+        },
+        {
+          "label": "ACK",
+          "score": 0.950151801109314
+        },
+        {
+          "label": "BCC",
+          "score": 0.6711273193359375
+        },
+        {
+          "label": "BCC",
+          "score": 0.6697230935096741
+        },
+        {
+          "label": "ACK",
+          "score": 0.8940274715423584
+        },
+        {
+          "label": "NEV",
+          "score": 0.40562424063682556
+        },
+        {
+          "label": "BCC",
+          "score": 0.9394388198852539
+        },
+        {
+          "label": "NEV",
+          "score": 0.690555214881897
+        },
+        {
+          "label": "NEV",
+          "score": 0.3659069240093231
+        },
+        {
+          "label": "NEV",
+          "score": 0.9738504886627197
+        },
+        {
+          "label": "SEK",
+          "score": 0.8700684905052185
+        },
+        {
+          "label": "SEK",
+          "score": 0.9508929252624512
+        },
+        {
+          "label": "SEK",
+          "score": 0.9830546975135803
+        },
+        {
+          "label": "NEV",
+          "score": 0.9909907579421997
+        },
+        {
+          "label": "SCC",
+          "score": 0.3888193964958191
+        },
+        {
+          "label": "BCC",
+          "score": 0.806651771068573
+        },
+        {
+          "label": "SCC",
+          "score": 0.45037662982940674
+        },
+        {
+          "label": "SCC",
+          "score": 0.4807264804840088
+        },
+        {
+          "label": "MEL",
+          "score": 0.9161961078643799
+        },
+        {
+          "label": "MEL",
+          "score": 0.8802765011787415
+        },
+        {
+          "label": "MEL",
+          "score": 0.9658347368240356
+        },
+        {
+          "label": "MEL",
+          "score": 0.9738101363182068
+        }
+      ]
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.6201857182017544,
+      "val_loss": 0.5409087460973988,
+      "val_accuracy": 0.8217391304347826,
+      "val_balanced_accuracy": 0.7730366441217198,
+      "val_macro_f1": 0.7735132841015194,
+      "learning_rate": 5.522642316338269e-05,
+      "elapsed_seconds": 311.11875603400404,
+      "validation_matrix": [
+        [
+          21,
+          2,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          74,
+          8,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          66,
+          1,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          1,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          5,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9766160249710083
+        },
+        {
+          "label": "ACK",
+          "score": 0.964913547039032
+        },
+        {
+          "label": "ACK",
+          "score": 0.9070433378219604
+        },
+        {
+          "label": "ACK",
+          "score": 0.9381200075149536
+        },
+        {
+          "label": "BCC",
+          "score": 0.7161418795585632
+        },
+        {
+          "label": "BCC",
+          "score": 0.7135799527168274
+        },
+        {
+          "label": "ACK",
+          "score": 0.8354872465133667
+        },
+        {
+          "label": "NEV",
+          "score": 0.4761573076248169
+        },
+        {
+          "label": "BCC",
+          "score": 0.9533964991569519
+        },
+        {
+          "label": "NEV",
+          "score": 0.7719810009002686
+        },
+        {
+          "label": "NEV",
+          "score": 0.37552404403686523
+        },
+        {
+          "label": "NEV",
+          "score": 0.9701518416404724
+        },
+        {
+          "label": "SEK",
+          "score": 0.800072193145752
+        },
+        {
+          "label": "SEK",
+          "score": 0.9038186073303223
+        },
+        {
+          "label": "SEK",
+          "score": 0.9710104465484619
+        },
+        {
+          "label": "NEV",
+          "score": 0.9947383999824524
+        },
+        {
+          "label": "SCC",
+          "score": 0.4299275577068329
+        },
+        {
+          "label": "BCC",
+          "score": 0.8509947657585144
+        },
+        {
+          "label": "SCC",
+          "score": 0.4494801163673401
+        },
+        {
+          "label": "SCC",
+          "score": 0.4719291627407074
+        },
+        {
+          "label": "MEL",
+          "score": 0.9060294032096863
+        },
+        {
+          "label": "MEL",
+          "score": 0.8832041621208191
+        },
+        {
+          "label": "MEL",
+          "score": 0.9572116732597351
+        },
+        {
+          "label": "MEL",
+          "score": 0.9709346294403076
+        }
+      ]
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.6423792755394652,
+      "val_loss": 0.5479523378869762,
+      "val_accuracy": 0.8173913043478261,
+      "val_balanced_accuracy": 0.7713514951762969,
+      "val_macro_f1": 0.7695006202725057,
+      "learning_rate": 5.000000000000002e-05,
+      "elapsed_seconds": 325.0465617640002,
+      "validation_matrix": [
+        [
+          21,
+          2,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          72,
+          10,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          67,
+          1,
+          2,
+          0
+        ],
+        [
+          4,
+          1,
+          1,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          10,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9649342894554138
+        },
+        {
+          "label": "ACK",
+          "score": 0.9682350158691406
+        },
+        {
+          "label": "ACK",
+          "score": 0.9065682888031006
+        },
+        {
+          "label": "ACK",
+          "score": 0.9496232271194458
+        },
+        {
+          "label": "BCC",
+          "score": 0.6604671478271484
+        },
+        {
+          "label": "BCC",
+          "score": 0.6501389741897583
+        },
+        {
+          "label": "ACK",
+          "score": 0.8629793524742126
+        },
+        {
+          "label": "NEV",
+          "score": 0.4403984844684601
+        },
+        {
+          "label": "BCC",
+          "score": 0.9205151796340942
+        },
+        {
+          "label": "NEV",
+          "score": 0.7279813885688782
+        },
+        {
+          "label": "NEV",
+          "score": 0.39145365357398987
+        },
+        {
+          "label": "NEV",
+          "score": 0.9797717928886414
+        },
+        {
+          "label": "SEK",
+          "score": 0.8581438660621643
+        },
+        {
+          "label": "SEK",
+          "score": 0.9482440948486328
+        },
+        {
+          "label": "SEK",
+          "score": 0.9828726649284363
+        },
+        {
+          "label": "NEV",
+          "score": 0.9926795959472656
+        },
+        {
+          "label": "SCC",
+          "score": 0.44439542293548584
+        },
+        {
+          "label": "BCC",
+          "score": 0.776910662651062
+        },
+        {
+          "label": "SCC",
+          "score": 0.49365323781967163
+        },
+        {
+          "label": "SCC",
+          "score": 0.573714017868042
+        },
+        {
+          "label": "MEL",
+          "score": 0.9156238436698914
+        },
+        {
+          "label": "MEL",
+          "score": 0.8684254884719849
+        },
+        {
+          "label": "MEL",
+          "score": 0.962124228477478
+        },
+        {
+          "label": "MEL",
+          "score": 0.9701839089393616
+        }
+      ]
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.6114631159263745,
+      "val_loss": 0.5439262721849525,
+      "val_accuracy": 0.8217391304347826,
+      "val_balanced_accuracy": 0.7798244469621544,
+      "val_macro_f1": 0.7846939766532618,
+      "learning_rate": 4.4773576836617344e-05,
+      "elapsed_seconds": 339.52263961100834,
+      "validation_matrix": [
+        [
+          21,
+          2,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          73,
+          9,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          66,
+          1,
+          0,
+          0
+        ],
+        [
+          4,
+          1,
+          1,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          6,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9714975357055664
+        },
+        {
+          "label": "ACK",
+          "score": 0.9599166512489319
+        },
+        {
+          "label": "ACK",
+          "score": 0.9038583636283875
+        },
+        {
+          "label": "ACK",
+          "score": 0.9400849938392639
+        },
+        {
+          "label": "BCC",
+          "score": 0.6746103167533875
+        },
+        {
+          "label": "BCC",
+          "score": 0.6521516442298889
+        },
+        {
+          "label": "ACK",
+          "score": 0.827181875705719
+        },
+        {
+          "label": "NEV",
+          "score": 0.40337392687797546
+        },
+        {
+          "label": "BCC",
+          "score": 0.934628963470459
+        },
+        {
+          "label": "NEV",
+          "score": 0.7270230650901794
+        },
+        {
+          "label": "NEV",
+          "score": 0.34693872928619385
+        },
+        {
+          "label": "NEV",
+          "score": 0.9734736084938049
+        },
+        {
+          "label": "SEK",
+          "score": 0.841853678226471
+        },
+        {
+          "label": "SEK",
+          "score": 0.924448549747467
+        },
+        {
+          "label": "SEK",
+          "score": 0.9766973257064819
+        },
+        {
+          "label": "NEV",
+          "score": 0.9913172721862793
+        },
+        {
+          "label": "SCC",
+          "score": 0.414008229970932
+        },
+        {
+          "label": "BCC",
+          "score": 0.8252471685409546
+        },
+        {
+          "label": "SCC",
+          "score": 0.5127807855606079
+        },
+        {
+          "label": "SCC",
+          "score": 0.5326246619224548
+        },
+        {
+          "label": "MEL",
+          "score": 0.931696355342865
+        },
+        {
+          "label": "MEL",
+          "score": 0.9093332290649414
+        },
+        {
+          "label": "MEL",
+          "score": 0.9717027544975281
+        },
+        {
+          "label": "MEL",
+          "score": 0.9793973565101624
+        }
+      ]
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.6075420797916881,
+      "val_loss": 0.5387081633443418,
+      "val_accuracy": 0.808695652173913,
+      "val_balanced_accuracy": 0.7488261178059302,
+      "val_macro_f1": 0.7450523580966527,
+      "learning_rate": 3.9604415459112035e-05,
+      "elapsed_seconds": 354.03921852100757,
+      "validation_matrix": [
+        [
+          20,
+          2,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          74,
+          8,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          66,
+          1,
+          0,
+          0
+        ],
+        [
+          3,
+          2,
+          1,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          11,
+          5,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9748982191085815
+        },
+        {
+          "label": "ACK",
+          "score": 0.9712874889373779
+        },
+        {
+          "label": "ACK",
+          "score": 0.9174860715866089
+        },
+        {
+          "label": "ACK",
+          "score": 0.9522974491119385
+        },
+        {
+          "label": "BCC",
+          "score": 0.7028607130050659
+        },
+        {
+          "label": "BCC",
+          "score": 0.6916643977165222
+        },
+        {
+          "label": "ACK",
+          "score": 0.8808774352073669
+        },
+        {
+          "label": "SEK",
+          "score": 0.4159873425960541
+        },
+        {
+          "label": "BCC",
+          "score": 0.9532047510147095
+        },
+        {
+          "label": "NEV",
+          "score": 0.7030180096626282
+        },
+        {
+          "label": "BCC",
+          "score": 0.3081609308719635
+        },
+        {
+          "label": "NEV",
+          "score": 0.9683051705360413
+        },
+        {
+          "label": "SEK",
+          "score": 0.8720124363899231
+        },
+        {
+          "label": "SEK",
+          "score": 0.9439180493354797
+        },
+        {
+          "label": "SEK",
+          "score": 0.9801280498504639
+        },
+        {
+          "label": "NEV",
+          "score": 0.9891790151596069
+        },
+        {
+          "label": "SCC",
+          "score": 0.384292334318161
+        },
+        {
+          "label": "BCC",
+          "score": 0.8425032496452332
+        },
+        {
+          "label": "SCC",
+          "score": 0.44567978382110596
+        },
+        {
+          "label": "BCC",
+          "score": 0.4615640938282013
+        },
+        {
+          "label": "MEL",
+          "score": 0.916011393070221
+        },
+        {
+          "label": "MEL",
+          "score": 0.8843281865119934
+        },
+        {
+          "label": "MEL",
+          "score": 0.9651663303375244
+        },
+        {
+          "label": "MEL",
+          "score": 0.9725679755210876
+        }
+      ]
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.6134780331661827,
+      "val_loss": 0.5484909389329993,
+      "val_accuracy": 0.808695652173913,
+      "val_balanced_accuracy": 0.7629996795642073,
+      "val_macro_f1": 0.762772187162431,
+      "learning_rate": 3.4549150281252636e-05,
+      "elapsed_seconds": 369.3153390320076,
+      "validation_matrix": [
+        [
+          20,
+          2,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          70,
+          12,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          68,
+          0,
+          2,
+          0
+        ],
+        [
+          4,
+          1,
+          1,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          10,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9645981788635254
+        },
+        {
+          "label": "ACK",
+          "score": 0.9807164072990417
+        },
+        {
+          "label": "ACK",
+          "score": 0.9332679510116577
+        },
+        {
+          "label": "ACK",
+          "score": 0.9676567912101746
+        },
+        {
+          "label": "BCC",
+          "score": 0.6178188920021057
+        },
+        {
+          "label": "BCC",
+          "score": 0.6026532053947449
+        },
+        {
+          "label": "ACK",
+          "score": 0.9043557643890381
+        },
+        {
+          "label": "SEK",
+          "score": 0.40514248609542847
+        },
+        {
+          "label": "BCC",
+          "score": 0.9244197010993958
+        },
+        {
+          "label": "NEV",
+          "score": 0.7494933605194092
+        },
+        {
+          "label": "NEV",
+          "score": 0.35084444284439087
+        },
+        {
+          "label": "NEV",
+          "score": 0.9846283197402954
+        },
+        {
+          "label": "SEK",
+          "score": 0.8719372153282166
+        },
+        {
+          "label": "SEK",
+          "score": 0.9432712197303772
+        },
+        {
+          "label": "SEK",
+          "score": 0.9822641015052795
+        },
+        {
+          "label": "NEV",
+          "score": 0.9931116104125977
+        },
+        {
+          "label": "SCC",
+          "score": 0.3597937524318695
+        },
+        {
+          "label": "BCC",
+          "score": 0.7559748291969299
+        },
+        {
+          "label": "SCC",
+          "score": 0.5077857971191406
+        },
+        {
+          "label": "SCC",
+          "score": 0.5594022274017334
+        },
+        {
+          "label": "MEL",
+          "score": 0.9386184811592102
+        },
+        {
+          "label": "MEL",
+          "score": 0.9168972969055176
+        },
+        {
+          "label": "MEL",
+          "score": 0.9758122563362122
+        },
+        {
+          "label": "MEL",
+          "score": 0.981494665145874
+        }
+      ]
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.6035049756368002,
+      "val_loss": 0.5545616139536319,
+      "val_accuracy": 0.8,
+      "val_balanced_accuracy": 0.7519658449777412,
+      "val_macro_f1": 0.7520810001211217,
+      "learning_rate": 2.966316784621e-05,
+      "elapsed_seconds": 383.4209549410152,
+      "validation_matrix": [
+        [
+          21,
+          2,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          69,
+          13,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          68,
+          0,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          2,
+          17,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          11,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9637908339500427
+        },
+        {
+          "label": "ACK",
+          "score": 0.9844081997871399
+        },
+        {
+          "label": "ACK",
+          "score": 0.93519127368927
+        },
+        {
+          "label": "ACK",
+          "score": 0.9708324670791626
+        },
+        {
+          "label": "BCC",
+          "score": 0.6192014217376709
+        },
+        {
+          "label": "BCC",
+          "score": 0.5914591550827026
+        },
+        {
+          "label": "ACK",
+          "score": 0.9031874537467957
+        },
+        {
+          "label": "NEV",
+          "score": 0.39200371503829956
+        },
+        {
+          "label": "BCC",
+          "score": 0.9278715252876282
+        },
+        {
+          "label": "NEV",
+          "score": 0.7733551263809204
+        },
+        {
+          "label": "NEV",
+          "score": 0.31636857986450195
+        },
+        {
+          "label": "NEV",
+          "score": 0.9805389642715454
+        },
+        {
+          "label": "SEK",
+          "score": 0.8400053977966309
+        },
+        {
+          "label": "SEK",
+          "score": 0.9303504228591919
+        },
+        {
+          "label": "SEK",
+          "score": 0.9742509126663208
+        },
+        {
+          "label": "NEV",
+          "score": 0.9935959577560425
+        },
+        {
+          "label": "ACK",
+          "score": 0.38868463039398193
+        },
+        {
+          "label": "BCC",
+          "score": 0.7385172843933105
+        },
+        {
+          "label": "SCC",
+          "score": 0.45997196435928345
+        },
+        {
+          "label": "SCC",
+          "score": 0.5201131105422974
+        },
+        {
+          "label": "MEL",
+          "score": 0.9249477982521057
+        },
+        {
+          "label": "MEL",
+          "score": 0.9107563495635986
+        },
+        {
+          "label": "MEL",
+          "score": 0.9698910713195801
+        },
+        {
+          "label": "MEL",
+          "score": 0.9776201844215393
+        }
+      ]
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.6161819048095167,
+      "val_loss": 0.5352899644685828,
+      "val_accuracy": 0.8130434782608695,
+      "val_balanced_accuracy": 0.7578970256691958,
+      "val_macro_f1": 0.7585557362533296,
+      "learning_rate": 2.5000000000000015e-05,
+      "elapsed_seconds": 397.7110337839986,
+      "validation_matrix": [
+        [
+          20,
+          2,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          73,
+          9,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          67,
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          2,
+          1,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          7,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9727353453636169
+        },
+        {
+          "label": "ACK",
+          "score": 0.9802851676940918
+        },
+        {
+          "label": "ACK",
+          "score": 0.9153450131416321
+        },
+        {
+          "label": "ACK",
+          "score": 0.961505651473999
+        },
+        {
+          "label": "BCC",
+          "score": 0.6858818531036377
+        },
+        {
+          "label": "BCC",
+          "score": 0.6653683185577393
+        },
+        {
+          "label": "ACK",
+          "score": 0.8675066232681274
+        },
+        {
+          "label": "SEK",
+          "score": 0.43875712156295776
+        },
+        {
+          "label": "BCC",
+          "score": 0.947152853012085
+        },
+        {
+          "label": "NEV",
+          "score": 0.7457494735717773
+        },
+        {
+          "label": "BCC",
+          "score": 0.2985230088233948
+        },
+        {
+          "label": "NEV",
+          "score": 0.9782695770263672
+        },
+        {
+          "label": "SEK",
+          "score": 0.889085590839386
+        },
+        {
+          "label": "SEK",
+          "score": 0.9561935663223267
+        },
+        {
+          "label": "SEK",
+          "score": 0.9844375848770142
+        },
+        {
+          "label": "NEV",
+          "score": 0.9933517575263977
+        },
+        {
+          "label": "SCC",
+          "score": 0.36391323804855347
+        },
+        {
+          "label": "BCC",
+          "score": 0.8147345781326294
+        },
+        {
+          "label": "SCC",
+          "score": 0.45947521924972534
+        },
+        {
+          "label": "SCC",
+          "score": 0.48510223627090454
+        },
+        {
+          "label": "MEL",
+          "score": 0.9425908327102661
+        },
+        {
+          "label": "MEL",
+          "score": 0.9252774715423584
+        },
+        {
+          "label": "MEL",
+          "score": 0.9779586791992188
+        },
+        {
+          "label": "MEL",
+          "score": 0.9840421676635742
+        }
+      ]
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.5914245572006493,
+      "val_loss": 0.5378917206888614,
+      "val_accuracy": 0.8173913043478261,
+      "val_balanced_accuracy": 0.7666689554937571,
+      "val_macro_f1": 0.7704752100424467,
+      "learning_rate": 2.0610737385376352e-05,
+      "elapsed_seconds": 412.25687680000556,
+      "validation_matrix": [
+        [
+          20,
+          2,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          73,
+          9,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          67,
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          2,
+          1,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          7,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9649507403373718
+        },
+        {
+          "label": "ACK",
+          "score": 0.9803415536880493
+        },
+        {
+          "label": "ACK",
+          "score": 0.9232043623924255
+        },
+        {
+          "label": "ACK",
+          "score": 0.9616904854774475
+        },
+        {
+          "label": "BCC",
+          "score": 0.6629710793495178
+        },
+        {
+          "label": "BCC",
+          "score": 0.6414774060249329
+        },
+        {
+          "label": "ACK",
+          "score": 0.8789355754852295
+        },
+        {
+          "label": "SEK",
+          "score": 0.40691524744033813
+        },
+        {
+          "label": "BCC",
+          "score": 0.9446790218353271
+        },
+        {
+          "label": "NEV",
+          "score": 0.7616792917251587
+        },
+        {
+          "label": "BCC",
+          "score": 0.2957262396812439
+        },
+        {
+          "label": "NEV",
+          "score": 0.9793047308921814
+        },
+        {
+          "label": "SEK",
+          "score": 0.8825401067733765
+        },
+        {
+          "label": "SEK",
+          "score": 0.9452489614486694
+        },
+        {
+          "label": "SEK",
+          "score": 0.9797149896621704
+        },
+        {
+          "label": "NEV",
+          "score": 0.9936599135398865
+        },
+        {
+          "label": "SCC",
+          "score": 0.3651680052280426
+        },
+        {
+          "label": "BCC",
+          "score": 0.8103122711181641
+        },
+        {
+          "label": "SCC",
+          "score": 0.4724215865135193
+        },
+        {
+          "label": "SCC",
+          "score": 0.4757244288921356
+        },
+        {
+          "label": "MEL",
+          "score": 0.934613049030304
+        },
+        {
+          "label": "MEL",
+          "score": 0.911575436592102
+        },
+        {
+          "label": "MEL",
+          "score": 0.9723836779594421
+        },
+        {
+          "label": "MEL",
+          "score": 0.9800601005554199
+        }
+      ]
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.589701305355942,
+      "val_loss": 0.5360857756241508,
+      "val_accuracy": 0.8173913043478261,
+      "val_balanced_accuracy": 0.7666689554937571,
+      "val_macro_f1": 0.7668693671429648,
+      "learning_rate": 1.654346968205711e-05,
+      "elapsed_seconds": 426.5299653520051,
+      "validation_matrix": [
+        [
+          20,
+          2,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          73,
+          9,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          67,
+          0,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          1,
+          18,
+          0,
+          0
+        ],
+        [
+          1,
+          7,
+          6,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9640511274337769
+        },
+        {
+          "label": "ACK",
+          "score": 0.9724897146224976
+        },
+        {
+          "label": "ACK",
+          "score": 0.9109449982643127
+        },
+        {
+          "label": "ACK",
+          "score": 0.9610130786895752
+        },
+        {
+          "label": "BCC",
+          "score": 0.6603225469589233
+        },
+        {
+          "label": "BCC",
+          "score": 0.6456149816513062
+        },
+        {
+          "label": "ACK",
+          "score": 0.8672400116920471
+        },
+        {
+          "label": "SEK",
+          "score": 0.4242510497570038
+        },
+        {
+          "label": "BCC",
+          "score": 0.9417621493339539
+        },
+        {
+          "label": "NEV",
+          "score": 0.8032979369163513
+        },
+        {
+          "label": "NEV",
+          "score": 0.3561725318431854
+        },
+        {
+          "label": "NEV",
+          "score": 0.9864844679832458
+        },
+        {
+          "label": "SEK",
+          "score": 0.8913933038711548
+        },
+        {
+          "label": "SEK",
+          "score": 0.9493467211723328
+        },
+        {
+          "label": "SEK",
+          "score": 0.9840876460075378
+        },
+        {
+          "label": "NEV",
+          "score": 0.9955081939697266
+        },
+        {
+          "label": "SCC",
+          "score": 0.3721361458301544
+        },
+        {
+          "label": "BCC",
+          "score": 0.8268854022026062
+        },
+        {
+          "label": "SCC",
+          "score": 0.49782517552375793
+        },
+        {
+          "label": "SCC",
+          "score": 0.48034733533859253
+        },
+        {
+          "label": "MEL",
+          "score": 0.9456297755241394
+        },
+        {
+          "label": "MEL",
+          "score": 0.9256793260574341
+        },
+        {
+          "label": "MEL",
+          "score": 0.9799990653991699
+        },
+        {
+          "label": "MEL",
+          "score": 0.9849632382392883
+        }
+      ]
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.5891467604720801,
+      "val_loss": 0.5370621059251868,
+      "val_accuracy": 0.8173913043478261,
+      "val_balanced_accuracy": 0.7713302949153705,
+      "val_macro_f1": 0.7714865222428663,
+      "learning_rate": 1.2842758726130304e-05,
+      "elapsed_seconds": 441.0775130900147,
+      "validation_matrix": [
+        [
+          20,
+          2,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          73,
+          9,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          66,
+          1,
+          1,
+          0
+        ],
+        [
+          3,
+          1,
+          1,
+          19,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          7,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9650079011917114
+        },
+        {
+          "label": "ACK",
+          "score": 0.9732381105422974
+        },
+        {
+          "label": "ACK",
+          "score": 0.911038875579834
+        },
+        {
+          "label": "ACK",
+          "score": 0.9598521590232849
+        },
+        {
+          "label": "BCC",
+          "score": 0.6575111746788025
+        },
+        {
+          "label": "BCC",
+          "score": 0.640219509601593
+        },
+        {
+          "label": "ACK",
+          "score": 0.8664247393608093
+        },
+        {
+          "label": "SEK",
+          "score": 0.46976879239082336
+        },
+        {
+          "label": "BCC",
+          "score": 0.9443151950836182
+        },
+        {
+          "label": "NEV",
+          "score": 0.7476494312286377
+        },
+        {
+          "label": "SEK",
+          "score": 0.33019158244132996
+        },
+        {
+          "label": "NEV",
+          "score": 0.9849568009376526
+        },
+        {
+          "label": "SEK",
+          "score": 0.9120591282844543
+        },
+        {
+          "label": "SEK",
+          "score": 0.9586936831474304
+        },
+        {
+          "label": "SEK",
+          "score": 0.9875141978263855
+        },
+        {
+          "label": "NEV",
+          "score": 0.993980884552002
+        },
+        {
+          "label": "SCC",
+          "score": 0.3708830773830414
+        },
+        {
+          "label": "BCC",
+          "score": 0.8262150883674622
+        },
+        {
+          "label": "SCC",
+          "score": 0.48889800906181335
+        },
+        {
+          "label": "SCC",
+          "score": 0.47870323061943054
+        },
+        {
+          "label": "MEL",
+          "score": 0.9561715722084045
+        },
+        {
+          "label": "MEL",
+          "score": 0.9378463625907898
+        },
+        {
+          "label": "MEL",
+          "score": 0.9842650890350342
+        },
+        {
+          "label": "MEL",
+          "score": 0.9883108735084534
+        }
+      ]
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.595172459619087,
+      "val_loss": 0.5496999989385191,
+      "val_accuracy": 0.8130434782608695,
+      "val_balanced_accuracy": 0.7699441240086516,
+      "val_macro_f1": 0.7715556537263021,
+      "learning_rate": 9.549150281252636e-06,
+      "elapsed_seconds": 455.1971168970049,
+      "validation_matrix": [
+        [
+          20,
+          2,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          70,
+          12,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          68,
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          1,
+          1,
+          19,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          8,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.957633376121521
+        },
+        {
+          "label": "ACK",
+          "score": 0.981325626373291
+        },
+        {
+          "label": "ACK",
+          "score": 0.9353553056716919
+        },
+        {
+          "label": "ACK",
+          "score": 0.9726738929748535
+        },
+        {
+          "label": "BCC",
+          "score": 0.6121258735656738
+        },
+        {
+          "label": "BCC",
+          "score": 0.5973064303398132
+        },
+        {
+          "label": "ACK",
+          "score": 0.9107218384742737
+        },
+        {
+          "label": "SEK",
+          "score": 0.47121843695640564
+        },
+        {
+          "label": "BCC",
+          "score": 0.9303500056266785
+        },
+        {
+          "label": "NEV",
+          "score": 0.7344145774841309
+        },
+        {
+          "label": "SEK",
+          "score": 0.31811338663101196
+        },
+        {
+          "label": "NEV",
+          "score": 0.9831361174583435
+        },
+        {
+          "label": "SEK",
+          "score": 0.9027015566825867
+        },
+        {
+          "label": "SEK",
+          "score": 0.9560597538948059
+        },
+        {
+          "label": "SEK",
+          "score": 0.9845661520957947
+        },
+        {
+          "label": "NEV",
+          "score": 0.9927576780319214
+        },
+        {
+          "label": "ACK",
+          "score": 0.34723344445228577
+        },
+        {
+          "label": "BCC",
+          "score": 0.7706652283668518
+        },
+        {
+          "label": "SCC",
+          "score": 0.47681108117103577
+        },
+        {
+          "label": "SCC",
+          "score": 0.5030117630958557
+        },
+        {
+          "label": "MEL",
+          "score": 0.9543632864952087
+        },
+        {
+          "label": "MEL",
+          "score": 0.9368716478347778
+        },
+        {
+          "label": "MEL",
+          "score": 0.9832205772399902
+        },
+        {
+          "label": "MEL",
+          "score": 0.9872831106185913
+        }
+      ]
+    },
+    {
+      "epoch": 26,
+      "train_loss": 0.5863676761326037,
+      "val_loss": 0.5336007159689199,
+      "val_accuracy": 0.8173913043478261,
+      "val_balanced_accuracy": 0.7580536672732059,
+      "val_macro_f1": 0.7531103372770915,
+      "learning_rate": 6.698729810778068e-06,
+      "elapsed_seconds": 545.3824822370079,
+      "validation_matrix": [
+        [
+          20,
+          2,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          74,
+          8,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          67,
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          1,
+          1,
+          19,
+          0,
+          0
+        ],
+        [
+          0,
+          11,
+          5,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9696460962295532
+        },
+        {
+          "label": "ACK",
+          "score": 0.9768618941307068
+        },
+        {
+          "label": "ACK",
+          "score": 0.9190100431442261
+        },
+        {
+          "label": "ACK",
+          "score": 0.9609053730964661
+        },
+        {
+          "label": "BCC",
+          "score": 0.6764712929725647
+        },
+        {
+          "label": "BCC",
+          "score": 0.6596874594688416
+        },
+        {
+          "label": "ACK",
+          "score": 0.8738942742347717
+        },
+        {
+          "label": "SEK",
+          "score": 0.49198222160339355
+        },
+        {
+          "label": "BCC",
+          "score": 0.9496756196022034
+        },
+        {
+          "label": "NEV",
+          "score": 0.6925726532936096
+        },
+        {
+          "label": "SEK",
+          "score": 0.3218969702720642
+        },
+        {
+          "label": "NEV",
+          "score": 0.9763249158859253
+        },
+        {
+          "label": "SEK",
+          "score": 0.9173351526260376
+        },
+        {
+          "label": "SEK",
+          "score": 0.9631569981575012
+        },
+        {
+          "label": "SEK",
+          "score": 0.9861173033714294
+        },
+        {
+          "label": "NEV",
+          "score": 0.991089940071106
+        },
+        {
+          "label": "SCC",
+          "score": 0.35987213253974915
+        },
+        {
+          "label": "BCC",
+          "score": 0.829440176486969
+        },
+        {
+          "label": "SCC",
+          "score": 0.45096659660339355
+        },
+        {
+          "label": "BCC",
+          "score": 0.46291327476501465
+        },
+        {
+          "label": "MEL",
+          "score": 0.9240108132362366
+        },
+        {
+          "label": "MEL",
+          "score": 0.887886643409729
+        },
+        {
+          "label": "MEL",
+          "score": 0.9686551690101624
+        },
+        {
+          "label": "MEL",
+          "score": 0.9763618111610413
+        }
+      ]
+    },
+    {
+      "epoch": 27,
+      "train_loss": 0.6126176097936797,
+      "val_loss": 0.5349533412767493,
+      "val_accuracy": 0.8173913043478261,
+      "val_balanced_accuracy": 0.7663699774550531,
+      "val_macro_f1": 0.7665695290882697,
+      "learning_rate": 4.322727117869953e-06,
+      "elapsed_seconds": 637.0919651360018,
+      "validation_matrix": [
+        [
+          20,
+          2,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          74,
+          8,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          66,
+          1,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          1,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          6,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9692716598510742
+        },
+        {
+          "label": "ACK",
+          "score": 0.9749905467033386
+        },
+        {
+          "label": "ACK",
+          "score": 0.9186030626296997
+        },
+        {
+          "label": "ACK",
+          "score": 0.9642218947410583
+        },
+        {
+          "label": "BCC",
+          "score": 0.6712766885757446
+        },
+        {
+          "label": "BCC",
+          "score": 0.6532507538795471
+        },
+        {
+          "label": "ACK",
+          "score": 0.8770255446434021
+        },
+        {
+          "label": "SEK",
+          "score": 0.4487684667110443
+        },
+        {
+          "label": "BCC",
+          "score": 0.9490354657173157
+        },
+        {
+          "label": "NEV",
+          "score": 0.7783323526382446
+        },
+        {
+          "label": "NEV",
+          "score": 0.35486361384391785
+        },
+        {
+          "label": "NEV",
+          "score": 0.9870664477348328
+        },
+        {
+          "label": "SEK",
+          "score": 0.8979784250259399
+        },
+        {
+          "label": "SEK",
+          "score": 0.9529867768287659
+        },
+        {
+          "label": "SEK",
+          "score": 0.9853084683418274
+        },
+        {
+          "label": "NEV",
+          "score": 0.9953246116638184
+        },
+        {
+          "label": "SCC",
+          "score": 0.37774643301963806
+        },
+        {
+          "label": "BCC",
+          "score": 0.8366081714630127
+        },
+        {
+          "label": "SCC",
+          "score": 0.4826977252960205
+        },
+        {
+          "label": "SCC",
+          "score": 0.46894481778144836
+        },
+        {
+          "label": "MEL",
+          "score": 0.9454266428947449
+        },
+        {
+          "label": "MEL",
+          "score": 0.9254154562950134
+        },
+        {
+          "label": "MEL",
+          "score": 0.9791572690010071
+        },
+        {
+          "label": "MEL",
+          "score": 0.9854913949966431
+        }
+      ]
+    },
+    {
+      "epoch": 28,
+      "train_loss": 0.6022569840414482,
+      "val_loss": 0.5378083260163017,
+      "val_accuracy": 0.8217391304347826,
+      "val_balanced_accuracy": 0.7736133999382017,
+      "val_macro_f1": 0.7756407983734324,
+      "learning_rate": 2.447174185242324e-06,
+      "elapsed_seconds": 649.7362412580114,
+      "validation_matrix": [
+        [
+          20,
+          2,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          73,
+          9,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          67,
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          1,
+          1,
+          19,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          7,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9643861651420593
+        },
+        {
+          "label": "ACK",
+          "score": 0.9816688895225525
+        },
+        {
+          "label": "ACK",
+          "score": 0.9314366579055786
+        },
+        {
+          "label": "ACK",
+          "score": 0.965331494808197
+        },
+        {
+          "label": "BCC",
+          "score": 0.6528489589691162
+        },
+        {
+          "label": "BCC",
+          "score": 0.6429728269577026
+        },
+        {
+          "label": "ACK",
+          "score": 0.8926823139190674
+        },
+        {
+          "label": "SEK",
+          "score": 0.4454563558101654
+        },
+        {
+          "label": "BCC",
+          "score": 0.9442851543426514
+        },
+        {
+          "label": "NEV",
+          "score": 0.7346206307411194
+        },
+        {
+          "label": "SEK",
+          "score": 0.2814415395259857
+        },
+        {
+          "label": "NEV",
+          "score": 0.9795205593109131
+        },
+        {
+          "label": "SEK",
+          "score": 0.8943292498588562
+        },
+        {
+          "label": "SEK",
+          "score": 0.9521483778953552
+        },
+        {
+          "label": "SEK",
+          "score": 0.981806755065918
+        },
+        {
+          "label": "NEV",
+          "score": 0.9929379820823669
+        },
+        {
+          "label": "SCC",
+          "score": 0.38486385345458984
+        },
+        {
+          "label": "BCC",
+          "score": 0.8028048872947693
+        },
+        {
+          "label": "SCC",
+          "score": 0.4661865830421448
+        },
+        {
+          "label": "SCC",
+          "score": 0.5069389939308167
+        },
+        {
+          "label": "MEL",
+          "score": 0.9504269361495972
+        },
+        {
+          "label": "MEL",
+          "score": 0.9380460381507874
+        },
+        {
+          "label": "MEL",
+          "score": 0.980022668838501
+        },
+        {
+          "label": "MEL",
+          "score": 0.9856230020523071
+        }
+      ]
+    },
+    {
+      "epoch": 29,
+      "train_loss": 0.60006092305769,
+      "val_loss": 0.5345234072726706,
+      "val_accuracy": 0.8217391304347826,
+      "val_balanced_accuracy": 0.7736133999382017,
+      "val_macro_f1": 0.7756407983734324,
+      "learning_rate": 1.092619963309716e-06,
+      "elapsed_seconds": 662.2457900849986,
+      "validation_matrix": [
+        [
+          20,
+          2,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          73,
+          9,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          67,
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          1,
+          1,
+          19,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          7,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9671037793159485
+        },
+        {
+          "label": "ACK",
+          "score": 0.9775049090385437
+        },
+        {
+          "label": "ACK",
+          "score": 0.9215842485427856
+        },
+        {
+          "label": "ACK",
+          "score": 0.9639529585838318
+        },
+        {
+          "label": "BCC",
+          "score": 0.6666072607040405
+        },
+        {
+          "label": "BCC",
+          "score": 0.6472581028938293
+        },
+        {
+          "label": "ACK",
+          "score": 0.880499005317688
+        },
+        {
+          "label": "SEK",
+          "score": 0.4915666878223419
+        },
+        {
+          "label": "BCC",
+          "score": 0.9451258182525635
+        },
+        {
+          "label": "NEV",
+          "score": 0.6888286471366882
+        },
+        {
+          "label": "SEK",
+          "score": 0.3177066445350647
+        },
+        {
+          "label": "NEV",
+          "score": 0.9764470458030701
+        },
+        {
+          "label": "SEK",
+          "score": 0.9124793410301208
+        },
+        {
+          "label": "SEK",
+          "score": 0.9605068564414978
+        },
+        {
+          "label": "SEK",
+          "score": 0.9855167269706726
+        },
+        {
+          "label": "NEV",
+          "score": 0.9917071461677551
+        },
+        {
+          "label": "SCC",
+          "score": 0.3716557025909424
+        },
+        {
+          "label": "BCC",
+          "score": 0.8184595704078674
+        },
+        {
+          "label": "SCC",
+          "score": 0.4592958688735962
+        },
+        {
+          "label": "SCC",
+          "score": 0.48028329014778137
+        },
+        {
+          "label": "MEL",
+          "score": 0.9438828825950623
+        },
+        {
+          "label": "MEL",
+          "score": 0.9199516773223877
+        },
+        {
+          "label": "MEL",
+          "score": 0.9773184657096863
+        },
+        {
+          "label": "MEL",
+          "score": 0.9831075668334961
+        }
+      ]
+    },
+    {
+      "epoch": 30,
+      "train_loss": 0.5949732462565104,
+      "val_loss": 0.5388722948406054,
+      "val_accuracy": 0.8260869565217391,
+      "val_balanced_accuracy": 0.7823853297627631,
+      "val_macro_f1": 0.7867245353445623,
+      "learning_rate": 2.7390523158633003e-07,
+      "elapsed_seconds": 675.0421109760064,
+      "validation_matrix": [
+        [
+          20,
+          2,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          73,
+          9,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          67,
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          1,
+          1,
+          19,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          7,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "predictions": [
+        {
+          "label": "BCC",
+          "score": 0.9629802107810974
+        },
+        {
+          "label": "ACK",
+          "score": 0.9821270108222961
+        },
+        {
+          "label": "ACK",
+          "score": 0.9331502318382263
+        },
+        {
+          "label": "ACK",
+          "score": 0.9672128558158875
+        },
+        {
+          "label": "BCC",
+          "score": 0.6505221128463745
+        },
+        {
+          "label": "BCC",
+          "score": 0.6329865455627441
+        },
+        {
+          "label": "ACK",
+          "score": 0.897052526473999
+        },
+        {
+          "label": "SEK",
+          "score": 0.5040823817253113
+        },
+        {
+          "label": "BCC",
+          "score": 0.9428923726081848
+        },
+        {
+          "label": "NEV",
+          "score": 0.6863524317741394
+        },
+        {
+          "label": "SEK",
+          "score": 0.3350835144519806
+        },
+        {
+          "label": "NEV",
+          "score": 0.9791233539581299
+        },
+        {
+          "label": "SEK",
+          "score": 0.9197911024093628
+        },
+        {
+          "label": "SEK",
+          "score": 0.9648186564445496
+        },
+        {
+          "label": "SEK",
+          "score": 0.9862992167472839
+        },
+        {
+          "label": "NEV",
+          "score": 0.9913671612739563
+        },
+        {
+          "label": "SCC",
+          "score": 0.3787268400192261
+        },
+        {
+          "label": "BCC",
+          "score": 0.7988288402557373
+        },
+        {
+          "label": "SCC",
+          "score": 0.47805288434028625
+        },
+        {
+          "label": "SCC",
+          "score": 0.5030122399330139
+        },
+        {
+          "label": "MEL",
+          "score": 0.9440955519676208
+        },
+        {
+          "label": "MEL",
+          "score": 0.919862687587738
+        },
+        {
+          "label": "MEL",
+          "score": 0.9778926968574524
+        },
+        {
+          "label": "MEL",
+          "score": 0.9829640984535217
+        }
+      ]
+    }
+  ]
+}

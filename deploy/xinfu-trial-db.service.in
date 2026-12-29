@@ -1,0 +1,11 @@
+[Unit]
+Description=Xinfu isolated visitor PostgreSQL
+After=local-fs.target
+[Service]
+WorkingDirectory=@PROJECT@
+ExecStart="@PROJECT@/.local/web/bin/python" -m backend.app.trial.provision serve --project "@PROJECT@"
+Restart=on-failure
+RestartSec=3
+UMask=0077
+[Install]
+WantedBy=default.target

@@ -1,0 +1,14 @@
+[Unit]
+Description=Xinfu public workbench on loopback
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=@PROJECT_ROOT@
+ExecStart="@PROJECT_ROOT@/.local/web/bin/python" -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8502
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target

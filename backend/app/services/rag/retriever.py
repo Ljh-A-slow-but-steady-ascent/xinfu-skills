@@ -1,18 +1,13 @@
 from __future__ import annotations
 
-import atexit
 import hashlib
 import math
-import os
 import re
-import select
-import subprocess
-import sys
-import threading
-import time
 from collections import Counter
 from pathlib import Path
 from typing import Any
+
+from sqlalchemy.exc import SQLAlchemyError
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from backend.app.config import AppConfig, get_config
@@ -20,8 +15,6 @@ from backend.app.config import AppConfig, get_config
 
 ROOT = Path(__file__).resolve().parents[4]
 DOCUMENT_DIR = Path(__file__).resolve().parents[2] / "knowledge" / "rag_documents"
-RAG_WORKER = Path(__file__).resolve().parent / "model_worker.py"
-RAG_PYTHON = Path(os.getenv("DERMAGUARD_RAG_PYTHON") or Path(sys.prefix).parent / "dermfm-zero/bin/python")
 
 QUERY_EXPANSIONS = {
     "bcc": "basal cell carcinoma 基底细胞癌", "基底细胞癌": "basal cell carcinoma bcc",
@@ -55,20 +48,6 @@ def _expand_query(text: str) -> str:
         *(value for key, value in QUERY_EXPANSIONS.items()
           if (re.search(rf"\b{re.escape(key)}\b", lowered) if key.isascii() else key in lowered)),
     ])
-
-
-def build_dynamic_query(
-    user_query: str = "", visual_candidates: list[str] | None = None,
-    positive_symptoms: list[str] | None = None, risk_reasons: list[str] | None = None,
-    duration: str | None = None, topic: str = "鉴别依据 检查依据 风险分级 转诊指南",
-) -> str:
-    sections = [
-        user_query.strip(), "视觉候选 " + " ".join(visual_candidates or []),
-        "阳性症状 " + " ".join(positive_symptoms or []),
-        "风险原因 " + " ".join(risk_reasons or []),
-        f"病程变化 {duration}" if duration else "", f"检索主题 {topic}" if topic else "",
-    ]
-    return "；".join(item for item in sections if item and item.strip())
 
 
 def _parse_frontmatter(path: Path) -> tuple[dict[str, Any], str]:
@@ -189,109 +168,12 @@ def _evidence_types(text: str) -> list[str]:
     return [name for name, words in groups.items() if any(word.lower() in text.lower() for word in words)] or ["信息缺口"]
 
 
-class RagModelClient:
-    """One local embedding worker with bounded waits and a failure cooldown."""
-
-    def __init__(self) -> None:
-        self.process: subprocess.Popen[str] | None = None
-        self.lock = threading.Lock()
-        self.unavailable_until = 0.0
-
-    def close(self) -> None:
-        process, self.process = self.process, None
-        if process is not None:
-            if process.poll() is None:
-                process.kill()
-            process.wait(timeout=3)
-            for stream in (process.stdin, process.stdout):
-                if stream:
-                    stream.close()
-
-    def _start(self) -> None:
-        if self.process is not None and self.process.poll() is None:
-            return
-        self.close()
-        self.process = subprocess.Popen(
-            [str(RAG_PYTHON), str(RAG_WORKER)], cwd=str(ROOT), stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, bufsize=1,
-        )
-        assert self.process.stdin and self.process.stdout
-        os.set_blocking(self.process.stdin.fileno(), False)
-        os.set_blocking(self.process.stdout.fileno(), False)
-
-    def request(self, payload: dict[str, Any], timeout: float | None = None) -> dict[str, Any]:
-        import json
-        maximum_wait = min(60.0, max(1.0, float(os.getenv("DERMAGUARD_RAG_WORKER_TIMEOUT", "20"))))
-        wait = maximum_wait if timeout is None else min(maximum_wait, max(0.0, timeout))
-        if wait <= 0:
-            raise TimeoutError("本地嵌入工具预算已耗尽")
-        deadline = time.monotonic() + wait
-        # The lock covers the entire request/response pair, including the cooldown.
-        # It prevents concurrent callers from starting duplicate failed workers.
-        if not self.lock.acquire(timeout=wait):
-            raise TimeoutError("本地嵌入队列繁忙，使用 BM25")
-        try:
-            if time.monotonic() < self.unavailable_until:
-                raise RuntimeError("本地嵌入暂不可用，使用 BM25")
-            try:
-                self._start()
-                assert self.process and self.process.stdin and self.process.stdout
-                message = (json.dumps(payload, ensure_ascii=False) + "\n").encode()
-                sent = 0
-                while sent < len(message):
-                    remaining = deadline - time.monotonic()
-                    if remaining <= 0:
-                        raise TimeoutError("本地医学嵌入模型响应超时")
-                    _, writable, _ = select.select([], [self.process.stdin], [], remaining)
-                    if not writable:
-                        raise TimeoutError("本地医学嵌入模型响应超时")
-                    try:
-                        sent += os.write(self.process.stdin.fileno(), message[sent:sent + 65536])
-                    except BlockingIOError:
-                        continue
-                response = bytearray()
-                while b"\n" not in response:
-                    remaining = deadline - time.monotonic()
-                    if remaining <= 0:
-                        raise TimeoutError("本地医学嵌入模型响应超时")
-                    readable, _, _ = select.select([self.process.stdout], [], [], remaining)
-                    if not readable:
-                        raise TimeoutError("本地医学嵌入模型响应超时")
-                    try:
-                        block = os.read(self.process.stdout.fileno(), 65536)
-                    except BlockingIOError:
-                        continue
-                    if not block:
-                        raise RuntimeError("本地 RAG 模型进程未返回结果")
-                    response.extend(block)
-                    if len(response) > 8_000_000:
-                        raise RuntimeError("本地 RAG 响应超出限制")
-                result = json.loads(bytes(response).split(b"\n", 1)[0])
-                if result.get("error"):
-                    raise RuntimeError(str(result["error"]))
-                return result
-            except Exception:
-                self.unavailable_until = time.monotonic() + 60.0
-                self.close()
-                raise
-        finally:
-            self.lock.release()
-
-
-# Several application services use the same local corpus. Share its model process.
-_MODEL_CLIENT = RagModelClient()
-atexit.register(_MODEL_CLIENT.close)
-
-
 class LocalRagRetriever:
-    """Multi-query BM25 + medical Dense retrieval, fused with reciprocal ranks.
-
-    Search scores describe relevance only. A caller must read and assess evidence
-    before deciding whether it supports an answer.
-    """
+    """Read versioned citations and search the bundled corpus when no index is available."""
 
     def __init__(self, config: AppConfig | None = None, document_dir: Path = DOCUMENT_DIR) -> None:
         self.config = config or get_config()
+        self.document_dir = document_dir
         self.documents = [chunk for path in sorted(document_dir.glob("*.md")) for chunk in _structured_chunks(path)]
         # Preserve the first legacy document id, disambiguating reused ids across
         # distinct source pages. Chunk ids are globally unique and deterministic.
@@ -316,15 +198,6 @@ class LocalRagRetriever:
         self.searchable_documents = [self._searchable(doc) for doc in self.documents]
         self.corpus_tokens = [_tokens(text) for text in self.searchable_documents]
         self.bm25 = BM25Index(self.corpus_tokens)
-        self.model_client = _MODEL_CLIENT
-        # Lazy loading keeps application construction free of unbudgeted model
-        # waits. The first budgeted search encodes and caches the corpus.
-        self.last_backend = "BM25 + IlhaEmbed Dense / RRF（待检索）" if self.advanced_enabled else "BM25（Dense 未开启）"
-
-    @property
-    def advanced_enabled(self) -> bool:
-        return os.getenv("DERMAGUARD_RAG_ADVANCED", "0").strip().lower() in {"1", "true", "yes", "on"}
-
     @staticmethod
     def _searchable(doc: dict[str, Any]) -> str:
         important = [str(doc.get("title", "")), str(doc.get("section", "")), *doc.get("conditions", []),
@@ -341,6 +214,8 @@ class LocalRagRetriever:
                 "year": str(doc["year"]), "section": str(doc["section"]), "page": str(doc["page"]),
                 "version": str(doc["version"])},
             "retrieval_backend": backend, "query": "",
+            **{k: doc[k] for k in ("modality", "asset_url", "parent_block", "parser", "positions", "table_rows",
+                 "attribution", "license", "collection", "entity_ids", "mesh_ids") if k in doc},
             "source_kind": str(doc["source_kind"]), "authoritative": bool(doc["authoritative"]),
             "canonical_source": str(doc["canonical_source"]),
             "stored_in_database": True, "source_scope": "本地知识库",
@@ -350,44 +225,27 @@ class LocalRagRetriever:
         return self.search_many([query], top_k=top_k or self.config.rag.top_k)
 
     def search_many(self, queries: list[str], top_k: int = 12, timeout: float | None = None) -> list[dict[str, Any]]:
-        deadline = None if timeout is None else time.monotonic() + max(0.0, timeout)
         queries = list(dict.fromkeys(query.strip()[:1200] for query in queries if query.strip()))[:8]
         if not queries or not self.documents:
-            self.last_backend = "本地知识库（空查询或空语料）"
             return []
         limit = max(1, min(40, top_k))
+        from backend.app.services.knowledge.retrieval import persistent_retrieval
+        persistent = persistent_retrieval(self)
+        if persistent:
+            try:
+                result = persistent.search(queries, limit, timeout=timeout)
+                if result is not None:
+                    return result
+            except SQLAlchemyError:
+                pass
         expanded = [_expand_query(query) for query in queries]
         lexical = [self.bm25.score(query) for query in expanded]
-        dense: list[list[float]] | None = None
-        if self.advanced_enabled:
-            try:
-                rows = self.model_client.request({
-                    "action": "dense_queries", "queries": expanded, "documents": self.searchable_documents,
-                }, timeout=None if deadline is None else max(0.0, deadline - time.monotonic()))["scores"]
-                if len(rows) != len(expanded) or any(len(row) != len(self.documents) for row in rows):
-                    raise ValueError("本地嵌入分数形状无效")
-                dense = [[float(value) for value in row] for row in rows]
-                if any(not math.isfinite(value) for row in dense for value in row):
-                    raise ValueError("本地嵌入分数包含非有限值")
-                backend = "BM25 + IlhaEmbed Dense / RRF"
-            except Exception:
-                dense = None
-                backend = "BM25（Dense 不可用，已降级）"
-        else:
-            backend = "BM25（Dense 未开启）"
-        # Compatibility only. Request results carry their own local backend;
-        # another concurrent search may update this shared diagnostic field.
-        self.last_backend = backend
-
         rrf = [0.0] * len(self.documents)
-        # Bound per-channel candidate depth; do not reward zero lexical matches.
-        for channel in [lexical, *([dense] if dense is not None else [])]:
-            for row in channel:
-                ranked = sorted(range(len(row)), key=lambda i: (-row[i], str(self.documents[i]["id"])))
-                for rank, index in enumerate((i for i in ranked if row[i] > 0), start=1):
-                    if rank > 24:
-                        break
-                    rrf[index] += 1.0 / (60 + rank)
+        # Combine lexical hits from several queries without rewarding empty matches.
+        for row in lexical:
+            ranked = sorted(range(len(row)), key=lambda i: (-row[i], str(self.documents[i]["id"])))
+            for rank, index in enumerate((i for i in ranked[:24] if row[i] > 0), start=1):
+                rrf[index] += 1.0 / (60 + rank)
         order = sorted(range(len(self.documents)), key=lambda i: (-rrf[i], str(self.documents[i]["id"])))
         # Return independent source pages. Reading neighbors supplies adjacent
         # sections without presenting one page as several independent sources.
@@ -406,17 +264,15 @@ class LocalRagRetriever:
         results = []
         for index in selected[:limit]:
             bm25 = max(row[index] for row in lexical)
-            semantic = max((row[index] for row in dense), default=0.0) if dense is not None else None
             matched = sorted(query_tokens.intersection(self.corpus_tokens[index]))
             coverage = len(matched) / max(1, len(query_tokens))
             # Absolute bounded transform, never normalized by this query's best
             # result. This is a ranking hint, not a calibrated truth probability.
-            lexical_relevance = (1.0 - math.exp(-bm25 / 8.0)) * math.sqrt(coverage)
-            score = lexical_relevance if semantic is None else 0.35 * lexical_relevance + 0.65 * max(0, semantic)
-            item = self._result(self.documents[index], backend=backend)
+            score = (1.0 - math.exp(-bm25 / 8.0)) * math.sqrt(coverage)
+            item = self._result(self.documents[index], backend="本地文档 BM25")
             item.update({
                 "score": round(max(0.0, min(1.0, score)), 6),
-                "retrieval_scores": {"bm25": round(bm25, 6), "dense": semantic, "rrf": round(rrf[index], 8)},
+                "retrieval_scores": {"bm25": round(bm25, 6), "rrf": round(rrf[index], 8)},
                 "lexical_coverage": round(coverage, 6), "matched_terms": matched,
                 "query": "；".join(expanded), "queries": queries,
             })
@@ -425,9 +281,18 @@ class LocalRagRetriever:
 
     def read(self, evidence_ids: list[str], include_neighbors: bool = True) -> list[dict[str, Any]]:
         requested = list(dict.fromkeys(str(item) for item in evidence_ids))[:12]
+        from backend.app.services.knowledge.retrieval import persistent_retrieval
+        persistent = persistent_retrieval(self)
+        try:
+            stored = persistent.read(requested, include_neighbors) if persistent else []
+        except SQLAlchemyError:
+            stored = []
+        stored_ids = {item["id"] for item in stored}
         primary_ids = set(requested)
         selected: dict[str, tuple[dict[str, Any], str]] = {}
         for evidence_id in requested:
+            if evidence_id in stored_ids:
+                continue
             doc = self.by_id.get(evidence_id)
             if doc is None:
                 continue
@@ -441,4 +306,4 @@ class LocalRagRetriever:
             item = self._result(doc)
             item.update({"is_neighbor": evidence_id not in primary_ids, "requested_evidence_id": requested_id})
             results.append(item)
-        return results
+        return stored + [item for item in results if item["id"] not in stored_ids]

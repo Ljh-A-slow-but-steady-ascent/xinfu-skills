@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from backend.app.services.privacy.network import test_auth_disabled
+
 import time
 from typing import Any, Protocol
 
@@ -55,6 +57,10 @@ class ToolRegistry:
             raise KeyError(f"unknown tool: {tool_name}")
         self.validate_arguments(tool_name, arguments)
         context = context or ToolContext()
+        if self.repository is not None and not test_auth_disabled():
+            for case in {context.case_id, arguments.get("case_id")} - {None, ""}:
+                if context.user_id is None or not self.repository.case_belongs_to_user(case, context.user_id):
+                    raise PermissionError("病例不存在或当前账号无权访问")
         started = time.perf_counter()
         success = False
         result: dict[str, Any] = {}

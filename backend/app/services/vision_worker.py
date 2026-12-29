@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import atexit
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -49,19 +50,42 @@ class VisionWorker:
         os.set_blocking(self.process.stdout.fileno(), False)
 
     def predict(self, image_path: Path | None, metadata: dict[str, Any], *,
-                mode: str = "image_text", top_k: int = 3, timeout: float = 300) -> dict:
+                mode: str = "image_text", top_k: int = 3, timeout: float = 300,
+                prompt_override: str | None = None) -> dict:
         if not self.slots.acquire(blocking=False):
             raise RuntimeError("图片分析队列已满，请稍后重试")
         try:
+            deadline = time.monotonic() + timeout
             if not self.lock.acquire(timeout=timeout):
                 raise TimeoutError("图片分析排队超时，请稍后重试")
             try:
-                return self._request({"image": str(image_path) if image_path else None,
-                                      "metadata": metadata, "mode": mode, "top_k": top_k}, timeout)
+                payload = {"image": str(image_path) if image_path else None,
+                           "metadata": metadata, "mode": mode, "top_k": top_k}
+                if prompt_override is not None:
+                    payload["prompt_override"] = prompt_override
+                if shared_gpu := os.getenv("XINFU_VISION_REQUEST_LOCK"):
+                    return self._shared_request(payload, deadline, shared_gpu)
+                return self._request(payload, max(0, deadline - time.monotonic()))
             finally:
                 self.lock.release()
         finally:
             self.slots.release()
+
+    def _shared_request(self, payload: dict, deadline: float, lock_file: str) -> dict:
+        # Visitor processes share one GPU slot, but each image stays inside its own namespace.
+        with Path(lock_file).open("rb") as slot:
+            while time.monotonic() < deadline:
+                try:
+                    fcntl.flock(slot, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    break
+                except BlockingIOError:
+                    time.sleep(.1)
+            else:
+                raise TimeoutError("图片分析排队超时，请稍后重试")
+            try:
+                return self._request(payload, max(0, deadline - time.monotonic()))
+            finally:
+                self.close()
 
     def _request(self, payload: dict, timeout: float) -> dict:
         deadline = time.monotonic() + timeout

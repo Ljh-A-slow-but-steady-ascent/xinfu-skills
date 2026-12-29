@@ -1,8 +1,9 @@
+import { LocalCitationLink } from "./PublishedCitation";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { BookOpen, Check, Code2, Copy, ImageOff, LoaderCircle } from "lucide-react";
-import { fetchBlob } from "./api";
+import { fetchBlob, request } from "./api";
 import "./markdown.css";
 
 const CITATION_PROTOCOL = "evidence-cite:";
@@ -144,16 +145,40 @@ function CodeBlock({ children }) {
   </div>;
 }
 
-function MarkdownLink({ href, children, node: _node, ...props }) {
+function Citation({ id, number, token }) {
+  const [open, setOpen] = useState(false);
+  const [item, setItem] = useState(null);
+  const [error, setError] = useState("");
+  async function toggle() {
+    setOpen(!open);
+    if (open || item || !token) return;
+    try { setItem(await request(`/v1/knowledge/chunks/${encodeURIComponent(id)}`, {}, token)); }
+    catch (error) { setError(error.message); }
+  }
+  return <span className="md-inline-evidence">
+    <button type="button" className="md-citation" onClick={toggle} aria-expanded={open} title={id}>
+      <BookOpen size={11} aria-hidden="true" />依据 {number}
+    </button>
+    {open && <span className="md-citation-detail">
+      {error || (item ? <><strong>{item.title}</strong><span>{item.citation?.section} · {item.citation?.version}</span>
+        {item.relationship && <span>{item.relationship.subject.display_name} → {item.relationship.label} → {item.relationship.object.display_name}</span>}
+        <span>{item.content}</span>{/^https?:\/\//i.test(item.source) && <a href={item.source} target="_blank" rel="noreferrer">查看原文</a>}</>
+        : "读取资料…")}
+    </span>}
+  </span>;
+}
+
+function MarkdownLink({ href, children, token, node: _node, ...props }) {
   if (String(href || "").startsWith(CITATION_PROTOCOL)) {
     const match = /^evidence-cite:(\d+):(.*)$/.exec(href);
     if (match) {
       let id;
       try { id = decodeURIComponent(match[2]); } catch { id = match[2]; }
-      return <span className="md-citation" tabIndex={0} title={id} aria-label={`依据 ${match[1]}`}>
-        <BookOpen size={11} aria-hidden="true" />依据 {match[1]}
-      </span>;
+      return <Citation id={id} number={match[1]} token={token} />;
     }
+  }
+  if (href?.startsWith("/#knowledge?")) {
+    return <LocalCitationLink href={href}>{children}</LocalCitationLink>;
   }
   return <a {...props} href={href} target="_blank" rel="noreferrer noopener">{children}</a>;
 }
@@ -161,7 +186,7 @@ function MarkdownLink({ href, children, node: _node, ...props }) {
 export default function Markdown({ children, token, rarePackages }) {
   return <div className="rich-markdown"><ReactMarkdown urlTransform={safeUrlTransform}
     remarkPlugins={[remarkGfm, remarkEvidenceCitations]} components={{
-      a: MarkdownLink,
+      a: (props) => <MarkdownLink {...props} token={token} />,
       pre: CodeBlock,
       p: ({ children: content }) => <p className="md-paragraph">{content}</p>,
       h1: ({ children: content }) => <h1 className="md-heading">{content}</h1>,

@@ -6,12 +6,10 @@ from types import SimpleNamespace
 import httpx
 import pytest
 
-from backend.app.harness.open_source_agent import OpenSourceAgentRuntime
 from backend.app.mcp.schemas import ToolContext
 from backend.app.mcp.tools import webpage
 from backend.app.mcp.tools.web_search import WebSearchTool
 from backend.app.mcp.tools.webpage import ReadWebpageTool, extract_text, public_url
-from backend.app.services.privacy import EgressGuard
 
 
 @pytest.fixture
@@ -115,27 +113,3 @@ async def test_reader_focuses_long_body_and_limits_model_context(monkeypatch):
     assert "09:00–17:00" in result["content"]
     assert len(result["content"]) == 1000
     assert result["truncated"] is True
-
-
-@pytest.mark.anyio
-async def test_public_tool_cache_and_shared_call_budget_are_per_request():
-    calls = []
-
-    class Registry:
-        async def invoke(self, name, arguments, context):
-            calls.append((name, arguments))
-            return SimpleNamespace(result={"status": "ok", "results": []})
-
-    runtime = OpenSourceAgentRuntime(Registry(), EgressGuard())
-    kwargs = dict(user_id=1, conversation_id="budget", case_id=None, on_event=lambda *args: None, proposals=[])
-    tools = {tool.name: tool for tool in runtime._tools(**kwargs)}
-    await tools["web_search"].ainvoke({"query": "same query"})
-    await tools["web_search"].ainvoke({"query": "same query"})
-    for index in range(5):
-        await tools["read_webpage"].ainvoke({"url": f"https://example.org/{index}"})
-    blocked = json.loads(await tools["web_search"].ainvoke({"query": "extra query"}))
-    assert len(calls) == 6
-    assert blocked["status"] == "budget_exhausted"
-    fresh = {tool.name: tool for tool in runtime._tools(**kwargs)}
-    await fresh["web_search"].ainvoke({"query": "same query"})
-    assert len(calls) == 7

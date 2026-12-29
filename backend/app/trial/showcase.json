@@ -1,0 +1,24 @@
+{
+  "image_id": "PAT_785_1479_108.png",
+  "sha256": "c69d5ed7fd6f1b1d03219517468db7d04d47fbef26db40ca0123ba76669b06cc",
+  "source_url": "https://data.mendeley.com/datasets/zr7vgbcyr2/1",
+  "history_input": "This is a 77-year-old elderly female patient with a 15.0mm, elevated, itchy, growing lesion on the nose and Fitzpatrick skin type 4.",
+  "visit": {
+    "name": "王某",
+    "outpatient_no": "XF-PAD-785-1479",
+    "age": 77,
+    "sex": "女",
+    "chief_complaint": "鼻部皮损增大，伴瘙痒。",
+    "lesion_site": "鼻部",
+    "medical_history": "无个人皮肤癌史，无其他肿瘤史。",
+    "visit_note": {
+      "visit_type": "first",
+      "template_version": "skin-first@1",
+      "distribution": "鼻部",
+      "present_illness": "皮损增大，伴瘙痒。外观变化项记为否，无疼痛、出血。",
+      "examination": "鼻部皮损 15 × 15 mm，隆起。Fitzpatrick 皮肤分型 IV 型。",
+      "investigations": "PAD-UFES-20 v1，原图 PAT_785_1479_108.png，病灶 1479。数据集诊断标签 BCC（基底细胞癌），活检字段 biopsed=True。"
+    }
+  },
+  "measurements": {"long_mm": 15, "short_mm": 15}
+}

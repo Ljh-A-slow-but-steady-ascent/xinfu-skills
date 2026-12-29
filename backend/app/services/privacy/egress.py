@@ -133,6 +133,9 @@ class EgressGuard:
     def check(self, request: EgressRequest) -> EgressDecision:
         started = time.perf_counter()
         reasons = _inspect(request.payload)
+        from backend.app.services.privacy.network import hospital_mode
+        if hospital_mode() and request.channel == "http":
+            reasons.append("HOSPITAL_PUBLIC_NETWORK_DISABLED")
         sanitized = sanitize_for_storage(request.payload)
         serialized_before = json.dumps(sanitized, ensure_ascii=False, default=str)
         sanitized_fields = sorted(
@@ -165,5 +168,7 @@ class EgressGuard:
     def enforce(self, request: EgressRequest) -> EgressDecision:
         decision = self.check(request)
         if not decision.allowed:
+            if "HOSPITAL_PUBLIC_NETWORK_DISABLED" in decision.blocked_reasons:
+                raise EgressBlockedError("院内工作台使用本地医学资料")
             raise EgressBlockedError("RAW_IMAGE BLOCK policy: outbound payload rejected")
         return decision

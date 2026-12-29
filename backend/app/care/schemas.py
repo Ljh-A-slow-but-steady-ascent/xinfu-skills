@@ -20,6 +20,10 @@ class CarePathwayLevel(str, Enum):
 class CandidatePrediction(StrictModel):
     label: str
     score: float = Field(ge=0, le=1)
+    raw_label: str | None = None
+    label_en: str | None = None
+    entity_id: str | None = None
+    label_entity_id: str | None = None
 
 
 class ClinicalMetadata(StrictModel):
@@ -46,6 +50,9 @@ class VisualEvidence(StrictModel):
     case_id: str
     model: str
     candidate_set: str
+    mode: str | None = None
+    task: str | None = None
+    model_version: str | None = None
     top_predictions: list[CandidatePrediction]
     image_quality: float = Field(ge=0, le=1)
     supports_triage: bool

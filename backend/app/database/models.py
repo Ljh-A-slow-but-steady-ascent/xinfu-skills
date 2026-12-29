@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, Integer, String, Text
+from sqlalchemy import Boolean, DateTime, Integer, LargeBinary, String, Text, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -16,7 +16,7 @@ class UserRecord(Base):
     username: Mapped[str] = mapped_column(String(80), unique=True, index=True)
     password_hash: Mapped[str] = mapped_column(Text)
     full_name: Mapped[str] = mapped_column(String(120), default="医生")
-    role: Mapped[str] = mapped_column(String(20), default="clinician")
+    role: Mapped[str] = mapped_column(String(20), default="admin")
     active: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
@@ -27,6 +27,13 @@ class AuthSessionRecord(Base):
     user_id: Mapped[int] = mapped_column(Integer, index=True)
     expires_at: Mapped[datetime] = mapped_column(DateTime, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+
+class WorkspaceExtensionRecord(Base):
+    __tablename__ = "workspace_extensions"
+    user_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    kind: Mapped[str] = mapped_column(String(10), primary_key=True)
+    extension_id: Mapped[str] = mapped_column(String(64), primary_key=True)
 
 
 class PatientRecord(Base):
@@ -50,6 +57,7 @@ class CasePatientRecord(Base):
     patient_id: Mapped[str] = mapped_column(String(64), index=True)
     lesion_site: Mapped[str] = mapped_column(String(120))
     chief_complaint: Mapped[str] = mapped_column(Text)
+    visit_note_json: Mapped[str] = mapped_column(Text, default="{}")
     clinical_profile_json: Mapped[str] = mapped_column(Text, default="{}")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
@@ -218,4 +226,89 @@ class AuditEventRecord(Base):
     allowed: Mapped[bool] = mapped_column(Boolean)
     sanitized_fields_json: Mapped[str] = mapped_column(Text, default="[]")
     latency_ms: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+
+class CasePhenotypeRecord(Base):
+    __tablename__ = "case_phenotypes"
+    case_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    hpo_id: Mapped[str] = mapped_column(String(24), primary_key=True)
+    status: Mapped[str] = mapped_column(String(12))
+    label: Mapped[str] = mapped_column(Text)
+    source_type: Mapped[str] = mapped_column(String(20))
+    source_text: Mapped[str] = mapped_column(Text)
+    evidence_id: Mapped[str] = mapped_column(Text, default="")
+    knowledge_version: Mapped[str] = mapped_column(String(160))
+    updated_by: Mapped[int] = mapped_column(Integer)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+
+class PhenotypeRankingRecord(Base):
+    __tablename__ = "phenotype_rankings"
+    job_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    case_id: Mapped[str] = mapped_column(String(64), index=True)
+    snapshot: Mapped[str] = mapped_column(String(64))
+    task_type: Mapped[str] = mapped_column(String(40), default="phenotype_lirical")
+    knowledge_version: Mapped[str] = mapped_column(String(160))
+    ranking_version: Mapped[str] = mapped_column(String(160))
+    input_json: Mapped[str] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(20), default="QUEUED")
+    result_json: Mapped[str] = mapped_column(Text, default="{}")
+    error: Mapped[str] = mapped_column(Text, default="")
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+
+class EncounterLinkRecord(Base):
+    __tablename__ = "encounter_links"
+    __table_args__ = (UniqueConstraint("user_id", "external_id"),)
+    case_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[int] = mapped_column(Integer, index=True)
+    external_id: Mapped[str] = mapped_column(String(80))
+    visit_number: Mapped[str] = mapped_column(String(80))
+    source: Mapped[str] = mapped_column(String(20))
+
+
+class EncounterMaterialRecord(Base):
+    __tablename__ = "encounter_materials"
+    material_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    case_id: Mapped[str] = mapped_column(String(64), index=True)
+    kind: Mapped[str] = mapped_column(String(20))
+    filename: Mapped[str] = mapped_column(String(200))
+    media_type: Mapped[str] = mapped_column(String(64))
+    sha256: Mapped[str] = mapped_column(String(64))
+    data: Mapped[bytes] = mapped_column(LargeBinary, deferred=True)
+    metadata_json: Mapped[str] = mapped_column(Text, default="{}")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+
+class EncounterActivityRecord(Base):
+    __tablename__ = "encounter_activities"
+    activity_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    case_id: Mapped[str] = mapped_column(String(64), index=True)
+    kind: Mapped[str] = mapped_column(String(32))
+    material_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    conversation_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    payload_json: Mapped[str] = mapped_column(Text, default="{}")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+
+class AssistantConversationRecord(Base):
+    __tablename__ = "assistant_conversations"
+    conversation_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[int] = mapped_column(Integer, index=True)
+    case_id: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    title: Mapped[str] = mapped_column(String(80), default="")
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    base_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class EncounterReceiptRecord(Base):
+    __tablename__ = "encounter_receipts"
+    __table_args__ = (UniqueConstraint("case_id", "case_version"),)
+    receipt_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    case_id: Mapped[str] = mapped_column(String(64), index=True)
+    case_version: Mapped[str] = mapped_column(String(80))
+    submitted_by: Mapped[int] = mapped_column(Integer)
+    snapshot_json: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)

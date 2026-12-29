@@ -1,23 +1,31 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from datetime import datetime
 from typing import Any, Type
 from uuid import uuid4
 
 from pydantic import BaseModel
-from sqlalchemy import Engine, delete, select
+from sqlalchemy import JSON, Engine, cast, delete, func, select, update
 from sqlalchemy.orm import sessionmaker
 
 from backend.app.database.models import (
     AgentDocumentRecord,
     AgentEventRecord,
     AgentRunRecord,
+    AssistantConversationRecord,
+    EncounterActivityRecord,
+    EncounterLinkRecord,
+    EncounterMaterialRecord,
+    EncounterReceiptRecord,
     AuthSessionRecord,
     AuditEventRecord,
     CarePathwayRecord,
     CaseRecord,
     CasePatientRecord,
+    CasePhenotypeRecord,
+    PhenotypeRankingRecord,
     ChatMessageRecord,
     PatientRecord,
     ReportRecord,
@@ -30,6 +38,26 @@ from backend.app.database.models import (
     WorkspaceItemRecord,
 )
 from backend.app.database.repository import init_database
+
+
+def _fixture_patients():
+    return (
+        PatientRecord.outpatient_no.like("DEMO-XP-%") | PatientRecord.outpatient_no.like("SIM-P104-%")
+        | PatientRecord.name.like("%演示病例%") | PatientRecord.name.like("%（虚构）%")
+        | PatientRecord.name.like("%验收示例%") | PatientRecord.name.like("%验收病例%")
+        | PatientRecord.name.like("%测试病例%") | PatientRecord.name.like("%新建就诊核验%")
+    )
+
+
+def _fixture_cases():
+    historical = select(CasePatientRecord.case_id).join(
+        PatientRecord, PatientRecord.patient_id == CasePatientRecord.patient_id,
+    ).where(_fixture_patients())
+    return select(EncounterLinkRecord.case_id).where(EncounterLinkRecord.source == "simulation").union(historical)
+
+
+class StaleVisitVersion(ValueError):
+    pass
 
 
 class CaseRepository:
@@ -52,32 +80,13 @@ class CaseRepository:
             return content
         return f"## 患者病灶图像\n\n![患者病灶图片]({image_ref})\n\n{content}"
 
-    def create_case(
-        self,
-        case_id: str,
-        local_image_path: str,
-        image_sha256: str,
-        retention_mode: str,
-        mode: str,
-    ) -> None:
-        with self.sessions.begin() as db:
-            db.add(
-                CaseRecord(
-                    case_id=case_id,
-                    local_image_path=local_image_path,
-                    image_sha256=image_sha256,
-                    retention_mode=retention_mode,
-                    mode=mode,
-                )
-            )
-
     @staticmethod
     def user_public(user: UserRecord) -> dict[str, Any]:
         return {
             "id": user.id,
             "username": user.username,
             "full_name": user.full_name,
-            "role": user.role,
+            "role": "admin",
         }
 
     def get_user_by_username(self, username: str) -> UserRecord | None:
@@ -89,14 +98,12 @@ class CaseRepository:
         username: str,
         password_hash: str,
         full_name: str,
-        role: str = "clinician",
     ) -> UserRecord:
         with self.sessions.begin() as db:
             user = UserRecord(
                 username=username,
                 password_hash=password_hash,
                 full_name=full_name,
-                role=role,
             )
             db.add(user)
             db.flush()
@@ -118,49 +125,6 @@ class CaseRepository:
         with self.sessions.begin() as db:
             db.execute(delete(AuthSessionRecord).where(AuthSessionRecord.token_hash == token_hash))
 
-    def create_patient(
-        self,
-        *,
-        name: str,
-        sex: str,
-        age: int,
-        outpatient_no: str,
-        phone: str | None,
-        medical_history: str,
-        allergy_history: str,
-        created_by: int,
-    ) -> PatientRecord:
-        patient_id = f"PAT_{uuid4().hex[:12]}"
-        with self.sessions.begin() as db:
-            existing = db.scalar(select(PatientRecord).where(PatientRecord.outpatient_no == outpatient_no))
-            if existing is not None:
-                existing.name = name
-                existing.sex = sex
-                existing.age = age
-                existing.phone = phone
-                existing.medical_history = medical_history
-                existing.allergy_history = allergy_history
-                return existing
-            patient = PatientRecord(
-                patient_id=patient_id,
-                name=name,
-                sex=sex,
-                age=age,
-                outpatient_no=outpatient_no,
-                phone=phone,
-                medical_history=medical_history,
-                allergy_history=allergy_history,
-                created_by=created_by,
-            )
-            db.add(patient)
-            db.flush()
-            return patient
-
-    def get_patient(self, patient_id: str) -> PatientRecord | None:
-        with self.sessions() as db:
-            return db.get(PatientRecord, patient_id)
-
-
     @staticmethod
     def patient_public(item: PatientRecord) -> dict[str, Any]:
         return {
@@ -176,39 +140,69 @@ class CaseRepository:
             "updated_at": item.updated_at.isoformat(),
         }
 
-    def link_case_patient(
-        self,
-        case_id: str,
-        patient_id: str,
-        lesion_site: str,
-        chief_complaint: str,
-        clinical_profile: dict[str, Any],
-    ) -> None:
-        with self.sessions.begin() as db:
-            db.add(CasePatientRecord(
-                case_id=case_id,
-                patient_id=patient_id,
-                lesion_site=lesion_site,
-                chief_complaint=chief_complaint,
-                clinical_profile_json=self._json(clinical_profile),
-            ))
+    def create_outpatient_case(self, fields, user_id, *, db=None):
+        if db is None:
+            with self.sessions.begin() as transaction:
+                return self.create_outpatient_case(fields, user_id, db=transaction)
+        case_id = f"CASE_{uuid4().hex[:12]}"
+        patient = db.scalar(select(PatientRecord).where(PatientRecord.outpatient_no == fields["outpatient_no"]))
+        if patient is None:
+            identity = {key: fields[key] for key in ("name", "outpatient_no", "sex", "age", "phone",
+                                                      "medical_history", "allergy_history")}
+            patient = PatientRecord(patient_id=f"PAT_{uuid4().hex[:12]}", created_by=user_id, **identity)
+            db.add(patient)
+        elif patient.created_by != user_id or any(getattr(patient, k) != fields[k] for k in ("name", "sex", "age")):
+            raise ValueError("门诊号与本账号的患者资料不匹配")
+        else:
+            for key in ("phone", "medical_history", "allergy_history"):
+                if fields.get(key):
+                    setattr(patient, key, fields[key])
+        db.add(CaseRecord(case_id=case_id, local_image_path="", image_sha256="", mode="clinician", retention_mode="local"))
+        db.add(CasePatientRecord(case_id=case_id, patient_id=patient.patient_id, lesion_site=fields["lesion_site"],
+                                 chief_complaint=fields["chief_complaint"], visit_note_json=self._json(fields["visit_note"])))
+        return case_id
 
-    def get_case_patient(self, case_id: str) -> dict[str, Any] | None:
-        with self.sessions() as db:
-            link = db.get(CasePatientRecord, case_id)
-            if link is None:
-                return None
-            patient = db.get(PatientRecord, link.patient_id)
-            if patient is None:
-                return None
-            result = self.patient_public(patient)
-            result.update({
-                "case_id": case_id,
-                "lesion_site": link.lesion_site,
-                "chief_complaint": link.chief_complaint,
-                "clinical_profile": json.loads(link.clinical_profile_json or "{}"),
-            })
-            return result
+    def get_case_patient(self, case_id: str, *, db=None) -> dict[str, Any] | None:
+        if db is None:
+            with self.sessions() as session:
+                return self.get_case_patient(case_id, db=session)
+        link = db.get(CasePatientRecord, case_id)
+        if link is None:
+            return None
+        patient = db.get(PatientRecord, link.patient_id)
+        if patient is None:
+            return None
+        result = self.patient_public(patient)
+        case = db.get(CaseRecord, case_id)
+        result.update({
+            "case_id": case_id,
+            "has_image": bool(case and case.local_image_path),
+            "lesion_site": link.lesion_site,
+            "chief_complaint": link.chief_complaint,
+            "visit_note": json.loads(link.visit_note_json or "{}"),
+            "clinical_profile": json.loads(link.clinical_profile_json or "{}"),
+        })
+        return result
+
+    def case_version(self, case_id: str, *, db=None, lock: bool = False, owner: int | None = None) -> str:
+        if db is None:
+            with self.sessions() as session:
+                return self.case_version(case_id, db=session, owner=owner)
+        if lock:
+            # Acquire the case write lock before reading the version.
+            db.execute(update(CasePatientRecord).where(CasePatientRecord.case_id == case_id)
+                       .values(case_id=CasePatientRecord.case_id))
+        link = db.get(CasePatientRecord, case_id)
+        case = db.get(CaseRecord, case_id)
+        patient = db.get(PatientRecord, link.patient_id) if link else None
+        if owner is not None and (not patient or patient.created_by != owner or not case):
+            raise KeyError("病例不存在")
+        if not link or not patient or not case:
+            return ""
+        return hashlib.sha256(self._json([
+            case.image_sha256, link.patient_id, link.lesion_site, link.chief_complaint,
+            link.visit_note_json, link.clinical_profile_json, patient.updated_at.isoformat(),
+        ]).encode()).hexdigest()
 
     def update_case_patient(
         self,
@@ -220,6 +214,7 @@ class CaseRepository:
     ) -> dict[str, Any]:
         """Apply an allow-listed patch without replacing patient identity."""
         with self.sessions.begin() as db:
+            self.case_version(case_id, db=db, lock=True)
             link = db.get(CasePatientRecord, case_id)
             if link is None:
                 raise KeyError(f"case patient not found: {case_id}")
@@ -234,37 +229,11 @@ class CaseRepository:
             raise KeyError(f"case patient not found: {case_id}")
         return updated
 
-    def create_report(
-        self,
-        *, case_id: str, patient_id: str, content: str, structured: dict[str, Any],
-        provider: str, model: str, created_by: int,
-    ) -> ReportRecord:
-        report_id = f"RPT_{uuid4().hex[:12]}"
-        filename = f"{patient_id}-{report_id[-6:]}-辅助诊断报告.md"
-        with self.sessions.begin() as db:
-            report = ReportRecord(
-                report_id=report_id,
-                case_id=case_id,
-                patient_id=patient_id,
-                filename=filename,
-                content=content,
-                structured_json=self._json(structured),
-                provider=provider,
-                model=model,
-                created_by=created_by,
-            )
-            db.add(report)
-            db.add(ReportRevisionRecord(
-                report_id=report_id, content=content, editor_user_id=created_by
-            ))
-            db.flush()
-            return report
-
     def list_reports(
         self, query: str = "", limit: int = 200, user_id: int | None = None,
     ) -> list[dict[str, Any]]:
         with self.sessions() as db:
-            statement = select(ReportRecord).order_by(ReportRecord.updated_at.desc()).limit(limit)
+            statement = select(ReportRecord).where(ReportRecord.case_id.not_in(_fixture_cases())).order_by(ReportRecord.updated_at.desc()).limit(limit)
             if user_id is not None:
                 statement = statement.where(ReportRecord.created_by == user_id)
             records = db.scalars(statement).all()
@@ -280,6 +249,7 @@ class CaseRepository:
 
     @staticmethod
     def _report_public(item: ReportRecord, patient: PatientRecord | None = None) -> dict[str, Any]:
+        structured = json.loads(item.structured_json or "{}")
         return {
             "report_id": item.report_id,
             "case_id": item.case_id,
@@ -287,21 +257,15 @@ class CaseRepository:
             "patient_name": patient.name if patient else "",
             "outpatient_no": patient.outpatient_no if patient else "",
             "filename": item.filename,
-            "content": CaseRepository._with_case_image(item.content, item.filename, item.case_id),
-            "structured": json.loads(item.structured_json or "{}"),
+            "content": CaseRepository._with_case_image(item.content, item.filename, item.case_id)
+            if structured.get("has_image", True) else item.content,
+            "structured": structured,
             "provider": item.provider,
             "model": item.model,
             "status": item.status,
             "created_at": item.created_at.isoformat(),
             "updated_at": item.updated_at.isoformat(),
         }
-
-    def get_report(self, report_id: str) -> dict[str, Any] | None:
-        with self.sessions() as db:
-            item = db.get(ReportRecord, report_id)
-            if item is None:
-                return None
-            return self._report_public(item, db.get(PatientRecord, item.patient_id))
 
     def get_report_for_user(self, report_id: str, user_id: int) -> dict[str, Any] | None:
         """Return a report only when it belongs to the authenticated clinician."""
@@ -375,18 +339,6 @@ class CaseRepository:
             return self.get_agent_document(resource_id, user_id)
         return None
 
-    def update_report(self, report_id: str, content: str, editor_user_id: int, status: str = "final") -> dict[str, Any]:
-        with self.sessions.begin() as db:
-            item = db.get(ReportRecord, report_id)
-            if item is None or item.created_by != editor_user_id:
-                raise KeyError(f"report not found: {report_id}")
-            item.content = content
-            item.status = status
-            item.updated_at = datetime.utcnow()
-            db.add(ReportRevisionRecord(report_id=report_id, content=content, editor_user_id=editor_user_id))
-            db.flush()
-            return self._report_public(item, db.get(PatientRecord, item.patient_id))
-
     @staticmethod
     def _agent_document_public(item: AgentDocumentRecord) -> dict[str, Any]:
         return {
@@ -403,19 +355,20 @@ class CaseRepository:
 
     def create_agent_document(
         self, *, user_id: int, conversation_id: str, case_id: str | None,
-        title: str, filename: str, content: str,
+        title: str, filename: str, content: str, db=None,
     ) -> dict[str, Any]:
-        document_id = f"DOC_{uuid4().hex[:12]}"
-        with self.sessions.begin() as db:
-            content = self._with_case_image(content, filename, case_id)
-            item = AgentDocumentRecord(
-                document_id=document_id, user_id=user_id,
-                conversation_id=conversation_id, case_id=case_id,
-                title=title, filename=filename, content=content,
-            )
-            db.add(item)
-            db.flush()
-            return self._agent_document_public(item)
+        if db is None:
+            with self.sessions.begin() as transaction:
+                return self.create_agent_document(user_id=user_id, conversation_id=conversation_id, case_id=case_id,
+                                                  title=title, filename=filename, content=content, db=transaction)
+        item = AgentDocumentRecord(
+            document_id=f"DOC_{uuid4().hex[:12]}", user_id=user_id,
+            conversation_id=conversation_id, case_id=case_id,
+            title=title, filename=filename, content=self._with_case_image(content, filename, case_id),
+        )
+        db.add(item)
+        db.flush()
+        return self._agent_document_public(item)
 
     def list_agent_documents(
         self, *, user_id: int, conversation_id: str | None = None, limit: int = 200,
@@ -477,20 +430,6 @@ class CaseRepository:
             content=source["content"],
         )
 
-    def copy_report(self, report_id: str, user_id: int) -> dict[str, Any]:
-        source = self.get_report_for_user(report_id, user_id)
-        if source is None:
-            raise KeyError("报告不存在")
-        record = self.create_report(
-            case_id=source["case_id"], patient_id=source["patient_id"],
-            content=source["content"], structured=source["structured"],
-            provider=source["provider"], model=source["model"], created_by=user_id,
-        )
-        copied = self.get_report_for_user(record.report_id, user_id)
-        if copied is None:
-            raise RuntimeError("报告复制失败")
-        return copied
-
     def delete_agent_document(self, document_id: str, user_id: int) -> bool:
         """Delete one clinician-owned document and its folder placement."""
         with self.sessions.begin() as db:
@@ -504,20 +443,6 @@ class CaseRepository:
             ))
             db.delete(item)
             return True
-
-    def delete_report(self, report_id: str, user_id: int | None = None) -> bool:
-        with self.sessions.begin() as db:
-            report = db.get(ReportRecord, report_id)
-            if report is None or (user_id is not None and report.created_by != user_id):
-                return False
-            db.execute(delete(WorkspaceItemRecord).where(
-                WorkspaceItemRecord.resource_type == "report",
-                WorkspaceItemRecord.resource_id == report_id,
-                *([WorkspaceItemRecord.user_id == user_id] if user_id is not None else []),
-            ))
-            db.execute(delete(ReportRevisionRecord).where(ReportRevisionRecord.report_id == report_id))
-            result = db.execute(delete(ReportRecord).where(ReportRecord.report_id == report_id))
-            return bool(result.rowcount)
 
     def get_case(self, case_id: str) -> CaseRecord | None:
         with self.sessions() as db:
@@ -533,7 +458,7 @@ class CaseRepository:
         needle = query.strip().lower()
         with self.sessions() as db:
             records = db.scalars(
-                select(CaseRecord).order_by(CaseRecord.created_at.desc()).limit(limit)
+                select(CaseRecord).where(CaseRecord.case_id.not_in(_fixture_cases())).order_by(CaseRecord.created_at.desc()).limit(limit)
             ).all()
             output: list[dict[str, Any]] = []
             folder_items: set[str] | None = None
@@ -556,6 +481,7 @@ class CaseRepository:
                         patient.name if patient else "",
                         patient.outpatient_no if patient else "",
                         link.lesion_site if link else "",
+                        link.chief_complaint if link else "",
                     ]
                 ).lower()
                 if needle and needle not in searchable:
@@ -603,6 +529,14 @@ class CaseRepository:
             return output
 
 
+    def is_fixture_case(self, case_id: str, *, db=None) -> bool:
+        if db is None:
+            with self.sessions() as session:
+                return self.is_fixture_case(case_id, db=session)
+        return bool(db.scalar(select(CaseRecord.case_id).where(
+            CaseRecord.case_id == case_id, CaseRecord.case_id.in_(_fixture_cases()),
+        )))
+
     def case_belongs_to_user(self, case_id: str, user_id: int) -> bool:
         with self.sessions() as db:
             link = db.get(CasePatientRecord, case_id)
@@ -611,33 +545,44 @@ class CaseRepository:
             patient = db.get(PatientRecord, link.patient_id)
             return patient is not None and patient.created_by == user_id
 
-    def update_case_record(self, case_id: str, payload: dict[str, Any]) -> dict[str, Any]:
-        with self.sessions.begin() as db:
-            link = db.get(CasePatientRecord, case_id)
-            if link is None:
-                raise KeyError("病例尚未关联患者")
-            patient = db.get(PatientRecord, link.patient_id)
-            if patient is None:
-                raise KeyError("患者不存在")
-            for field in ("name", "sex", "age", "phone", "medical_history", "allergy_history"):
-                if field in payload and payload[field] is not None:
-                    setattr(patient, field, payload[field])
-            if payload.get("outpatient_no"):
-                duplicate = db.scalar(select(PatientRecord).where(
-                    PatientRecord.outpatient_no == payload["outpatient_no"],
-                    PatientRecord.patient_id != patient.patient_id,
-                ))
-                if duplicate is not None:
-                    raise ValueError("门诊号已被其他患者使用")
-                patient.outpatient_no = payload["outpatient_no"]
-            if payload.get("lesion_site") is not None:
-                link.lesion_site = payload["lesion_site"]
-            if payload.get("chief_complaint") is not None:
-                link.chief_complaint = payload["chief_complaint"]
-            if payload.get("clinical_profile") is not None:
-                link.clinical_profile_json = self._json(payload["clinical_profile"])
-            patient.updated_at = datetime.utcnow()
-        updated = self.get_case_patient(case_id)
+    def update_case_record(self, case_id: str, payload: dict[str, Any], *, expected_version=None, db=None) -> dict[str, Any]:
+        if db is None:
+            with self.sessions.begin() as transaction:
+                return self.update_case_record(case_id, payload, expected_version=expected_version, db=transaction)
+        current_version = self.case_version(case_id, db=db, lock=True)
+        if expected_version is not None and expected_version != current_version:
+            raise StaleVisitVersion("病历已有更新，请重新打开编辑后核对")
+        link = db.get(CasePatientRecord, case_id)
+        if link is None:
+            raise KeyError("病例尚未关联患者")
+        patient = db.get(PatientRecord, link.patient_id)
+        if patient is None:
+            raise KeyError("患者不存在")
+        for field in ("name", "sex", "age", "phone", "medical_history", "allergy_history"):
+            if field in payload and payload[field] is not None:
+                setattr(patient, field, payload[field])
+        if payload.get("outpatient_no"):
+            duplicate = db.scalar(select(PatientRecord).where(
+                PatientRecord.outpatient_no == payload["outpatient_no"],
+                PatientRecord.patient_id != patient.patient_id,
+            ))
+            if duplicate is not None:
+                raise ValueError("门诊号已被其他患者使用")
+            patient.outpatient_no = payload["outpatient_no"]
+        if payload.get("lesion_site") is not None:
+            link.lesion_site = payload["lesion_site"]
+        if payload.get("chief_complaint") is not None:
+            link.chief_complaint = payload["chief_complaint"]
+        if payload.get("visit_note") is not None:
+            note = payload["visit_note"]
+            if json.loads(link.visit_note_json or "{}") != note:
+                db.add(EncounterActivityRecord(activity_id=uuid4().hex, case_id=case_id, kind="note",
+                                              payload_json=self._json({"template_version": note.get("template_version")})))
+            link.visit_note_json = self._json(note)
+        if payload.get("clinical_profile") is not None:
+            link.clinical_profile_json = self._json(payload["clinical_profile"])
+        patient.updated_at = datetime.utcnow()
+        updated = self.get_case_patient(case_id, db=db)
         if updated is None:
             raise KeyError("病例更新失败")
         return updated
@@ -645,6 +590,7 @@ class CaseRepository:
     def delete_case_record(self, case_id: str, user_id: int | None = None) -> str:
         """Delete one case and its dependent records; return its image path."""
         with self.sessions.begin() as db:
+            self.case_version(case_id, db=db, lock=True)
             case = db.get(CaseRecord, case_id)
             if case is None:
                 raise KeyError("病例不存在")
@@ -662,7 +608,9 @@ class CaseRepository:
                 db.execute(delete(AgentEventRecord).where(AgentEventRecord.run_id.in_(run_ids)))
             for model in (ReportRecord, ChatMessageRecord, ToolCallRecord,
                           VisualResultRecord, TriageResultRecord, CarePathwayRecord,
-                          CasePatientRecord, AgentDocumentRecord):
+                          CasePatientRecord, AgentDocumentRecord, CasePhenotypeRecord, PhenotypeRankingRecord,
+                          EncounterActivityRecord, EncounterReceiptRecord, EncounterMaterialRecord, EncounterLinkRecord,
+                          AssistantConversationRecord):
                 db.execute(delete(model).where(model.case_id == case_id))
             db.execute(delete(AgentRunRecord).where(AgentRunRecord.case_id == case_id))
             db.execute(delete(WorkspaceItemRecord).where(
@@ -770,18 +718,6 @@ class CaseRepository:
     def get_care_pathway(self, case_id: str) -> dict[str, Any] | None:
         return self._get_result(CarePathwayRecord, case_id)
 
-    def add_chat_message(self, case_id: str, role: str, message: str, tool_calls: list[dict]) -> None:
-        with self.sessions.begin() as db:
-            db.add(
-                ChatMessageRecord(
-                    case_id=case_id,
-                    role=role,
-                    sanitized_message=message,
-                    tool_calls_json=self._json(tool_calls),
-                )
-            )
-
-
     def add_tool_call(
         self,
         case_id: str | None,
@@ -836,6 +772,35 @@ class CaseRepository:
             db.add(record)
             db.flush()
             return self._agent_run_public(record)
+
+    @staticmethod
+    def agent_conversation_filter(conversation_id):
+        return cast(AgentRunRecord.state_json, JSON)["conversation_id"].as_string() == conversation_id
+
+    def clinical_agent_runs(
+        self, user_id: int, case_id: str | None, *, conversation_id: str | None = None, include_assistant: bool = True,
+    ) -> list[dict[str, Any]]:
+        with self.sessions() as db:
+            query = select(AgentRunRecord).where(
+                AgentRunRecord.user_id == user_id, AgentRunRecord.case_id == case_id,
+                AgentRunRecord.run_id.startswith("DSH_"),
+            )
+            if conversation_id is not None:
+                query = query.where(self.agent_conversation_filter(conversation_id))
+            if not include_assistant:
+                state = AgentRunRecord.state_json
+                flag = cast(state, JSON)["case_assistant"].as_boolean()
+                query = query.where(flag.is_not(True))
+            return [self._agent_run_public(row) for row in db.scalars(
+                query.order_by(AgentRunRecord.created_at.desc()).limit(60)
+            )]
+
+    def claim_agent_action(self, run_id: str, user_id: int, version: int) -> bool:
+        with self.sessions.begin() as db:
+            return db.execute(update(AgentRunRecord).where(
+                AgentRunRecord.run_id == run_id, AgentRunRecord.user_id == user_id,
+                AgentRunRecord.status == "WAITING_CONFIRM", AgentRunRecord.version == version,
+            ).values(status="RUNNING", version=version + 1)).rowcount == 1
 
     def get_agent_run_record(self, run_id: str) -> AgentRunRecord | None:
         with self.sessions() as db:
@@ -900,14 +865,14 @@ class CaseRepository:
         payload: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         with self.sessions.begin() as db:
-            count = len(
-                db.scalars(
-                    select(AgentEventRecord).where(AgentEventRecord.run_id == run_id)
-                ).all()
-            )
+            # The SDK and the plugin request can append for the same run concurrently.
+            db.execute(update(AgentRunRecord).where(AgentRunRecord.run_id == run_id)
+                       .values(run_id=AgentRunRecord.run_id))
+            tail = db.scalar(select(func.max(AgentEventRecord.sequence))
+                             .where(AgentEventRecord.run_id == run_id)) or 0
             record = AgentEventRecord(
                 run_id=run_id,
-                sequence=count + 1,
+                sequence=tail + 1,
                 event_type=event_type,
                 node=node,
                 message=message,

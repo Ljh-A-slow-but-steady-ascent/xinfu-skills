@@ -1,0 +1,7 @@
+[Unit]
+Description=Verify that the Xinfu public HTTPS route reaches the app
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash "@PROJECT_ROOT@/scripts/check_public_tunnel.sh" "@PUBLIC_URL@"
+TimeoutStartSec=35

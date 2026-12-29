@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any
 
 from mcp.server.fastmcp import FastMCP
@@ -26,7 +29,7 @@ def create_mcp_server(services: ServiceContainer | None = None) -> FastMCP:
         call = await registry.invoke(
             "get_visual_evidence",
             {"case_id": case_id},
-            ToolContext(case_id=case_id, channel="mcp", destination="mcp_client"),
+            clinician_context(case_id),
         )
         return call.result
 
@@ -36,7 +39,7 @@ def create_mcp_server(services: ServiceContainer | None = None) -> FastMCP:
         call = await registry.invoke(
             "get_triage_result",
             {"case_id": case_id},
-            ToolContext(case_id=case_id, channel="mcp", destination="mcp_client"),
+            clinician_context(case_id),
         )
         return call.result
 
@@ -48,7 +51,7 @@ def create_mcp_server(services: ServiceContainer | None = None) -> FastMCP:
         call = await registry.invoke(
             "search_guideline",
             {"query": query, "case_id": case_id, "top_k": top_k},
-            ToolContext(case_id=case_id, channel="mcp", destination="mcp_client"),
+            clinician_context(case_id),
         )
         return call.result
 
@@ -59,10 +62,12 @@ def create_mcp_server(services: ServiceContainer | None = None) -> FastMCP:
         return call.result
 
     @server.tool(structured_output=True)
-    async def read_evidence(evidence_ids: list[str], include_neighbors: bool = True) -> dict[str, Any]:
+    async def read_evidence(evidence_ids: list[str], include_neighbors: bool = True,
+                            index_version: str | None = None) -> dict[str, Any]:
         """Read complete evidence paragraphs and their neighboring context."""
         call = await registry.invoke("read_evidence", {
-            "evidence_ids": evidence_ids, "include_neighbors": include_neighbors})
+            "evidence_ids": evidence_ids, "include_neighbors": include_neighbors,
+            "index_version": index_version})
         return call.result
 
     @server.tool(structured_output=True)
@@ -71,7 +76,7 @@ def create_mcp_server(services: ServiceContainer | None = None) -> FastMCP:
         call = await registry.invoke(
             "get_care_pathway",
             {"case_id": case_id},
-            ToolContext(case_id=case_id, channel="mcp", destination="mcp_client"),
+            clinician_context(case_id),
         )
         return call.result
 
@@ -81,7 +86,7 @@ def create_mcp_server(services: ServiceContainer | None = None) -> FastMCP:
         call = await registry.invoke(
             "get_privacy_report",
             {"case_id": case_id},
-            ToolContext(case_id=case_id, channel="mcp", destination="mcp_client"),
+            clinician_context(case_id),
         )
         return call.result
 
@@ -105,6 +110,42 @@ def create_mcp_server(services: ServiceContainer | None = None) -> FastMCP:
         return (await registry.invoke("get_weather", {"city": city, "country_code": country_code, "days": days},
                                      ToolContext(channel="http", destination="api.open-meteo.com"))).result
 
+    @server.tool(structured_output=True)
+    async def search_graph_rag(query: str = "", entity_ids: list[str] | None = None, top_k: int = 8) -> dict[str, Any]:
+        """Retrieve directed graph paths and medical documents for the same question."""
+        return (await registry.invoke("search_graph_rag", dict(
+            query=query, entity_ids=entity_ids or [], top_k=top_k))).result
+
+    @server.tool(structured_output=True)
+    async def query_knowledge_graph(query: str = "", entity_id: str = "", kind: str = "",
+                                    offset: int = 0, limit: int = 8) -> dict[str, Any]:
+        """Find entities or read directed associations in the public knowledge graph."""
+        return (await registry.invoke("query_knowledge_graph", dict(
+            query=query, entity_id=entity_id, kind=kind, offset=offset, limit=limit))).result
+
+    @server.tool(structured_output=True)
+    async def read_graph_evidence(evidence_id: str, version: str | None = None) -> dict[str, Any]:
+        """Read the source, locator and relevant excerpt for a graph connection."""
+        return (await registry.invoke("read_graph_evidence", dict(evidence_id=evidence_id, version=version))).result
+
+    def clinician_context(case_id: str) -> ToolContext:
+        configured = os.getenv("XINFU_MCP_USER_ID", "")
+        return ToolContext(case_id=case_id, user_id=int(configured) if configured.isdigit() else None)
+
+    @server.tool(structured_output=True)
+    async def suggest_case_phenotypes(case_id: str, entity_id: str = "", proposed_id: str = "",
+                                      excerpt: str = "") -> dict[str, Any]:
+        """Read pending suggestions and follow-up questions for the configured clinician's case."""
+        return (await registry.invoke("suggest_case_phenotypes", dict(
+            case_id=case_id, entity_id=entity_id, proposed_id=proposed_id, excerpt=excerpt),
+            clinician_context(case_id))).result
+
+    @server.tool(structured_output=True)
+    async def rank_case_phenotypes(case_id: str, job_id: str = "") -> dict[str, Any]:
+        """Start phenotype-only ranking using confirmed observations, or read a job."""
+        return (await registry.invoke("rank_case_phenotypes", dict(case_id=case_id, job_id=job_id),
+                                      clinician_context(case_id))).result
+
     return server
 
 
@@ -112,4 +153,14 @@ mcp = create_mcp_server()
 
 
 if __name__ == "__main__":
-    mcp.run(transport="stdio")
+    canonical = os.getenv("XINFU_LIGHTRAG_ROOT") or str(Path(__file__).resolve().parents[3] / "data/knowledge/lightrag")
+    os.environ.setdefault("XINFU_LIGHTRAG_PUBLISH_ROOT", canonical)
+    # The file-backed SDK takes an exclusive lock even for query-only access.
+    with TemporaryDirectory(prefix="xinfu-mcp-index-") as directory:
+        os.environ["XINFU_LIGHTRAG_ROOT"] = directory
+        from backend.app.services.knowledge.light_index import reader
+
+        try:
+            mcp.run(transport="stdio")
+        finally:
+            reader.close()

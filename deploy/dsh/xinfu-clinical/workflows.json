@@ -1,0 +1,34 @@
+{
+  "encounter-review": {
+    "name": "就诊核对",
+    "description": "定位当前就诊，读取待核对信息和病例版本。",
+    "category": "clinical",
+    "icon": "clipboard",
+    "tools": ["xinfu_case"],
+    "instruction": "已关联病例，先调用 xinfu_case。"
+  },
+  "lesion-analysis": {
+    "name": "皮损照片分析",
+    "description": "用照片获得皮损候选，并查找相关医学依据。",
+    "category": "clinical",
+    "icon": "scan",
+    "tools": ["xinfu_visual", "xinfu_evidence"],
+    "instruction": "先调用 xinfu_visual 执行当前任务，再调用 xinfu_evidence。"
+  },
+  "case-evidence": {
+    "name": "病史查依据",
+    "description": "结合医生确认的表型，检索公开医学资料和图谱关系。",
+    "category": "evidence",
+    "icon": "book",
+    "tools": ["xinfu_case", "xinfu_evidence"],
+    "instruction": "医生已授权使用当前就诊的已确认表型。先调用 xinfu_case，再调用 xinfu_evidence，使用记录中的已确认线索。"
+  },
+  "phenotype-review": {
+    "name": "表型核对与排序",
+    "description": "核对 HPO 表型，查看按当前病例版本生成的排序。",
+    "category": "clinical",
+    "icon": "dna",
+    "tools": ["xinfu_phenotype"],
+    "instruction": "医生请求核对表型或查看排序。用 xinfu_phenotype 查询，使用关系证据中的相关病种实体。若返回待核对建议，再调用同一工具并传入其中一个 hpo_id。"
+  }
+}

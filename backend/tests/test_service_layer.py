@@ -32,26 +32,25 @@ CLINICAL = ClinicalMetadata(
 )
 
 
-def services(tmp_path):
-    repository = CaseRepository(init_database("sqlite+pysqlite:///:memory:"))
+def services(tmp_path, test_database_url):
+    repository = CaseRepository(init_database(test_database_url))
     case_service = CaseService(repository, data_root=tmp_path / "cases")
     visual_service = VisualService(repository, case_service, FakeFrozenRunner())
-    return repository, case_service, visual_service
+    return repository, visual_service
 
 
-def test_rest_and_mcp_ready_services_share_persisted_results(tmp_path):
-    repository, case_service, visual_service = services(tmp_path)
-    sample = Path("third_party/DermFM-Zero/examples/PAT_8_15_820.png").read_bytes()
-    case_id = case_service.create(sample, "image/png")
+def test_clinical_services_share_persisted_results(tmp_path, create_visit, test_database_url):
+    repository, visual_service = services(tmp_path, test_database_url)
+    sample = Path("third_party/DermFM-Zero/examples/PAT_8_15_820.png")
+    case_id = create_visit(repository, image=sample)
     visual = visual_service.analyze(case_id, CLINICAL)
     assert visual.clinical_context == CLINICAL
     assert len(visual.top_predictions) == 3
     triage = TriagePolicyService(repository=repository).evaluate(visual)
-    chunks = KnowledgeService().search("皮肤病灶需要转诊进一步评估", top_k=2)
     pathway = CareService(repository=repository).recommend(
         visual,
         triage,
-        KnowledgeService().references(chunks),
+        [],
     )
 
     assert visual_service.get(case_id) == visual
@@ -60,10 +59,10 @@ def test_rest_and_mcp_ready_services_share_persisted_results(tmp_path):
     assert triage.level == CarePathwayLevel.PRIORITY_REFERRAL
 
 
-def test_database_never_stores_raw_image_blob_or_path_in_visual_result(tmp_path):
-    repository, case_service, visual_service = services(tmp_path)
-    sample = Path("third_party/DermFM-Zero/examples/PAT_8_15_820.png").read_bytes()
-    case_id = case_service.create(sample, "image/png")
+def test_database_never_stores_raw_image_blob_or_path_in_visual_result(tmp_path, create_visit, test_database_url):
+    repository, visual_service = services(tmp_path, test_database_url)
+    sample = Path("third_party/DermFM-Zero/examples/PAT_8_15_820.png")
+    case_id = create_visit(repository, image=sample)
     visual_service.analyze(case_id, CLINICAL)
     raw = repository.get_visual(case_id)
     serialized = str(raw).lower()
@@ -73,7 +72,7 @@ def test_database_never_stores_raw_image_blob_or_path_in_visual_result(tmp_path)
 
 
 def test_knowledge_service_returns_local_guideline_schema():
-    result = KnowledgeService().search("优先转诊 皮肤专科", top_k=2)
+    result = KnowledgeService().search_evidence(["优先转诊 皮肤专科"], top_k=2)["chunks"]
     assert result
     assert {"id", "title", "content", "source", "score"} <= set(result[0])
     assert result[0]["citation"]

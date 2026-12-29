@@ -11,72 +11,74 @@ def test_react_workspace_keeps_navigation_inside_single_page() -> None:
     package = (FRONTEND / "package.json").read_text(encoding="utf-8")
 
     assert '"react"' in package
-    assert "xinfu_auth_token" in source
+    storage = (FRONTEND / "src" / "storage.js").read_text(encoding="utf-8")
+    assert 'TOKEN_KEY = "xinfu_auth_token"' in storage
+    assert "browserStorage.getItem(TOKEN_KEY)" in source
     assert "/v1/auth/me" in (FRONTEND / "src" / "api.js").read_text(encoding="utf-8")
     assert "function WorkspaceDrawer" in source
-    assert "function Sidebar" in source
-    assert "renameThread" in source
-    assert "deleteThread" in source
+    assert "<WorkspaceNavigation" in source
+    assert 'window.addEventListener("popstate", restore)' in source
+    assert 'window.addEventListener("hashchange", restore)' in source
+    assert "window.history.pushState" in source
+    assert "CaseAssistantPicker" in source
+    assert '"#case-assistant"' in source
+    assert "最近对话" not in source
+    assert "推理模式" not in source
     assert 'target="_top"' not in source
 
 
-def test_case_summaries_never_expose_local_image_paths(tmp_path: Path) -> None:
-    repository = CaseRepository(init_database("sqlite+pysqlite:///:memory:"))
+def test_case_summaries_never_expose_local_image_paths(tmp_path: Path, create_visit, test_database_url) -> None:
+    repository = CaseRepository(init_database(test_database_url))
     image = tmp_path / "lesion.png"
     image.write_bytes(b"image")
-    repository.create_case("CASE_REACT", str(image), "hash", "local", "clinician")
+    case_id = create_visit(repository, image=image)
 
     summaries = repository.list_cases()
 
-    assert summaries[0]["case_id"] == "CASE_REACT"
+    assert summaries[0]["case_id"] == case_id
     assert "local_image_path" not in summaries[0]
 
 
-def test_workspace_folder_case_edit_and_placement(tmp_path: Path) -> None:
-    repository = CaseRepository(init_database("sqlite+pysqlite:///:memory:"))
+def test_workspace_folder_case_edit_and_placement(create_visit, test_database_url) -> None:
+    repository = CaseRepository(init_database(test_database_url))
     user = repository.create_user("doctor", "hash", "医生")
-    patient = repository.create_patient(
-        name="原始姓名", sex="女", age=36, outpatient_no="OP-FOLDER",
-        phone=None, medical_history="", allergy_history="", created_by=user.id,
-    )
-    image = tmp_path / "lesion.png"; image.write_bytes(b"image")
-    repository.create_case("CASE_FOLDER", str(image), "hash", "local", "clinician")
-    repository.link_case_patient(
-        "CASE_FOLDER", patient.patient_id, "左前臂", "病灶变化",
-        {"age": 36, "gender": "FEMALE", "region": "FOREARM", "itch": False,
-         "hurt": False, "bleed": False, "grew": True, "changed": True,
-         "diameter_1": 8, "diameter_2": 6, "skin_cancer_history": False,
-         "cancer_history": False},
-    )
+    case_id = create_visit(repository, user.id, name="原始姓名", sex="女", age=36,
+                           outpatient_no="OP-FOLDER", lesion_site="左前臂", chief_complaint="病灶变化")
     folder = repository.create_folder(user.id, "待复核病例")
-    repository.move_workspace_item(user.id, "case", "CASE_FOLDER", folder["folder_id"])
+    repository.move_workspace_item(user.id, "case", case_id, folder["folder_id"])
     filtered = repository.list_cases(folder_id=folder["folder_id"], user_id=user.id)
-    assert [item["case_id"] for item in filtered] == ["CASE_FOLDER"]
+    assert [item["case_id"] for item in filtered] == [case_id]
 
     updated = repository.update_case_record(
-        "CASE_FOLDER", {"name": "已更新姓名", "lesion_site": "面部"}
+        case_id, {"name": "已更新姓名", "lesion_site": "面部"}
     )
     assert updated["name"] == "已更新姓名"
     assert updated["lesion_site"] == "面部"
 
 
-def test_react_intake_accumulates_previous_turns() -> None:
+def test_react_clinical_actions_are_attached_to_the_encounter() -> None:
     source = (FRONTEND / "src" / "App.jsx").read_text(encoding="utf-8")
+    encounter = (FRONTEND / "src" / "EncounterView.jsx").read_text(encoding="utf-8")
+    assistant = (FRONTEND / "src" / "CaseAssistant.jsx").read_text(encoding="utf-8")
+    assistant_window = (FRONTEND / "src" / "CaseAssistantWindow.jsx").read_text(encoding="utf-8")
     markdown = (FRONTEND / "src" / "RichMarkdown.jsx").read_text(encoding="utf-8")
-    assert "active.intakeDraft" in source
-    assert "accumulatedNarrative" in source
-    assert "active.preparedIntake" in source
-    assert "resumesPreparedCase" in source
-    assert "recoverIntakeNarrative(active.messages)" in source
-    assert 'intakeState: "READY"' in source
-    assert "请补充：" in source
-    assert "/v1/agent/documents/upload" in source
-    assert "/v1/workspace/folders" in source
-    assert "function looksLikeClinicalIntakeDocument" in source
-    assert "已读取病例信息，附病灶图片后即可开始分析" in source
+    assert "导入或新建病例" in assistant
+    assert "确认写入" in assistant
+    assert "onSource(source)" in assistant
+    assert '<CaseAssistant open={assistant.open}' in encounter
+    assert "<CaseAssistantWindow " in assistant
+    assert "<FloatingWindow.ResizeHandle " in assistant_window
+    assert "has-assistant" not in encounter
+    assert 'role="dialog"' in assistant_window
+    assert "分析照片" in encounter
+    assert 'path + "/materials/" + materialId + "/analyze"' in encounter
+    documents = (FRONTEND / "src" / "DocumentLibrary.jsx").read_text(encoding="utf-8")
+    assert 'documentsPath + "/upload"' in documents
+    assert "/v1/workspace/folders" in documents
+    assert 'initialMaterial={view.material}' in source
+    assert '本次就诊文档' in encounter
     assert 'import("./RichMarkdown")' in source
     assert "function SecureMarkdownImage" in markdown
     assert "图片加载中" in markdown
     assert "fetchBlob(text, token)" in markdown
     assert "确认删除报告" not in source
-    assert "请输入 ${id} 确认" in source

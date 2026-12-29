@@ -9,13 +9,17 @@
     "preview": "node ./node_modules/vite/bin/vite.js preview"
   },
   "dependencies": {
+    "@mantine/core": "9.8.2",
+    "@mantine/hooks": "9.8.2",
     "@vitejs/plugin-react": "6.1.2",
-    "vite": "8.3.4",
+    "d3-force": "^3.0.0",
+    "lucide-react": "1.59.0",
+    "pixi.js": "8.23.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-markdown": "10.1.0",
     "remark-gfm": "4.0.1",
-    "lucide-react": "1.59.0"
-  },
-  "devDependencies": {}
+    "use-stick-to-bottom": "1.1.6",
+    "vite": "8.3.4"
+  }
 }

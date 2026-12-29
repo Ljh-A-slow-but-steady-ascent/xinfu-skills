@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from backend.app.mcp.tools.knowledge_graph import graph_tools
 from backend.app.mcp.registry import ToolRegistry
 from backend.app.mcp.tools import (
     GetCarePathwayTool,
@@ -29,4 +30,6 @@ def create_tool_registry(services: ServiceContainer) -> ToolRegistry:
     registry.register(WebSearchTool(EgressGuard(services.repository)))
     registry.register(WeatherTool(EgressGuard(services.repository)))
     registry.register(ReadWebpageTool(EgressGuard(services.repository)))
+    for tool in graph_tools(services):
+        registry.register(tool)
     return registry

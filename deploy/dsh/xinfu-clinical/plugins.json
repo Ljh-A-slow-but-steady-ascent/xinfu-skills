@@ -1,0 +1,65 @@
+{
+  "case": {
+    "catalog": {"name": "病例访问", "description": "读取就诊状态、已确认表型和病例版本。", "category": "clinical", "icon": "clipboard"},
+    "dependencies": ["dsh-tools", "case repository", "PhenotypeService"],
+    "reads": ["authenticated case status", "confirmed HPO codes", "case version"],
+    "writes": ["phenotype observations after clinician approval"],
+    "tools": {
+      "xinfu_case": {
+        "description": "读取当前关联病例已确认的线索、表型、照片候选与排序状态。病例助手可通过 section 查询具体本地记录，结果显示给医生。",
+        "parameters": {"section": {"type": "string", "description": "可选。identity 基本信息，note 病历与来诊原因，measurements 皮损测量，materials 照片结果。查看已确认表型或概览时省略。"}},
+        "output": ["linked", "has_image", "case_version", "observations", "ranking"],
+        "timeout": 8,
+        "failures": ["forbidden", "unavailable", "timeout"]
+      }
+    }
+  },
+  "visual": {
+    "catalog": {"name": "皮损视觉", "description": "处理皮损照片，生成候选与视觉证据。", "category": "clinical", "icon": "scan"},
+    "dependencies": ["dsh-tools", "local vision worker", "candidate ontology"],
+    "reads": ["run upload or linked case image", "original task mode", "local clinical input"],
+    "writes": ["run-scoped visual evidence package"],
+    "tools": {
+      "xinfu_visual": {
+        "description": "使用当前任务的原始模式调用本地视觉服务，返回该模式的候选及证据包。图片由工作台提供。",
+        "parameters": {},
+        "output": ["package_id", "candidate_set", "mode", "task", "prediction_mode", "top_predictions"],
+        "timeout": 125,
+        "failures": ["not_available", "unavailable", "timeout"]
+      }
+    }
+  },
+  "evidence": {
+    "catalog": {"name": "医学证据", "description": "从 LightRAG 和知识图谱找出处、原文及关系。", "category": "evidence", "icon": "book"},
+    "dependencies": ["dsh-tools", "Xinfu knowledge graph", "published LightRAG index"],
+    "reads": ["owned visual package", "knowledge entities and passages"],
+    "writes": ["run-scoped citation references"],
+    "tools": {
+      "xinfu_evidence": {
+        "description": "从已发布 LightRAG 索引查找公开医学文献原文及图谱关系。可传公开医学术语，也可先读取病例线索，再省略 query 来检索已有线索。",
+        "parameters": {"query": {"type": "string", "description": "公开医学术语或疾病名称"}},
+        "output": ["citations", "related", "citation_ids", "retrieval"],
+        "timeout": 72,
+        "failures": ["invalid_input", "unavailable", "timeout"]
+      }
+    }
+  },
+  "phenotype": {
+    "catalog": {"name": "表型核对", "description": "提出待核对表型，并提交版本化排序任务。", "category": "clinical", "icon": "dna"},
+    "dependencies": ["dsh-tools", "case", "PhenotypeService", "local ranking worker"],
+    "reads": ["HPO knowledge", "confirmed observations", "current ranking"],
+    "writes": ["pending proposal", "versioned ranking job after clinician confirmation"],
+    "tools": {
+      "xinfu_phenotype": {
+        "description": "读取当前病例的待核对问题或提出一个 HPO 表型供医生确认。省略 hpo_id 时列出建议。",
+        "parameters": {
+          "entity_id": {"type": "string", "description": "已有证据的疾病实体 ID"},
+          "hpo_id": {"type": "string", "description": "建议医生核对的 HPO ID"}
+        },
+        "output": ["suggestions", "ranking", "pending"],
+        "timeout": 12,
+        "failures": ["case_required", "invalid_input", "approval_pending", "not_available", "ranking_pending", "unavailable", "timeout"]
+      }
+    }
+  }
+}

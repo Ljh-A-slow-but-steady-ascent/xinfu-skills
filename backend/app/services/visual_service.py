@@ -5,6 +5,7 @@ from typing import Protocol
 
 from backend.app.care.schemas import CandidatePrediction, ClinicalMetadata, VisualEvidence
 from backend.app.database import CaseRepository
+from backend.app.services.knowledge.candidates import candidate_metadata
 from backend.app.services.case_service import CaseService
 from backend.app.services.vision.quality import assess_image_quality
 from backend.app.services.vision_worker import worker
@@ -36,20 +37,17 @@ class VisualService:
         image_path = self.case_service.get_local_image_path(case_id)
         quality, _ = assess_image_quality(image_path)
         raw = self.runner.predict(image_path, clinical_metadata)
-        warnings = [
-            "候选分数来自图像与结构化病例的联合分析，用于当前候选集合内的相对排序。",
-            "候选分数不是经临床校准的患病概率，不能替代医生检查或病理诊断。",
-        ]
+        mapped = candidate_metadata(raw, "image_text")
         result = VisualEvidence(
             case_id=case_id,
             model=str(raw.get("model_name", "local_multimodal_classifier")),
             candidate_set=str(raw.get("candidate_set", "pad_clinical_multimodal_v1")),
-            top_predictions=[CandidatePrediction.model_validate(item) for item in raw["top_predictions"]],
+            mode=mapped["mode"], task=mapped["task"], model_version=mapped["model_version"],
+            top_predictions=[CandidatePrediction.model_validate(item) for item in mapped["top_predictions"]],
             image_quality=quality,
             supports_triage=True,
             latency_ms=float(raw.get("latency_ms", 0.0)),
             local_only=True,
-            warnings=warnings,
             prediction_mode=str(raw.get("prediction_mode", "supervised_multimodal_pad")),
             input_modality=str(raw.get("input_modality", "clinical_image+structured_text")),
             clinical_context=clinical_metadata,

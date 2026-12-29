@@ -1,8 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-import asyncio
 import sys
-import time
 
 from fastapi import FastAPI
 import httpx
@@ -81,33 +79,3 @@ async def test_static_workspace_preserves_api_and_hides_parent_files(tmp_path):
         assert partial.status_code == 206 and partial.content == b"PK\x03\x04"
         assert (await client.get("/v1/ping")).json() == {"ok": True}
         assert (await client.get("/%2e%2e/secret.txt")).status_code == 404
-
-
-@pytest.mark.anyio
-async def test_image_jobs_return_immediately_and_enforce_ownership(monkeypatch):
-    from backend.app.api import rare_disease_routes as routes
-    from backend.app.auth import require_user
-    from backend.app.main import app
-    def infer(**arguments):
-        time.sleep(0.1)
-        return {"top_predictions": [{"label": "melanoma", "score": 0.9}]}
-    monkeypatch.setattr(routes.rare, "infer", infer)
-    app.dependency_overrides[require_user] = lambda: {"id": 71}
-    try:
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
-            created = await client.post("/v1/rare-disease/jobs", data={"mode": "text_only", "text": "病程"})
-            assert created.status_code == 202 and created.json()["status"] == "RUNNING"
-            job_id = created.json()["job_id"]
-            app.dependency_overrides[require_user] = lambda: {"id": 72}
-            assert (await client.get(f"/v1/rare-disease/jobs/{job_id}")).status_code == 404
-            app.dependency_overrides[require_user] = lambda: {"id": 71}
-            for _ in range(30):
-                result = (await client.get(f"/v1/rare-disease/jobs/{job_id}")).json()
-                if result["status"] != "RUNNING":
-                    break
-                await asyncio.sleep(0.02)
-            assert result["status"] == "COMPLETED"
-            assert result["result"]["top_predictions"][0]["label"] == "melanoma"
-    finally:
-        app.dependency_overrides.pop(require_user, None)
-        routes._jobs.clear()

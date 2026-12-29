@@ -37,6 +37,7 @@ _DATALOADER_SPEC = importlib.util.spec_from_file_location(
 if _DATALOADER_SPEC is None or _DATALOADER_SPEC.loader is None:
     raise ImportError(f"Cannot load official DermFM dataloader: {_DATALOADER_PATH}")
 _DATALOADER_MODULE = importlib.util.module_from_spec(_DATALOADER_SPEC)
+sys.modules[_DATALOADER_SPEC.name] = _DATALOADER_MODULE
 _DATALOADER_SPEC.loader.exec_module(_DATALOADER_MODULE)
 PAD = _DATALOADER_MODULE.PAD
 

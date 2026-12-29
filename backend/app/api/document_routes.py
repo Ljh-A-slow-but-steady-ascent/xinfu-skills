@@ -7,7 +7,7 @@ from urllib.parse import quote
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import Response
 
-from backend.app.api.dependencies import Runtime
+from backend.app.api.dependencies import Runtime, check_case_owner
 from backend.app.api.responses import http_error
 from backend.app.api.schemas import AgentDocumentUpdateRequest
 from backend.app.auth import require_user
@@ -38,6 +38,8 @@ async def upload_agent_document(
     file: UploadFile = File(...), conversation_id: str = Form(default="workspace"),
     case_id: str = Form(default=""), folder_id: str = Form(default=""),
 ) -> dict[str, Any]:
+    if case_id:
+        check_case_owner(case_id, app, user)
     allowed = {".md", ".txt", ".json", ".csv"}
     suffix = os.path.splitext(file.filename or "")[1].lower()
     if suffix not in allowed:

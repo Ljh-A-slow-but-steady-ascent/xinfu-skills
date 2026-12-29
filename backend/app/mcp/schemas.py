@@ -11,6 +11,7 @@ class StrictModel(BaseModel):
 
 class ToolContext(StrictModel):
     case_id: str | None = None
+    user_id: int | None = None
     channel: str = "mcp"
     destination: str = "local_mcp_client"
     for_cloud: bool = False

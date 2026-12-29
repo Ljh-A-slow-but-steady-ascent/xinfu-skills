@@ -10,6 +10,12 @@ xinfu_env_bin() {
     printf '%s/bin\n' "$CONDA_PREFIX"
     return
   fi
+  local project_dir
+  project_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+  if [[ -x "$project_dir/.local/$environment/bin/python" ]]; then
+    printf '%s\n' "$project_dir/.local/$environment/bin"
+    return
+  fi
   conda_command="${CONDA_EXE:-conda}"
   if ! command -v "$conda_command" >/dev/null 2>&1; then
     echo "未找到 Conda。请先激活 $environment，或设置对应的环境路径。" >&2

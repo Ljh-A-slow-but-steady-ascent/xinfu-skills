@@ -19,7 +19,7 @@ class Input(BaseModel):
 
 class SearchGuidelineTool:
     name = "search_guideline"
-    description = "Search only the local triage and referral guideline knowledge base."
+    description = "Find related medical passages in the published knowledge library."
 
     def __init__(self, service: KnowledgeService) -> None:
         self.service = service
@@ -29,5 +29,5 @@ class SearchGuidelineTool:
 
     async def invoke(self, arguments: dict[str, Any], context: ToolContext) -> dict[str, Any]:
         request = Input.model_validate(arguments)
-        return await to_thread.run_sync(partial(self.service.retrieve, request.query,
-                                                top_k=request.top_k, case_id=request.case_id))
+        return await to_thread.run_sync(partial(self.service.search_evidence, [request.query],
+                                                top_k=request.top_k, case_id=request.case_id or context.case_id))

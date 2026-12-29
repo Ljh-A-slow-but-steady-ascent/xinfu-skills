@@ -170,3 +170,11 @@
 @media (prefers-reduced-motion: reduce) {
   .rich-markdown *, .rich-markdown *::before, .rich-markdown *::after { animation: none !important; transition: none !important; }
 }
+
+.md-inline-evidence .md-citation { cursor: pointer; }
+.md-citation-detail {
+  display: grid; gap: 4px; color: #264149; background: #f1f8f8;
+  border: 1px solid #d1e5e5; padding: 8px 10px; border-radius: 8px;
+  margin-block: 5px; font-size: .9em;
+}
+.md-citation-detail > a { justify-self: start; }

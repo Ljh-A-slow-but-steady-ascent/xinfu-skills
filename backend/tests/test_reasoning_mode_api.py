@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import asyncio
+from types import SimpleNamespace
 
 import httpx
 import pytest
@@ -17,25 +17,18 @@ def anyio_backend():
 
 
 @pytest.fixture
-async def mode_client(monkeypatch):
-    monkeypatch.setenv("DERMAGUARD_RAG_ADVANCED", "0")
-    repository = CaseRepository(init_database("sqlite+pysqlite:///:memory:"))
+async def mode_client(monkeypatch, test_database_url):
+    repository = CaseRepository(init_database(test_database_url))
     runtime = create_runtime(create_service_container(repository))
     calls = []
 
-    class CapturingRuntime:
-        @staticmethod
-        def available(model_id):
-            return True
+    def run_sdk(request, tools, session_id, mode):
+        calls.append((request, mode))
+        return SimpleNamespace(
+            session_id="test-session", finish_reason="completed", final_response="Python可以读写CSV。",
+        )
 
-        async def run(self, **kwargs):
-            calls.append(kwargs)
-            mode = kwargs["reasoning_mode"]
-            return {"response": "Python可以读写CSV。", "tool_calls": [], "provider": "test",
-                    "task_plan": [], "artifacts": [], "agent_trace": [{"reasoning_mode": mode}],
-                    "proposed_action": None}
-
-    runtime.harness.open_agent = CapturingRuntime()
+    monkeypatch.setattr(runtime.clinical, "_run_sdk", run_sdk)
 
     async def override_runtime():
         return runtime
@@ -44,27 +37,23 @@ async def mode_client(monkeypatch):
     try:
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
             yield client, runtime, calls
-            if runtime.tasks:
-                await asyncio.gather(*tuple(runtime.tasks))
     finally:
         app.dependency_overrides.pop(get_runtime, None)
         repository.engine.dispose()
 
 
 @pytest.mark.anyio
-@pytest.mark.parametrize("endpoint", ["/v1/agent/runs", "/v1/agent/runs/dispatch"])
 @pytest.mark.parametrize("mode", [None, "standard", "deep"])
-async def test_mode_reaches_runtime_independently_of_answer_length(mode_client, endpoint, mode):
+async def test_mode_reaches_runtime_independently_of_answer_length(mode_client, mode):
     client, runtime, calls = mode_client
     data = {"message": "解释Python读取CSV", "detail_level": "detailed", "conversation_id": "shared-conversation"}
     if mode is not None:
         data["reasoning_mode"] = mode
-    response = await client.post(endpoint, data=data)
+    response = await client.post("/v1/agent/runs", data=data)
     assert response.status_code == 200, response.text
-    if endpoint.endswith("dispatch"):
-        await asyncio.gather(*tuple(runtime.tasks))
-    assert calls[-1]["reasoning_mode"] == (mode or "standard")
-    assert calls[-1]["conversation_id"] == "shared-conversation"
+    request, reasoning_mode = calls[-1]
+    assert reasoning_mode == (mode or "standard")
+    assert request.conversation_id == "shared-conversation"
     saved = runtime.services.repository.get_agent_run(response.json()["run_id"])["state"]
     assert saved["reasoning_mode"] == (mode or "standard")
     assert saved["conversation_id"] == "shared-conversation"
@@ -78,26 +67,7 @@ async def test_same_conversation_can_switch_out_of_deep_mode(mode_client):
             "message": "解释Python读取CSV", "conversation_id": "same-chat", "reasoning_mode": mode,
         })
         assert response.status_code == 200, response.text
-    assert [call["reasoning_mode"] for call in calls] == ["deep", "standard"]
-
-
-@pytest.mark.anyio
-@pytest.mark.parametrize("mode", [None, "standard"])
-async def test_resume_keeps_saved_mode_unless_explicitly_switched(mode_client, mode):
-    client, runtime, calls = mode_client
-    repository = runtime.services.repository
-    repository.create_case("CASE_MODE", "/tmp/mode-test.png", "hash", "local", "clinician")
-    run_id = runtime.harness._new_run(0, "CASE_MODE", "原任务", reasoning_mode="deep")
-    runtime.harness._save_request_context(run_id, reasoning_mode="deep", conversation_id="resume-chat")
-    repository.update_agent_run(run_id, status="PAUSED", current_node="paused")
-    payload = {"message": "解释Python读取CSV", "detail_level": "concise"}
-    if mode is not None:
-        payload["reasoning_mode"] = mode
-    response = await client.post(f"/v1/agent/runs/{run_id}/resume", json=payload)
-    assert response.status_code == 200, response.text
-    assert calls[-1]["reasoning_mode"] == (mode or "deep")
-    assert calls[-1]["conversation_id"] == "resume-chat"
-    assert repository.get_agent_run(run_id)["state"]["reasoning_mode"] == (mode or "deep")
+    assert [mode for _, mode in calls] == ["deep", "standard"]
 
 
 @pytest.mark.anyio

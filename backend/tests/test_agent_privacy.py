@@ -3,14 +3,12 @@ from __future__ import annotations
 import pytest
 
 from backend.app.database import CaseRepository, init_database
-from backend.app.harness.core import redact_visual_model_details
-from backend.app.harness.open_source_agent import AGENT_SYSTEM_PROMPT
 from backend.app.services.privacy import EgressGuard, EgressRequest
 
 
 @pytest.fixture
-def privacy_setup():
-    repository = CaseRepository(init_database("sqlite+pysqlite:///:memory:"))
+def privacy_setup(test_database_url):
+    repository = CaseRepository(init_database(test_database_url))
     return repository, EgressGuard(repository)
 
 
@@ -36,27 +34,17 @@ def test_raw_image_and_injection_never_pass_egress_guard(privacy_setup, payload)
 def test_safe_tool_result_passes_egress_and_is_audited(privacy_setup):
     repository, guard = privacy_setup
     result = guard.check(EgressRequest(
-        channel="mcp", destination="deepagents", tool_name="get_triage_result",
+        channel="mcp", destination="xinfu-clinical", tool_name="get_triage_result",
         payload={"level": "PRIORITY_REFERRAL", "reason_codes": ["HIGH_RISK_PATTERN_TOP1"]},
     ))
     assert result.allowed is True
     assert repository.list_audit_events()[-1]["channel"] == "mcp"
 
 
-def test_deep_agent_prompt_and_output_hide_visual_implementation_details():
-    assert not any(
-        term in AGENT_SYSTEM_PROMPT
-        for term in ["DermFM", "HAM7", "线性任务头", "权重地址"]
-    )
-    output = redact_visual_model_details("DermFM-Zero-Open + HAM7 Linear Head")
-    assert "DermFM" not in output
-    assert "HAM7" not in output
-
-
 def test_patient_identity_is_sanitized_before_cloud_use(privacy_setup):
     _, guard = privacy_setup
     result = guard.check(EgressRequest(
-        channel="llm", destination="deepagents",
+        channel="llm", destination="xinfu-clinical",
         payload={"message": "患者电话13800138000，身份证110101199001011234"},
     ))
     assert result.allowed is True

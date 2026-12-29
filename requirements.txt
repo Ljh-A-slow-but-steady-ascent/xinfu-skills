@@ -1,15 +1,14 @@
 # Xinfu unified dependency manifest.
 #
-# The project intentionally keeps two runtime environments because the Web
-# service uses Python 3.11 while the upstream-compatible model environment uses
-# Python 3.9. Environment markers below make this single file install the
-# appropriate dependency group in each existing environment.
+# The deployed Web service uses Python 3.11. For the current Python 3.14
+# CUDA worker use deploy/vision-requirements.txt and docs/DEPLOYMENT.md.
+# Older Python 3.9 training environments use the compatibility pins below.
 
 # Shared utilities and tests
 pillow==11.3.0
 pytest==8.4.2
 
-# Web / API / MCP stack (dermaguard 当前环境为 Python 3.11；Deep Agents 要求 3.11+)
+# Web / API / MCP stack (dermaguard 当前环境为 Python 3.11)
 fastapi==0.143.0; python_version >= "3.10"
 uvicorn[standard]==0.38.0; python_version >= "3.10"
 pydantic==2.14.1; python_version >= "3.10"
@@ -24,10 +23,6 @@ python-multipart==0.0.20; python_version >= "3.10"
 mcp[cli]==1.30.0; python_version >= "3.10"
 sse-starlette==3.0.3; python_version >= "3.10"
 requests==2.34.2; python_version >= "3.10"
-langgraph==1.2.16; python_version >= "3.10"
-langchain==1.4.6; python_version >= "3.10"  # Agent 与工具抽象
-langchain-openai==1.7.2; python_version >= "3.10"  # GLM/Groq OpenAI 兼容接口
-deepagents==0.7.28; python_version >= "3.11"  # Deep Agents Harness：规划、委派、虚拟工作区与持久状态
 
 # Local model inference and training (dermfm-zero, Python 3.9)
 torch==2.8.0; python_version < "3.10"
@@ -49,3 +44,12 @@ albumentations==0.4.6; python_version < "3.10"
 pillow-heif==0.22.0; python_version < "3.10"
 seaborn==0.13.2; python_version < "3.10"
 einops==0.8.1; python_version < "3.10"
+
+# Versioned knowledge graph and persistent retrieval
+psycopg[binary]==3.2.13; python_version >= "3.10"
+lightrag-hku==1.5.8; python_version >= "3.11"
+# LightRAG uses this client for embeddings and OpenAI-compatible role endpoints.
+openai==3.57.0; python_version >= "3.11"
+python-docx==1.2.0; python_version >= "3.11"
+markdown-it-py==4.3.0; python_version >= "3.11"
+defusedxml==0.7.1; python_version >= "3.11"

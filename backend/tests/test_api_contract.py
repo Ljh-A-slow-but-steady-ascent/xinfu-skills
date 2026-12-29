@@ -12,18 +12,25 @@ def anyio_backend():
 
 def test_business_api_keeps_active_contracts_and_retires_diagnostic_views():
     paths = app.openapi()["paths"]
-    for path in ("/v1/cases", "/v1/reports", "/v1/agent/runs/dispatch",
+    for path in ("/v1/cases", "/v1/reports", "/v1/agent/runs", "/v1/agent/runs/{run_id}/stream",
                  "/v1/agent/documents", "/v1/workspace/folders", "/v1/knowledge/overview",
-                 "/v1/rare-disease/infer", "/v1/observatory/model-snapshot"):
+                 "/v1/observatory/pad/replay", "/v1/observatory/pad/image/{img_id}", "/v1/extensions"):
         assert path in paths
+    assert set(paths["/v1/cases"]) == {"get"}
     for path in ("/v1/audit", "/v1/cases/{case_id}/cloud-payload",
                  "/v1/cases/{case_id}/chat-history", "/v1/agent/runs/{run_id}/events",
-                 "/v1/clinical-metadata/extract", "/v1/observatory/ham7/curves"):
+                 "/v1/clinical-metadata/extract", "/v1/agent/intake/extract", "/v1/agent/runs/dispatch",
+                 "/v1/agent/runs/{run_id}/pause", "/v1/agent/runs/{run_id}/resume",
+                 "/v1/agent/runtime", "/v1/agent/pending", "/v1/chat/models", "/v1/rare-disease/jobs",
+                 "/v1/rare-disease/demo", "/v1/rare-disease/demo-status", "/v1/rare-disease/infer",
+                 "/v1/admin/extensions", "/v1/cases/{case_id}/analyze", "/v1/observatory/ham7/curves",
+                 "/v1/observatory/model-snapshot", "/v1/observatory/pad", "/v1/knowledge/skin-corpus",
+                 "/v1/knowledge/lightrag/search"):
         assert path not in paths
 
 
 @pytest.mark.anyio
-async def test_knowledge_and_observatory_resources_remain_readable():
+async def test_knowledge_resources_remain_readable():
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
         overview = await client.get("/v1/knowledge/overview")
         assert overview.status_code == 200
@@ -34,10 +41,6 @@ async def test_knowledge_and_observatory_resources_remain_readable():
         document = await client.get(f'/v1/knowledge/items/{items.json()["items"][0]["document_id"]}')
         assert document.status_code == 200
         assert document.json()["chunks"]
-        snapshot = await client.get("/v1/observatory/model-snapshot")
-        assert snapshot.status_code == 200
-        assert snapshot.json()["layers"]
-        assert snapshot.json()["weight_histograms"]
 
 
 @pytest.mark.anyio

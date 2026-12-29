@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from backend.app.services.privacy.network import test_auth_disabled
+
 import base64
 import hashlib
 import hmac
@@ -50,7 +52,6 @@ def bootstrap_user(repository: CaseRepository) -> None:
             username,
             hash_password(password),
             os.getenv("XINFU_ADMIN_NAME", "信肤管理员"),
-            role="admin",
         )
 
 
@@ -73,8 +74,8 @@ async def get_auth_repository() -> CaseRepository:
 
 
 async def require_user(authorization: str | None = Header(default=None)) -> dict:
-    if os.getenv("DERMAGUARD_AUTH_DISABLED", "0") == "1":
-        return {"id": 0, "username": "test", "full_name": "测试医生", "role": "clinician"}
+    if test_auth_disabled():
+        return {"id": 0, "username": "test", "full_name": "测试医生", "role": "admin"}
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="请先登录")
     user = _auth_repository.get_session_user(token_hash(authorization[7:].strip()), datetime.utcnow())

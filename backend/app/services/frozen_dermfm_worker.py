@@ -37,18 +37,10 @@ PAD_LABELS = {
     "SCC": "squamous cell carcinoma",
     "MEL": "melanoma",
 }
-RARE_ZERO_SHOT_LABELS = {
-    "cutaneous mastocytosis": "皮肤肥大细胞增生症",
-    "dermatomyositis": "皮肌炎",
-    "porphyria cutanea tarda": "迟发性皮肤卟啉症",
-    "pityriasis rubra pilaris": "毛发红糠疹",
-    "epidermolysis bullosa": "大疱性表皮松解症",
-    "pemphigus vulgaris": "寻常型天疱疮",
-    "bullous pemphigoid": "大疱性类天疱疮",
-    "calciphylaxis": "钙化防御",
-    "cutaneous sarcoidosis": "皮肤结节病",
-    "lichen sclerosus": "硬化性苔藓",
-}
+from backend.app.services.knowledge.candidates import ZERO_LABELS as RARE_ZERO_SHOT_LABELS
+
+MODEL_MANIFEST = json.loads((ROOT / "models" / "manifest.json").read_text(encoding="utf-8"))
+MODEL_REVISIONS = {item["id"]: item["revision"] for item in MODEL_MANIFEST["models"]}
 
 _MODEL_CACHE: dict = {}
 
@@ -107,10 +99,11 @@ def predict_zero_shot(image_path: Path, text: str, top_k: int) -> dict:
         text_features = text_features / text_features.norm(dim=-1, keepdim=True).clamp_min(1e-8)
         probabilities = (100.0 * image_features @ text_features.T).softmax(dim=-1)[0]
     values, indices = probabilities.topk(min(top_k, len(labels)))
-    return {"model_name": "DermFM-Zero-Open", "candidate_set": "rare_dermatology_zero_shot_v1", "top_predictions": [{"label": RARE_ZERO_SHOT_LABELS[labels[int(index)]], "label_en": labels[int(index)], "score": float(value)} for value, index in zip(values, indices)], "prediction_mode": "zero_shot_clip_cosine", "input_modality": "clinical_image+text_prompts", "prompt_context": text, "checkpoint": str(ROOT / "weights" / "DermFM-Zero-Open" / "open_clip_pytorch_model.bin"), "latency_ms": (time.perf_counter() - started) * 1000.0}
+    return {"model_name": "DermFM-Zero-Open", "candidate_set": "rare_dermatology_zero_shot_v1", "model_version": MODEL_REVISIONS["dermfm"], "top_predictions": [{"label": RARE_ZERO_SHOT_LABELS[labels[int(index)]], "label_en": labels[int(index)], "score": float(value)} for value, index in zip(values, indices)], "prediction_mode": "zero_shot_clip_cosine", "input_modality": "clinical_image+text_prompts", "prompt_context": text, "checkpoint": str(ROOT / "weights" / "DermFM-Zero-Open" / "open_clip_pytorch_model.bin"), "latency_ms": (time.perf_counter() - started) * 1000.0}
 
 
-def predict_pad_multimodal(image_path: Path | None, metadata: dict, top_k: int, mode: str = "image_text") -> dict:
+def predict_pad_multimodal(image_path: Path | None, metadata: dict, top_k: int, mode: str = "image_text",
+                           *, prompt_override: str | None = None) -> dict:
     """Run the trained official image-text fusion adapter on one clinical case."""
     from pad_multimodal.core import build_pad_prompt
     from pad_multimodal.inference import preprocess_image
@@ -121,7 +114,7 @@ def predict_pad_multimodal(image_path: Path | None, metadata: dict, top_k: int, 
         raise ValueError("mode must be image_only, text_only, image_text or zero_shot")
     checkpoint = PAD_HEAD_ROOT / mode / "best.pt"
     started = time.perf_counter()
-    prompt = build_pad_prompt(metadata)
+    prompt = build_pad_prompt(metadata) if prompt_override is None else prompt_override
     cached = load_pad_model(mode)
     model, tokenizer, device = cached["model"], cached["tokenizer"], cached["device"]
     image = preprocess_image(image_path).to(device) if image_path is not None else None
@@ -136,6 +129,7 @@ def predict_pad_multimodal(image_path: Path | None, metadata: dict, top_k: int, 
     values, indices = probabilities.topk(min(top_k, len(label_names)))
     predictions = [
         {
+            "raw_label": str(label_names[int(index)]),
             "label": PAD_LABELS.get(str(label_names[int(index)]), str(label_names[int(index)])),
             "score": float(value),
         }
@@ -146,10 +140,12 @@ def predict_pad_multimodal(image_path: Path | None, metadata: dict, top_k: int, 
     return {
         "model_name": "local_multimodal_classifier",
         "candidate_set": "pad_clinical_multimodal_v1",
+        "model_version": MODEL_REVISIONS["adapters"] + ":" + mode,
         "top_predictions": predictions,
         "prediction_mode": "supervised_multimodal_pad",
         "input_modality": {"image_only": "clinical_image", "text_only": "structured_text", "image_text": "clinical_image+structured_text"}[mode],
         "checkpoint": str(checkpoint),
+        "device": device.type,
         "latency_ms": (time.perf_counter() - started) * 1000.0,
     }
 
@@ -173,6 +169,7 @@ def main() -> None:
                         Path(request["image"]) if request.get("image") else None,
                         request.get("metadata", {}), int(request.get("top_k", 3)),
                         request.get("mode", "image_text"),
+                        prompt_override=request.get("prompt_override"),
                     )
             except Exception as exc:
                 result = {"error": str(exc)}

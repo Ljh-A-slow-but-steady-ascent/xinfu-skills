@@ -2,21 +2,13 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from backend.app.care.schemas import CarePathway, ClinicalMetadata, TriageDecision, VisualEvidence
-from backend.app.services.privacy_service import PrivacyReport
+from backend.app.care.schemas import ClinicalMetadata
 
 
 class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
-
-
-class CaseCreated(StrictModel):
-    case_id: str
-    mode: Literal["patient", "clinician"]
-    retention_mode: Literal["session", "local"]
-    raw_image_local_only: bool = True
 
 
 class PatientCreate(StrictModel):
@@ -29,31 +21,42 @@ class PatientCreate(StrictModel):
     allergy_history: str = Field(default="", max_length=2000)
 
 
-class AgentIntakeExtractionRequest(StrictModel):
-    narrative: str = Field(min_length=10, max_length=5000)
-    model: str = Field(default="auto", max_length=120)
-
-
-class AgentIntakeExtractionResponse(StrictModel):
-    intake: dict[str, Any]
-    complete: bool
-    missing_fields: list[str]
-    missing_field_labels: list[str]
-    uncertain_fields: list[str]
-    provider: str
-    model: str
-    privacy_status: Literal["SAFE"] = "SAFE"
-    sanitized_fields: list[str] = Field(default_factory=list)
-
-
 class AgentDocumentUpdateRequest(StrictModel):
     content: str = Field(min_length=1, max_length=60000)
     title: str = Field(default="", max_length=160)
 
 
+class VisitNote(StrictModel):
+    visit_type: Literal["first", "followup"] = "first"
+    template_version: Literal["skin-first@1", "skin-followup@1"] | None = None
+    followup_interval: str = Field(default="", max_length=3000)
+    present_illness: str = Field(default="", max_length=5000)
+    morphology: str = Field(default="", max_length=120)
+    distribution: str = Field(default="", max_length=120)
+    examination: str = Field(default="", max_length=5000)
+    investigations: str = Field(default="", max_length=3000)
+    assessment: str = Field(default="", max_length=3000)
+    plan: str = Field(default="", max_length=3000)
+
+
+    @model_validator(mode="after")
+    def versioned(self):
+        version = "skin-followup@1" if self.visit_type == "followup" else "skin-first@1"
+        if self.template_version and self.template_version != version:
+            raise ValueError("模板版本与就诊类型不匹配")
+        self.template_version = version
+        return self
+
+
+class OutpatientCase(PatientCreate):
+    lesion_site: str = Field(default="", max_length=120)
+    chief_complaint: str = Field(min_length=1, max_length=5000)
+    visit_note: VisitNote
+
+
 class CaseUpdateRequest(StrictModel):
     name: str | None = Field(default=None, min_length=1, max_length=120)
-    sex: Literal["男", "女"] | None = None
+    sex: Literal["男", "女", "其他"] | None = None
     age: int | None = Field(default=None, ge=0, le=130)
     outpatient_no: str | None = Field(default=None, min_length=1, max_length=80)
     phone: str | None = Field(default=None, max_length=40)
@@ -62,6 +65,7 @@ class CaseUpdateRequest(StrictModel):
     lesion_site: str | None = Field(default=None, max_length=120)
     chief_complaint: str | None = Field(default=None, max_length=5000)
     clinical_profile: ClinicalMetadata | None = None
+    visit_note: VisitNote | None = None
 
 
 class CaseDeleteRequest(StrictModel):
@@ -74,46 +78,11 @@ class FolderCreateRequest(StrictModel):
 
 
 class WorkspaceMoveRequest(StrictModel):
-    resource_type: Literal["case", "report", "document"]
+    resource_type: Literal["case", "document"]
     resource_id: str = Field(min_length=1, max_length=100)
     folder_id: str | None = Field(default=None, max_length=64)
 
 
-class ReportGenerateRequest(StrictModel):
-    model: str = Field(default="local-template", max_length=120)
-
-
-class ReportUpdateRequest(StrictModel):
-    content: str = Field(min_length=1, max_length=50_000)
-    status: Literal["draft", "final"] = "final"
-
-
 class AgentActionRequest(StrictModel):
     action_id: str = Field(min_length=1, max_length=80)
-
-
-class AgentResumeRequest(StrictModel):
-    message: str = Field(min_length=1, max_length=5000)
-    model: str = Field(default="auto", max_length=120)
-    detail_level: Literal["concise", "detailed"] = "concise"
-    reasoning_mode: Literal["standard", "deep"] | None = None
-
-
-class PerformanceMetrics(StrictModel):
-    vision_model_latency_ms: float = Field(ge=0)
-    visual_stage_wall_ms: float = Field(ge=0)
-    triage_latency_ms: float = Field(ge=0)
-    rag_latency_ms: float = Field(ge=0)
-    care_pathway_latency_ms: float = Field(ge=0)
-    total_pretriage_latency_ms: float = Field(ge=0)
-
-
-class AnalysisResult(StrictModel):
-    case_id: str
-    visual: VisualEvidence
-    triage: TriageDecision
-    care_pathway: CarePathway
-    guidelines: list[dict[str, Any]]
-    rag: dict[str, Any] = Field(default_factory=dict)
-    privacy: PrivacyReport
-    performance: PerformanceMetrics
+    phenotype_status: Literal["present", "absent"] | None = None

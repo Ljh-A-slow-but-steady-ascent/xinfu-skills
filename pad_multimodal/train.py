@@ -10,6 +10,7 @@ import math
 import random
 import sys
 import time
+from collections import Counter
 from contextlib import nullcontext
 from pathlib import Path
 from typing import Any, Iterable
@@ -69,6 +70,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--device", choices=["auto", "cuda", "cpu"], default="auto")
     parser.add_argument("--fusion-depth", type=int, default=2)
     parser.add_argument("--fusion-heads", type=int, default=8)
+    parser.add_argument("--record-replay", action="store_true",
+                        help="Record before-training and per-epoch predictions for a fixed validation sample panel.")
     return parser.parse_args(argv)
 
 
@@ -123,7 +126,6 @@ def configure_logger(output_dir: Path | None = None) -> None:
         )
         file_handler.setFormatter(formatter)
         LOGGER.addHandler(file_handler)
-    LOGGER.addHandler(file_handler)
 
 
 def make_loaders(args: argparse.Namespace, tokenizer: Any, device: torch.device):
@@ -224,6 +226,28 @@ def evaluate(
         targets, predictions, labels=list(range(len(label_names)))
     ).tolist()
     return result, rows
+
+
+def record_replay_step(path, recording, rows, point):
+    if not recording["samples"]:
+        per_class = Counter()
+        for row in sorted(rows, key=lambda row: Path(row["image_path"]).name):
+            label = row["target_name"]
+            if per_class[label] < 4:
+                recording["samples"].append({
+                    "img_id": Path(row["image_path"]).name, "label": label, "prompt": row["prompt"],
+                })
+                per_class[label] += 1
+    by_image = {Path(row["image_path"]).name: row for row in rows}
+    predictions = []
+    for sample in recording["samples"]:
+        row = by_image[sample["img_id"]]
+        label = row["prediction_name"]
+        predictions.append({"label": label, "score": row[f"prob_{label}"]})
+    recording["frames"].append({**point, "predictions": predictions})
+    staging = path.with_suffix(".tmp")
+    write_json(staging, recording)
+    staging.replace(path)
 
 
 def save_csv(path: Path, rows: Iterable[dict[str, Any]]) -> None:
@@ -331,6 +355,16 @@ def run_mode(
     best_epoch = 0
     checkpoint_path = mode_dir / "best.pt"
     started = time.perf_counter()
+    if args.record_replay:
+        recording = {"mode": mode, "seed": args.seed, "epochs": args.epochs, "samples": [], "frames": []}
+        replay_path = mode_dir / "validation_replay.json"
+        baseline, rows = evaluate(model, loaders["val"], criterion, device, precision, label_names, include_rows=True)
+        record_replay_step(replay_path, recording, rows, {
+            "epoch": 0, "train_loss": None, "val_loss": baseline["loss"],
+            "val_accuracy": baseline["accuracy"], "val_macro_f1": baseline["macro_f1"],
+            "validation_matrix": baseline["confusion_matrix"],
+            "elapsed_seconds": 0,
+        })
     for epoch in range(1, args.epochs + 1):
         model.train()
         optimizer.zero_grad(set_to_none=True)
@@ -350,8 +384,8 @@ def run_mode(
             running_loss += float(raw_loss.item()) * len(target)
             seen += len(target)
 
-        validation, _ = evaluate(
-            model, loaders["val"], criterion, device, precision, label_names
+        validation, rows = evaluate(
+            model, loaders["val"], criterion, device, precision, label_names, include_rows=args.record_replay
         )
         epoch_row = {
             "epoch": epoch,
@@ -364,6 +398,10 @@ def run_mode(
             "elapsed_seconds": time.perf_counter() - started,
         }
         history.append(epoch_row)
+        if args.record_replay:
+            record_replay_step(replay_path, recording, rows, {
+                **epoch_row, "validation_matrix": validation["confusion_matrix"],
+            })
         LOGGER.info(
             "epoch=%d/%d train_loss=%.5f val_loss=%.5f val_acc=%.4f val_bal_acc=%.4f val_macro_f1=%.4f",
             epoch,
@@ -435,6 +473,7 @@ def main(argv: list[str] | None = None) -> None:
     vision, text, tokenizer = load_dermfm_components(args.checkpoint)
     frames, _, loaders, label_names = make_loaders(args, tokenizer, device)
     overlap = patient_overlap_summary(frames["train"], frames["val"], frames["test"])
+    args.output_dir.mkdir(parents=True, exist_ok=True)
     write_json(
         args.output_dir / "dataset_audit.json",
         {
@@ -461,7 +500,6 @@ def main(argv: list[str] | None = None) -> None:
         )
         if device.type == "cuda":
             torch.cuda.empty_cache()
-    args.output_dir.mkdir(parents=True, exist_ok=True)
     write_json(args.output_dir / "comparison.json", summary)
     save_comparison_table(summary, args.output_dir)
     print(json.dumps(summary, ensure_ascii=False, indent=2))

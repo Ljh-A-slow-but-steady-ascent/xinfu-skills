@@ -130,9 +130,7 @@ def overview() -> dict:
         "risk_distribution": risks,
         "pending_upload_count": len([path for path in pending_uploads if path.is_file()]),
         "pending_upload_bytes": sum(path.stat().st_size for path in pending_uploads if path.is_file()),
-        "retrieval": {"backend": "Agentic RAG · BM25 + IlhaEmbed / RRF", "top_k": get_config().rag.candidate_k,
-                      "assessment": "LLM评估及引用校验", "max_tool_calls": get_config().rag.max_tool_calls,
-                      "scope": "configured_capability_not_live_health"},
+        "retrieval": {"backend": "本地归档文档", "top_k": get_config().rag.top_k},
         "last_refresh": REFRESHED_AT,
     }
 

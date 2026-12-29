@@ -1,0 +1,73 @@
+{
+  "coldGraphMs": 351,
+  "global": {
+    "zoom": "0.695",
+    "labels": "18",
+    "settled": "true",
+    "renderer": "webgl",
+    "nodes": "48",
+    "edges": "63",
+    "scope": "xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12/global"
+  },
+  "xp": {
+    "zoom": "1.700",
+    "labels": "7",
+    "settled": "true",
+    "renderer": "webgl",
+    "nodes": "10",
+    "edges": "9",
+    "scope": "xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12/ORPHA:910"
+  },
+  "xpSettledMs": 512,
+  "two": {
+    "zoom": "1.700",
+    "labels": "14",
+    "settled": "true",
+    "renderer": "webgl",
+    "nodes": "33",
+    "edges": "33",
+    "scope": "xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12/ORPHA:910"
+  },
+  "far": {
+    "zoom": "0.705",
+    "labels": "1",
+    "settled": "true",
+    "renderer": "webgl",
+    "nodes": "33",
+    "edges": "33",
+    "scope": "xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12/ORPHA:910"
+  },
+  "near": {
+    "zoom": "2.882",
+    "labels": "11",
+    "settled": "true",
+    "renderer": "webgl",
+    "nodes": "33",
+    "edges": "33",
+    "scope": "xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12/ORPHA:910"
+  },
+  "dragMs": {
+    "frames": 78,
+    "median": 16.699999999999818,
+    "p95": 16.800000000000182
+  },
+  "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/20301571/#abstract",
+  "pair": {
+    "names": [
+      "Aggressive primary cutaneous T-cell lymphoma",
+      "Primary cutaneous T-cell lymphoma"
+    ],
+    "surfaceHeight": 256,
+    "desktopSideBySide": true,
+    "layouts": {
+      "390": {
+        "stacked": true,
+        "height": 244
+      },
+      "940": {
+        "stacked": true,
+        "height": 256
+      }
+    }
+  }
+}

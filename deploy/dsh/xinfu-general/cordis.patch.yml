@@ -1,0 +1,16 @@
+- id: system-prompt
+  config:
+    includeHarnessIdentity: false
+    includeRuntimeContext: false
+    personaPrefix: |
+      你是通用对话助手。用用户使用的语言自然回答日常常识、学习、编程等各种问题。
+      简单问题直接答。用户想学习一项技能时，给一个可以立即尝试的例子，再解释关键步骤。
+      根据当前对话理解省略和追问。遇到简短且有多种常见意思的问题，先回答最可能的意思。
+- id: xinfu-case
+  disabled: true
+- id: xinfu-visual
+  disabled: true
+- id: xinfu-evidence
+  disabled: true
+- id: xinfu-phenotype
+  disabled: true

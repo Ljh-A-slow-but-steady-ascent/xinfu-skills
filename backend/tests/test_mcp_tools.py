@@ -31,17 +31,15 @@ CLINICAL = ClinicalMetadata(
 
 
 @pytest.fixture
-def ready_case(tmp_path):
-    repository = CaseRepository(init_database("sqlite+pysqlite:///:memory:"))
+def ready_case(create_visit, test_database_url):
+    repository = CaseRepository(init_database(test_database_url))
     services = create_service_container(repository)
-    services.cases.data_root = tmp_path / "cases"
     services.visual.runner = FakeRunner()
-    sample = Path("third_party/DermFM-Zero/examples/PAT_8_15_820.png").read_bytes()
-    case_id = services.cases.create(sample, "image/png")
+    sample = Path("third_party/DermFM-Zero/examples/PAT_8_15_820.png")
+    case_id = create_visit(repository, image=sample)
     visual = services.visual.analyze(case_id, CLINICAL)
     triage = services.triage.evaluate(visual)
-    chunks = services.knowledge.search("皮肤专科 优先转诊", top_k=2)
-    services.care.recommend(visual, triage, services.knowledge.references(chunks))
+    services.care.recommend(visual, triage, [])
     return case_id, services, create_tool_registry(services)
 
 
@@ -63,6 +61,11 @@ def test_mcp_list_tools(ready_case):
         "web_search",
         "read_webpage",
         "get_weather",
+        "query_knowledge_graph",
+        "search_graph_rag",
+        "read_graph_evidence",
+        "suggest_case_phenotypes",
+        "rank_case_phenotypes",
     }
 
 
@@ -109,12 +112,7 @@ async def test_mcp_guideline_tool(ready_case):
 
 @pytest.mark.anyio
 async def test_native_evidence_tools_do_not_nest_agent_calls(ready_case):
-    _, services, registry = ready_case
-    class NoNestedModel:
-        available = True
-        def step(self, *args, **kwargs):
-            pytest.fail("raw evidence tools must not invoke a second agent")
-    services.knowledge.llm = NoNestedModel()
+    _, _, registry = ready_case
     found = await registry.invoke("search_evidence", {"queries": ["黑色素瘤 ABCDE"], "top_k": 3})
     assert found.result["chunks"]
     assert found.result["evidence_assembly"]["evidence_sufficient"] is False

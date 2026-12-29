@@ -8,11 +8,10 @@ logs/
 *.cache
 .conda/
 .pytest_cache/
+.ruff_cache/
 __pycache__/
 *.py[cod]
 *.db
-*.sqlite
-*.sqlite3
 .env
 .env.*
 !.env.example
@@ -32,6 +31,15 @@ artifacts/rag/
 artifacts/review/
 artifacts/presentation/
 artifacts/presentation_redesign/
+artifacts/presentation-evidence/
+artifacts/presentations/
+artifacts/xinfu-skills/
+artifacts/小红书/
+artifacts/*.webm
+artifacts/graph-review/*.webm
+# Machine-local checkpoint and image paths. Replay files use portable image IDs.
+artifacts/training/pad_replay/*/config.json
+artifacts/training/pad_replay/*/predictions.csv
 artifacts/case_studies/
 
 # Runtime databases, uploaded cases, and local datasets.

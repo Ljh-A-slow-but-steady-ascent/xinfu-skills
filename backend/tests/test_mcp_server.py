@@ -6,9 +6,7 @@ from backend.app.care.schemas import CandidatePrediction, VisualEvidence
 from backend.app.database import CaseRepository, init_database
 from backend.app.mcp.server import create_mcp_server
 from backend.app.services.care_service import CareService
-from backend.app.services.case_service import CaseService
 from backend.app.services.container import create_service_container
-from backend.app.services.knowledge_service import KnowledgeService
 from backend.app.services.triage_service import TriagePolicyService
 
 
@@ -18,11 +16,10 @@ def anyio_backend():
 
 
 @pytest.fixture
-def mcp_case(tmp_path):
-    repository = CaseRepository(init_database(f"sqlite:///{tmp_path / 'mcp.db'}"))
-    case_service = CaseService(repository, data_root=tmp_path / "cases")
-    sample = Path("third_party/DermFM-Zero/examples/PAT_8_15_820.png").read_bytes()
-    case_id = case_service.create(sample, "image/png")
+def mcp_case(create_visit, test_database_url):
+    repository = CaseRepository(init_database(test_database_url))
+    sample = Path("third_party/DermFM-Zero/examples/PAT_8_15_820.png")
+    case_id = create_visit(repository, image=sample)
     visual = VisualEvidence(
         case_id=case_id,
         model="local_multimodal_classifier",
@@ -38,10 +35,8 @@ def mcp_case(tmp_path):
     )
     repository.save_visual(case_id, visual)
     triage = TriagePolicyService(repository=repository).evaluate(visual)
-    knowledge = KnowledgeService()
-    chunks = knowledge.search("优先转诊", top_k=2)
     CareService(repository=repository).recommend(
-        visual, triage, knowledge.references(chunks)
+        visual, triage, []
     )
     return case_id, repository
 
@@ -61,6 +56,11 @@ async def test_real_mcp_sdk_lists_and_calls_all_tools(mcp_case):
         "web_search",
         "read_webpage",
         "get_weather",
+        "query_knowledge_graph",
+        "search_graph_rag",
+        "read_graph_evidence",
+        "suggest_case_phenotypes",
+        "rank_case_phenotypes",
     }
     calls = (
         ("get_visual_evidence", {"case_id": case_id}),

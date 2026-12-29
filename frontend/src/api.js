@@ -1,7 +1,7 @@
 const API_BASE = import.meta.env?.VITE_API_URL || "";
 
 function expireSession(status, path) {
-  if (status === 401 && path !== "/v1/auth/login" && typeof window !== "undefined") {
+  if (status === 401 && path !== "/v1/auth/login" && path !== "/v1/auth/trial" && typeof window !== "undefined") {
     window.dispatchEvent(new Event("xinfu:unauthorized"));
   }
 }
@@ -38,20 +38,40 @@ export async function request(path, options = {}, token = "") {
   return contentType.includes("application/json") ? response.json() : response;
 }
 
-export async function analyzeLesion(form, token, signal) {
-  const job = await request("/v1/rare-disease/jobs", { method: "POST", body: form, signal }, token);
-  const deadline = Date.now() + 20 * 60 * 1000;
-  while (Date.now() < deadline) {
-    if (signal?.aborted) throw new DOMException("已停止", "AbortError");
-    const status = await request(`/v1/rare-disease/jobs/${job.job_id}`, { signal }, token);
-    if (status.status === "COMPLETED") return status.result;
-    if (status.status === "FAILED") throw new Error(status.error || "图片分析失败");
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+export async function followAgentRun(runId, token, signal, onSnapshot) {
+  try {
+    const response = await request(`/v1/agent/runs/${encodeURIComponent(runId)}/stream`, { signal }, token);
+    if (!response.body || !response.headers.get("content-type")?.includes("application/x-ndjson")) return null;
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let pending = "";
+    try {
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) return null;
+        pending += decoder.decode(value, { stream: true });
+        let newline;
+        while ((newline = pending.indexOf("\n")) >= 0) {
+          const line = pending.slice(0, newline);
+          pending = pending.slice(newline + 1);
+          if (!line) continue;
+          const snapshot = JSON.parse(line);
+          onSnapshot?.(snapshot);
+          if (snapshot.status !== "RUNNING") return snapshot;
+        }
+      }
+    } finally {
+      void reader.cancel().catch(() => {});
+      reader.releaseLock();
+    }
+  } catch (error) {
+    if (signal?.aborted || error.status === 401) throw error;
+    return null;
   }
-  throw new Error("图片分析等待超时，请稍后重试");
 }
 
 export const authApi = {
+  trial: () => request("/v1/auth/trial", { method: "POST" }),
   login: (username, password) => request("/v1/auth/login", {
     method: "POST",
     body: JSON.stringify({ username, password }),

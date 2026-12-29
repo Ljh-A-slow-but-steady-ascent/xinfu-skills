@@ -3,10 +3,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from backend.app.database import CaseRepository
-from backend.app.services.clinical_extraction_service import ClinicalExtractionService
-from backend.app.services.analysis_service import CaseAnalysisService
 from backend.app.services.care_service import CareService
 from backend.app.services.case_service import CaseService
+from backend.app.services.knowledge.phenotypes import PhenotypeService
 from backend.app.services.knowledge_service import KnowledgeService
 from backend.app.services.privacy import EgressGuard
 from backend.app.services.privacy_service import PrivacyService
@@ -23,8 +22,7 @@ class ServiceContainer:
     knowledge: KnowledgeService
     care: CareService
     privacy: PrivacyService
-    clinical_extraction: ClinicalExtractionService
-    analysis: CaseAnalysisService
+    phenotypes: PhenotypeService
 
 
 def create_service_container(repository: CaseRepository | None = None) -> ServiceContainer:
@@ -37,14 +35,11 @@ def create_service_container(repository: CaseRepository | None = None) -> Servic
     privacy = PrivacyService(repository)
     return ServiceContainer(
         repository=repository,
+        phenotypes=PhenotypeService(repository),
         cases=cases,
         visual=visual,
         triage=triage,
         knowledge=knowledge,
         care=care,
         privacy=privacy,
-        clinical_extraction=ClinicalExtractionService(EgressGuard(repository)),
-        analysis=CaseAnalysisService(
-            repository, cases, visual, triage, knowledge, care, privacy
-        ),
     )

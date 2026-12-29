@@ -1,0 +1,151 @@
+/* Hallmark Furrow's book index, adapted to the visit list. */
+.app-shell .clinical-workbench > main.workspace-encounter {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+.app-shell .workbench-home.clinical-queue {
+  --queue-patient: minmax(120px, 1fr);
+  --queue-complaint: minmax(160px, 1.8fr);
+  --queue-date: minmax(112px, .72fr);
+  --queue-columns: var(--queue-patient) var(--queue-complaint) var(--queue-date) 18px;
+  display: block;
+  width: min(100%, var(--content-max));
+  margin-inline: auto;
+  padding: clamp(32px, 5vw, 72px) var(--gutter) 64px;
+}
+.app-shell .clinical-queue .clinical-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  min-height: 0;
+  margin: 0 0 clamp(32px, 5vw, 64px);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.app-shell .clinical-queue .clinical-hero h1 {
+  margin: 0;
+  color: var(--color-ink);
+  font: 600 var(--text-display-s)/1.1 var(--font-display);
+  letter-spacing: var(--tracking-display);
+}
+.clinical-queue .workbench-actions { margin: 0; gap: 8px; }
+.clinical-queue .workbench-actions button,
+.clinical-queue .workbench-search button {
+  min-height: 44px;
+  padding-inline: 16px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font-size: 14px;
+  white-space: nowrap;
+  box-shadow: var(--button-shadow);
+}
+.clinical-queue .workbench-actions button:first-child {
+  border-color: color-mix(in oklab, var(--color-accent) 78%, var(--color-ink));
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  box-shadow: var(--button-shadow-primary);
+}
+.clinical-queue :is(.workbench-actions, .workbench-search) button:hover { border-color: var(--color-ink); }
+.app-shell .clinical-queue .workbench-queue {
+  padding: clamp(16px, 2.8vw, 38px);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  box-shadow: var(--shadow-card);
+}
+.clinical-queue .workbench-toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 0 0 clamp(18px, 2.5vw, 32px);
+  border: 0;
+}
+.clinical-queue .workbench-toolbar h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font: 600 var(--text-title)/1.2 var(--font-display);
+}
+.clinical-queue .workbench-search { width: min(100%, 420px); gap: 8px; margin: 0; }
+.clinical-queue .workbench-search > div { min-width: 0; padding: 0; display: block; border: 0; background: transparent; }
+.clinical-queue .workbench-search .mantine-TextInput-input {
+  height: 44px;
+  padding-inline: 36px 8px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+}
+.clinical-queue .workbench-search .mantine-Input-section,
+.clinical-queue .workbench-search .mantine-TextInput-input::placeholder { color: var(--color-muted); }
+.clinical-queue .workbench-columns,
+.clinical-queue .workbench-rows > li { border-bottom: 1px solid var(--color-rule); }
+.clinical-queue .workbench-columns {
+  display: grid;
+  grid-template-columns: var(--queue-columns) 32px;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding-inline: 8px;
+  border-top: 1px solid var(--color-ink);
+  color: var(--color-muted);
+  font-size: 14px;
+}
+.clinical-queue .workbench-rows { display: block; padding: 0; margin: 0; background: transparent; }
+.clinical-queue .workbench-rows > li { display: grid; grid-template-columns: minmax(0, 1fr) 42px; padding: 0; }
+.clinical-queue .workbench-rows > li + li { border-top: 0; }
+.clinical-queue .workbench-rows > li:last-child { border-bottom: 0; }
+.clinical-queue .workbench-rows > li:is(:hover,:focus-within) { background: var(--color-paper); }
+.app-shell .clinical-queue .workbench-rows button.workbench-record {
+  display: grid;
+  width: 100%;
+  grid-template-columns: var(--queue-columns);
+  align-items: center;
+  justify-items: start;
+  gap: 10px;
+  min-height: 64px;
+  padding: 8px;
+  border: 0;
+  border-radius: 0;
+  text-align: start;
+  background: transparent;
+  color: var(--color-ink);
+}
+.clinical-queue .workbench-row-copy { display: grid; gap: 3px; min-width: 0; }
+.clinical-queue .workbench-row-copy strong { color: var(--color-ink); font-size: 16px; font-weight: 550; }
+.clinical-queue .workbench-rows > li:first-child .workbench-record { min-height: 76px; }
+.clinical-queue .workbench-rows > li:first-child .workbench-row-copy strong { font-size: 20px; }
+.clinical-queue .workbench-row-copy small, .clinical-queue .workbench-row-date {
+  color: var(--color-muted);
+  font: 400 13px/1.45 var(--font-outlier), sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.clinical-queue .workbench-row-complaint { min-width: 0; color: var(--color-ink-2); font-size: 15px; overflow-wrap: anywhere; }
+.clinical-queue .workbench-row-arrow { grid-column: auto; color: var(--color-muted); }
+.app-shell .clinical-queue .workbench-rows button.workbench-delete { min-height: 44px; width: 40px; margin: 0; color: var(--color-muted); }
+.app-shell .clinical-queue .workbench-rows button.workbench-delete:hover { color: var(--danger); background: var(--color-danger-wash); }
+.clinical-queue .workbench-empty { display: grid; justify-items: center; gap: 12px; padding: 32px 12px; border-top: 1px solid var(--color-ink); color: var(--color-muted); }
+@media (max-width: 720px) {
+  .app-shell .workbench-home.clinical-queue { padding-block-start: 24px; }
+  .app-shell .clinical-queue .clinical-hero { gap: 14px; }
+  .clinical-queue .workbench-columns { display: none; }
+  .clinical-queue .workbench-rows { border-top: 1px solid var(--color-ink); }
+  .app-shell .clinical-queue .workbench-rows button.workbench-record {
+    grid-template-columns: minmax(0, 1fr) 16px;
+    grid-template-rows: auto auto;
+    gap: 4px 8px;
+    padding: 10px 4px;
+  }
+  .clinical-queue .workbench-row-complaint { grid-column: 1; grid-row: 2; }
+  .clinical-queue .workbench-row-meta { display: none; }
+  .clinical-queue .workbench-row-arrow { grid-column: 2; grid-row: 1 / span 2; }
+  .clinical-queue .workbench-search { width: 100%; }
+}
