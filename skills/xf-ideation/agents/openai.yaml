@@ -1,0 +1,4 @@
+interface:
+  display_name: "信肤方法 · 选题与头脑风暴"
+  short_description: "从现场摩擦推导不同解法，识别核心假设和最便宜的验证办法，选出值得做的方向"
+  default_prompt: "用 $xf-ideation 从目前的用户和材料出发，给出机制不同的想法，说明如何先验证最难成立的假设。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "信肤方法 · 迭代与精简"
+  short_description: "复现回归，定位首个异常边界，逐步替换旧链路并验证历史数据和回退路径"
+  default_prompt: "用 $xf-iteration 从用户能复现的问题出发，最小修复并用原入口和旧数据验证。"

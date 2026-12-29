@@ -1,0 +1,4 @@
+interface:
+  display_name: "信肤方法 · 架构与插件开发"
+  short_description: "沿入口定位原生框架的职责，以最少适配接入插件并验证执行与数据边界"
+  default_prompt: "用 $xf-native-architecture 跟踪一次真实请求，用当前版本的原生扩展点实现需求并验证失败恢复。"

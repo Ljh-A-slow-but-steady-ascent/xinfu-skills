@@ -1,0 +1,4 @@
+interface:
+  display_name: "信肤方法 · 论文图与数据可视化"
+  short_description: "拆分系统架构与核心机制，用真实输入、维度、关系和统计口径绘制图表"
+  default_prompt: "用 $xf-paper-figures 为当前项目绘制一张架构总览与一张机制详图，核对数据来源和标记。"

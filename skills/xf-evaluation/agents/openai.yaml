@@ -1,0 +1,4 @@
+interface:
+  display_name: "信肤方法 · 模型与检索评测"
+  short_description: "配对比较模型、检索或推荐版本，核对分母、可见证据、样本变化和延迟"
+  default_prompt: "用 $xf-evaluation 固定样本与干扰变量，比较两版结果，找出展示环节损失的证据。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "信肤方法 · 定位与项目包装"
+  short_description: "从使用场景、真实对照和可核查产物提炼创新点，写出适配渠道的项目介绍"
+  default_prompt: "用 $xf-positioning 根据源码和实测证据，用一个具体场景写出项目介绍和差异点。"

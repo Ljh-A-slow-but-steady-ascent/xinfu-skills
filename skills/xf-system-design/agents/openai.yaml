@@ -1,0 +1,4 @@
+interface:
+  display_name: "信肤方法 · 系统设计"
+  short_description: "确定业务对象和状态归属，画清请求、异步、存储与失败恢复的边界"
+  default_prompt: "用 $xf-system-design 从一条完整业务任务设计系统，给出职责、状态变化、关键时序与首个可交付切片。"

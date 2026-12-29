@@ -1,0 +1,4 @@
+interface:
+  display_name: "信肤方法 · 框架选型与复用"
+  short_description: "先查已有实现，按硬约束与小样对照选框架，划定复用和自研的边界"
+  default_prompt: "用 $xf-stack-selection 检查项目已有能力和同版本开源实现，验证最难的接入点，给出复用和自研取舍。"

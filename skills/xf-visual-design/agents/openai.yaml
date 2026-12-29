@@ -1,0 +1,4 @@
+interface:
+  display_name: "信肤方法 · 界面视觉与主题"
+  short_description: "用开源主题和现有组件重塑信息层级，按同一数据和视口复查真实界面"
+  default_prompt: "用 $xf-visual-design 按当前设计参考实现界面，检查层级、动效、弹窗与小屏体验。"

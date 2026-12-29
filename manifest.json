@@ -1,0 +1,87 @@
+{
+  "version": "1.0.0",
+  "skills": {
+    "xf-backend": {
+      "SKILL.md": "0e456e69d499049af1d5abc986e900751d11f25b6ac6d8c33a1025a9b20a130f",
+      "agents/openai.yaml": "b35b7f321a0464fcad83b970bfc3df53438528c8fb93e337f106eaa58d7b06bc",
+      "references/field-guide.md": "7eaeeba772ea4b5130fd05086807c5572def46aaec2eaaa0b5924b3c41e04a14"
+    },
+    "xf-demo-video": {
+      "SKILL.md": "ae15c28bef7751a6bec0dd5b5b856bebdd1b14c9579206bb1e65cf07cfbb9e15",
+      "agents/openai.yaml": "2e794158164450f3779f67cee12618b520b8f3aeec6c140a0937cc757a7494bd",
+      "references/field-guide.md": "dc904896e2ff26be584253b980fe820412dde2a4505cd9eb66e7822ef463ad60",
+      "scripts/check_video.py": "a62f3a75c2e490adc0516c356a890be5a2899ae37a703c7a79ca8097d5c34416"
+    },
+    "xf-evaluation": {
+      "SKILL.md": "156e9f7e0550645fb3fa95d2e698bb2d7bef38c696c0dc5740f34ea9c821ced4",
+      "agents/openai.yaml": "7589a581c06948f4e12d993c1afacac080a8b24c355ba441819bfff9c8db4333",
+      "references/field-guide.md": "3d87f9575c04b34b8da49f3c72426173625dbdbc0a21becdec9b0e8fd8387156",
+      "references/pairs.json": "500ff3d7301d1741e6d6f6073765be2f361412ac6310002b00f8dcba952aea16",
+      "scripts/compare.py": "a2be3dd974ea86413ed528aa62ffd07d63daf9fd87680d52b743e7cb1139d09e"
+    },
+    "xf-ideation": {
+      "SKILL.md": "7a6d6136fa248fbb9bc19975812df7fac5e0dbfd74160bfe34508a8edbb9054b",
+      "agents/openai.yaml": "2f46679d42c145668cd6da76d34d8867f6556315383fbd80ae6df45ddaab63cc",
+      "references/field-guide.md": "ef664ff7901f67062e02d005fef9c9c02559a4e52bacd9ca2c7c6a792782afb4"
+    },
+    "xf-iteration": {
+      "SKILL.md": "4ad6aee5532fdf5b3b0719fd642e5d03a8e1411f5c8d03cc9321de86ba3c963f",
+      "agents/openai.yaml": "bbc9f39a3e95719ae2fa1b49299dce0402d8a2709587b9540876f1f3ced1898e",
+      "references/field-guide.md": "164ddfadcbb22882cebf7121dbadadae651fc785cf6bd98f4684477e31944b39"
+    },
+    "xf-native-architecture": {
+      "SKILL.md": "741a250eb0d2903d040334c3f6ebb19f81990ae9016c95d4efb5182277bbf5eb",
+      "agents/openai.yaml": "b5a0302880ce4f67cbbca906e2784943e26fe103808d6df8e84b3d586215aaa6",
+      "references/field-guide.md": "3fa2e5cc763d038d16839ba2ad8de03745de08100b1239a4881bb4eb29007acd"
+    },
+    "xf-paper-figures": {
+      "SKILL.md": "5f91876592fd06ff93117fc9b5b7561c16e07a3012381575e85aef0ea351fea1",
+      "agents/openai.yaml": "ca630b466f25e84339a498d5a516e4153c5975aa05c6245472c3a73e83b69d31",
+      "references/01-orchestration.svg": "64ebac624916547d19419acf0c30334807caf9474806cef4f7df08121e57644f",
+      "references/02-mechanisms.svg": "6f68a809b6ce18babe31e35519d266637826def1bb898d88c3b640428959b9de",
+      "references/field-guide.md": "d4362c5e92e607a54103324c57aaed86cf61b01ee64a52e264353b1ff5b47de2",
+      "references/flow-and-modules.md": "33e519a675a2947c1e8088450099db93577b242477caa8e75be8da36e43bd3e7"
+    },
+    "xf-pitch-deck": {
+      "SKILL.md": "f267000f8d0ed8445a9bc07796b4732d22edbbfa08852aeac6d9311447d3234d",
+      "agents/openai.yaml": "57bbf0ebda014660008660a526f76f6869926dcc38353a5c86ea130a3d26d2af",
+      "references/field-guide.md": "6fde355821746dcaa7b44d560559b2eaa3ff36c5055a0db3f44652f1b42d0c04",
+      "scripts/audit_pptx.py": "add27e17b9cc13075cf11cc9afa2d0310a25ae7cf959b461fc3e56e1a731ce95"
+    },
+    "xf-positioning": {
+      "SKILL.md": "c051d69e728093c834ab9e96e1aa6489b2d3397d3a38e8e4d8425eb1615f2380",
+      "agents/openai.yaml": "3c4b9c8aa1c01f6a8c495b253533c8bdd1046561aa37e1de7542d9e864bd14e1",
+      "references/field-guide.md": "95b2e2db14cae0ea6da9710374997f09de21a03cc55e7e05ebab27bc7fb0ec87"
+    },
+    "xf-skill-research": {
+      "SKILL.md": "81a1487a5613ea416f438e81b9115655e86ee31c5fd27f8ff16e24ea70a171fe",
+      "agents/openai.yaml": "d744d6ebeb707e7f4b99ebdf373ece52a25d51df67c19f5829423966c0657692",
+      "references/field-guide.md": "359bb456ce71a95f114c98a12ec823524fcff00703633ea8a90133c7988ddeaf"
+    },
+    "xf-stack-selection": {
+      "SKILL.md": "a9f51526533b0c18b46f704b71ee7ec25b41ab68709a63a693d9e4da1262c3e3",
+      "agents/openai.yaml": "2a9ffea86bd116796061fd5ffd5cebe73828cdff06d5288b123f298b841f5a7b",
+      "references/field-guide.md": "7c0136948dc74eaa9522ce1ddcecdb990b7888725d744e9d06d8af2c1d8b3ff4"
+    },
+    "xf-studio": {
+      "SKILL.md": "7c1b25c6a5f890ba926df530380206cc3f2706911a81477a5b3c42117eba5303",
+      "agents/openai.yaml": "84d4f41d480eaf46a9480edd793fe854b7e6c8e18c30b91adcf2f9d6c3fd2324",
+      "references/field-guide.md": "8fa6a06f85e8c82aa0d07a1b72158ad3bb49fd9cd19fb82faed4c61f75875739"
+    },
+    "xf-system-design": {
+      "SKILL.md": "a1aa619fb70671ac34acb22f7bd12f79b14c12aaa028548063ddcb97c5e8dd6e",
+      "agents/openai.yaml": "e661518ddb447fcdc868d8ab8606d2c9af9ba3ed3a1e7bbd10f2d8d7f6190677",
+      "references/field-guide.md": "eb94b152d8ee130963f7d031ec01754c83fd77f21b4fd01dcbdb0929dbc14ffb"
+    },
+    "xf-visual-design": {
+      "SKILL.md": "a4658b40a5365c1f1cf66e1927215f0cd158d7875c5dd8af3ef95a547abbbb3e",
+      "agents/openai.yaml": "7d92043fec93d762ad65c79da935207b478d964db2a293cc831aeb269add7761",
+      "references/field-guide.md": "80c55f285f7cda746c70f805f90c978b2fbe588a06bddb4cafa8b2ece8bd8c05"
+    },
+    "xf-workflow-design": {
+      "SKILL.md": "0d46bdcad013ed56b9fb126d240f363f331f614e52035cb087e8b1651d28f3d4",
+      "agents/openai.yaml": "ee1cb3e06d6840cbf6f199ca4813f7b984dbb91fa86e04b993d62088afaf6f0d",
+      "references/field-guide.md": "015549d59246387ee02e1618e4b726a2a4072940c4f287a9aa8d054b4b0af73a"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "信肤方法 · 路演与答辩 PPT"
+  short_description: "把项目证据组织成路演结构，制作瑞士风或指定主题的演示稿并核对媒体嵌入"
+  default_prompt: "用 $xf-pitch-deck 围绕一条真实案例制作可投影的路演演示稿，核查插图和实验口径。"

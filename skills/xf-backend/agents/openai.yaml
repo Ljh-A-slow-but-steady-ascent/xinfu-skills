@@ -1,0 +1,4 @@
+interface:
+  display_name: "信肤方法 · 后端编码与可靠性"
+  short_description: "沿已有栈实现接口、事务、幂等和异步任务，用并发与失败场景验证真实写入"
+  default_prompt: "用 $xf-backend 沿项目现有代码打通一个后端用例，实测正常提交、重试与版本冲突。"

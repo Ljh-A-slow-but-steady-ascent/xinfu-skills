@@ -1,0 +1,17 @@
+[
+  {
+    "id":"motor", "visible_k":3, "gold":["M12","M14"], "claims":["reset","limit"],
+    "before":{"ranked":["M12","X4"],"supported":["reset"],"latency_ms":[110,100]},
+    "after":{"ranked":["M12","M14","X4"],"supported":["reset","limit"],"latency_ms":[80,120]}
+  },
+  {
+    "id":"brake", "visible_k":3, "gold":["B1","B3"], "claims":["heat","wear"],
+    "before":{"ranked":["B1","B3"],"supported":["heat","wear"],"latency_ms":[200,210]},
+    "after":{"ranked":["B1","A2","B3"],"supported":["heat"],"latency_ms":[220,430]}
+  },
+  {
+    "id":"unknown", "visible_k":3, "gold":[], "claims":[],
+    "before":{"ranked":[],"supported":[],"latency_ms":[75,80]},
+    "after":{"ranked":["Z3"],"supported":[],"latency_ms":[85,90]}
+  }
+]

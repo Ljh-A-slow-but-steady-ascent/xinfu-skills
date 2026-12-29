@@ -1,0 +1,4 @@
+interface:
+  display_name: "信肤方法 · 开源技能选型与蒸馏"
+  short_description: "核查热门开源技能，进行小样对照，提取可迁移的决策规则和验收办法"
+  default_prompt: "用 $xf-skill-research 调研与当前任务相关的开源技能，验证适用性并提炼成可复用方法。"

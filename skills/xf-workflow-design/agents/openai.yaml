@@ -1,0 +1,4 @@
+interface:
+  display_name: "信肤方法 · 产品流程与交互"
+  short_description: "以一次业务任务重排导航、工作区、助手和历史记录，验收跨视图状态"
+  default_prompt: "用 $xf-workflow-design 把当前分散的操作收进同一工作流，明确哪些操作只浏览、哪些写入。"
