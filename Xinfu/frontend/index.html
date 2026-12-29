@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10121a">
+  <title>信肤 · 面向基层皮肤科的可信智能体</title>
+  <meta name="description" content="从皮损照片、病史和表型出发，在一次皮肤科就诊中核对线索、查阅原文、整理病程。">
+  <link rel="icon" href="/xinfu-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dusk/fonts.css" data-public-style>
+  <link rel="stylesheet" href="/dusk/style.css" data-public-style>
+  <style>
+    .hero__text { container-type: inline-size; }
+    .hero #hero-head {
+      max-width: none;
+      font-family: "Wix Madefor Display", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      font-size: clamp(2.5rem, 14cqi, 4.5rem);
+      font-weight: 600;
+      line-height: 1.16;
+      letter-spacing: -.025em;
+    }
+    #hero-head .hero-audience {
+      display: block;
+      margin-bottom: .16em;
+      font-size: .8em;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+    .hero .hero-keywords {
+      max-width: none;
+      font-size: clamp(.875rem, 3.6cqi, 1.125rem);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .nav__end .nav__login { display: inline-flex; }
+    .hero__text .btn--ghost { color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
+    #trial-entry-status:not([hidden]) {
+      position: fixed;
+      inset: auto 1rem 2rem;
+      z-index: 30;
+      width: fit-content;
+      margin-inline: auto;
+      padding: .65rem 1.25rem;
+      border-radius: 2rem;
+      color: #fff;
+      background: #252934;
+    }
+  </style>
+</head>
+<body>
+<div id="public-site">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="nav" data-nav>
+    <div class="container nav__in">
+      <a class="wordmark" href="#top" aria-label="信肤首页"><img src="/xinfu-mark.svg" width="28" height="28" alt="">信肤</a>
+      <nav class="nav__links" aria-label="产品导航">
+        <a href="#visit">就诊流程</a><a href="#evidence">产品架构</a><a href="#workflow">插件流程</a>
+      </nav>
+      <div class="nav__end"><a class="nav__login" href="#login">登录</a><a class="btn btn--sm" href="?trial=1#workbench">立即体验</a></div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-head">
+      <div class="hero__ground" aria-hidden="true">
+        <img class="photo hero__photo" src="/dusk/photos/fog.jpg" width="1920" height="1254" alt="" fetchpriority="high">
+        <div class="hero__scrim"></div>
+      </div>
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1 id="hero-head"><span class="hero-audience">面向基层皮肤科的</span>可信智能体</h1>
+          <p class="lead hero-keywords">——&ensp;大语言模型&nbsp;·&nbsp;多模态&nbsp;·&nbsp;知识增强</p>
+          <div class="pane__acts"><a class="btn" href="?trial=1#workbench">立即体验</a><a class="btn btn--ghost" href="#visit">查看就诊流程</a></div>
+        </div>
+        <div class="glass run" data-slot="hero">
+          <div class="run__head">
+            <div><p class="run__title">一次皮肤科就诊</p><p class="run__meta">从接诊到病程归档</p></div>
+            <p class="chip"><span class="chip__dot" aria-hidden="true"></span>医生工作台</p>
+          </div>
+          <ul class="accts" aria-label="就诊环节">
+            <li class="acct" style="--d:0"><span class="acct__mark" aria-hidden="true">诊</span><span class="acct__name">就诊建档<span class="acct__sub">主诉与现病史</span></span><span class="acct__state">记录</span><span class="acct__bal">接诊</span></li>
+            <li class="acct" style="--d:1"><span class="acct__mark" aria-hidden="true">像</span><span class="acct__name">皮损分析<span class="acct__sub">照片与部位</span></span><span class="acct__state">影像</span><span class="acct__bal">生成候选</span></li>
+            <li class="acct is-open" style="--d:2"><span class="acct__mark" aria-hidden="true">问</span><span class="acct__name">表型核对<span class="acct__sub">追问与排序</span></span><span class="acct__state">待核对</span><span class="acct__bal">医生确认</span></li>
+            <li class="acct" style="--d:3"><span class="acct__mark" aria-hidden="true">据</span><span class="acct__name">查阅依据<span class="acct__sub">图谱关系与文献</span></span><span class="acct__state">检索</span><span class="acct__bal">回查原文</span></li>
+            <li class="acct" style="--d:4"><span class="acct__mark" aria-hidden="true">录</span><span class="acct__name">病程归档<span class="acct__sub">病例与报告</span></span><span class="acct__state">归档</span><span class="acct__bal">留存记录</span></li>
+          </ul>
+          <a class="run__flag" href="#evidence"><span class="run__flag-dot" aria-hidden="true"></span><span>这些环节如何连接？</span><span class="run__flag-go">产品架构</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec tour" id="visit" aria-labelledby="tour-head">
+      <div class="container tour__grid">
+        <div class="tour__text">
+          <h2 id="tour-head">就诊流程</h2>
+          <div class="tabs" role="tablist" aria-label="就诊步骤" data-tabs>
+            <button class="tab" role="tab" type="button" id="t-image" aria-selected="true" aria-controls="p-image"><span class="tab__name">照片与病史</span><span class="tab__line"><span>为每处皮损关联部位、照片和病史。</span></span></button>
+            <button class="tab" role="tab" type="button" id="t-ask" aria-selected="false" aria-controls="p-ask" tabindex="-1"><span class="tab__name">追问与核对</span><span class="tab__line"><span>医生确认一项表型，查看候选排名的变化。</span></span></button>
+            <button class="tab" role="tab" type="button" id="t-source" aria-selected="false" aria-controls="p-source" tabindex="-1"><span class="tab__name">线索与依据</span><span class="tab__line"><span>沿疾病和表型之间的关系回到文献原文。</span></span></button>
+            <button class="tab" role="tab" type="button" id="t-record" aria-selected="false" aria-controls="p-record" tabindex="-1"><span class="tab__name">病程与报告</span><span class="tab__line"><span>把已核对的事实写入本次就诊。</span></span></button>
+          </div>
+        </div>
+        <div class="tour__stage">
+          <div class="glass pane" role="tabpanel" id="p-image" aria-labelledby="t-image" tabindex="0">
+            <div class="pane__head"><p class="pane__title">本次就诊的材料</p></div>
+            <table class="pairs">
+              <thead><tr><th scope="col">材料</th><th scope="col">记录内容</th><th scope="col">进入</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">皮损照片</th><td>部位与外观</td><td>视觉分析</td></tr>
+                <tr><th scope="row">病史</th><td>起病与变化</td><td>病例摘要</td></tr>
+                <tr><th scope="row">既往资料</th><td>扫描件与原页</td><td>病史核对</td></tr>
+                <tr class="is-open"><th scope="row">图像候选</th><td>待核对的线索</td><td>表型追问</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="glass pane" role="tabpanel" id="p-ask" aria-labelledby="t-ask" tabindex="0" hidden>
+            <div class="pane__head"><p class="pane__title">表型核对与重排</p></div>
+            <div class="sides"><div class="side"><p class="side__label">确认前</p><p class="side__name">下一步追问</p><p class="side__meta">优先核对最能区分当前候选疾病的表型。</p></div><div class="side"><p class="side__label">确认后</p><p class="side__name">两次排序对照</p><p class="side__meta">查看哪些候选上升、下降，以及对应的病历版本。</p></div></div>
+            <div class="pane__acts"><a class="btn btn--sm" href="#workflow">查看计算流程</a></div>
+          </div>
+          <div class="glass pane" role="tabpanel" id="p-source" aria-labelledby="t-source" tabindex="0" hidden>
+            <div class="pane__head"><p class="pane__title">沿关系找到原文</p></div>
+            <ul class="rules"><li>疾病或已确认的表型</li><li>与线索相关的医学关系</li><li>支持该关系的文献片段与出处</li></ul>
+            <div class="pane__acts"><a class="btn btn--sm" href="#workflow">查看证据检索流程</a></div>
+          </div>
+          <div class="glass pane" role="tabpanel" id="p-record" aria-labelledby="t-record" tabindex="0" hidden>
+            <div class="pane__head"><p class="pane__title">本次就诊的记录</p></div>
+            <ul class="rules"><li>病程时间线</li><li>医生核对的表型与病史</li><li>带原文引用的可编辑报告</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec mornings" id="evidence" aria-labelledby="architecture-head">
+      <div class="container">
+        <div class="sec__head"><h2 id="architecture-head">产品架构</h2><p class="lead">DeepSeek Harness 在同一次会话中调度病例、视觉、证据和表型四个插件。</p></div>
+        <figure class="well"><div class="month__stage"><a href="/figures/clinical-orchestration.png" target="_blank" rel="noopener" aria-label="打开插件式系统架构原图"><img src="/figures/clinical-orchestration.png" width="3840" height="2160" loading="lazy" alt="临床工作台将就诊上下文交给 DeepSeek Harness，临床技能调用四个插件，执行结果流式返回。"></a></div><figcaption><a href="/figures/clinical-orchestration.png" target="_blank" rel="noopener">打开架构原图</a></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec month" id="workflow" aria-labelledby="workflow-head">
+      <div class="container">
+        <div class="sec__head"><h2 id="workflow-head">核心插件的计算流程</h2><p class="lead">图像和病史形成候选，LightRAG 找到原文依据。医生核对表型后，候选疾病重新排序。</p></div>
+        <figure class="well"><div class="month__stage"><a href="/figures/plugin-workflow.png" target="_blank" rel="noopener" aria-label="打开核心插件计算流程原图"><img src="/figures/plugin-workflow.png" width="3840" height="2160" loading="lazy" alt="视觉与文本双编码器产生候选，LightRAG 联合检索子图和文献片段，表型确认后由 LIRICAL 重排。"></a></div><figcaption><a href="/figures/plugin-workflow.png" target="_blank" rel="noopener">打开流程原图</a></figcaption></figure>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <section class="close-band" aria-labelledby="login-head">
+      <img class="photo close-band__photo" src="/dusk/photos/estuary.jpg" width="1920" height="1280" alt="暮色中的康威河口" loading="lazy">
+      <div class="close-band__scrim" aria-hidden="true"></div>
+      <div class="container close-band__in"><div class="glass book"><h2 id="login-head">进入临床工作台</h2><p class="lead">打开就诊记录，继续本次诊疗。</p><div class="pane__acts"><a class="btn" href="#login">登录信肤</a></div></div></div>
+    </section>
+    <div class="container foot__base">
+      <a class="wordmark" href="#top"><img src="/xinfu-mark.svg" alt="" width="24" height="24">信肤</a>
+      <nav class="foot__links" aria-label="页尾导航"><a href="#visit">就诊流程</a><a href="#evidence">产品架构</a><a href="#workflow">插件流程</a><a href="/dusk/credits.html">素材来源</a></nav>
+      <p class="foot__legal">© 信肤</p>
+    </div>
+  </footer>
+</div>
+<div id="root"></div>
+<p id="trial-entry-status" role="status" hidden>正在准备体验工作台…</p>
+<noscript>登录工作台需要启用 JavaScript。</noscript>
+<script type="module" src="/src/portal.js"></script>
+</body>
+</html>

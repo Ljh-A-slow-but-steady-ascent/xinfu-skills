@@ -1,0 +1,25 @@
+{
+  "name": "xinfu-clinician-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node ./node_modules/vite/bin/vite.js",
+    "build": "node ./node_modules/vite/bin/vite.js build",
+    "preview": "node ./node_modules/vite/bin/vite.js preview"
+  },
+  "dependencies": {
+    "@mantine/core": "9.8.2",
+    "@mantine/hooks": "9.8.2",
+    "@vitejs/plugin-react": "6.1.2",
+    "d3-force": "^3.0.0",
+    "lucide-react": "1.59.0",
+    "pixi.js": "8.23.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
+    "use-stick-to-bottom": "1.1.6",
+    "vite": "8.3.4"
+  }
+}

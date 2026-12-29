@@ -1,0 +1,269 @@
+{
+  "发布索引": "c4fa823ff780bd2e0f2d9385",
+  "医生入口": {
+    "run_id": "DSH_a78b073fb5d146f595ffb6d8caabbc16",
+    "entry": "查看依据",
+    "same_tab_public_readback": true,
+    "report_same_tab_readback": true
+  },
+  "公开疾病": {
+    "输入": {
+      "entity_ids": [
+        "ORPHA:910"
+      ],
+      "query": ""
+    },
+    "执行": "DSH → xinfu_evidence → LightRAG mix · IlhaEmbed",
+    "原文引用": {
+      "id": "EPMC:PMC13347383@be8a8d69e3e1515b#68b02521a544d3a1fdb9",
+      "document_id": "EPMC:PMC13347383",
+      "title": "The Role of RCM and LC-OCT in Genodermatoses Associated with Skin Cancer: A Narrative Review.",
+      "locator": "Xeroderma pigmentosum (XP)",
+      "page": "片段 9",
+      "version": "be8a8d69e3e1515b",
+      "index_version": "c4fa823ff780bd2e0f2d9385",
+      "workbench_url": "/#knowledge?chunk=EPMC%3APMC13347383%40be8a8d69e3e1515b%2368b02521a544d3a1fdb9&index=c4fa823ff780bd2e0f2d9385",
+      "excerpt_chars": 655,
+      "excerpt_sha256": "1e04ed0b5da02ba7f6eb812858728e603cbd1beedbc93c3f008b65c1ed5bece5",
+      "source": "https://europepmc.org/articles/PMC13347383",
+      "read_api": "/v1/knowledge/chunks/EPMC%3APMC13347383%40be8a8d69e3e1515b%2368b02521a544d3a1fdb9?index_version=c4fa823ff780bd2e0f2d9385"
+    },
+    "旧入口前六条": [
+      {
+        "document_id": "KG:XP:risk",
+        "kind": "source_summary",
+        "section": "Abstract · Clinical characteristics"
+      },
+      {
+        "document_id": "KG:DX:bcc",
+        "kind": "source_summary",
+        "section": "Clinical features / Differential diagnosis"
+      },
+      {
+        "document_id": "KG:DX:bcc-differential",
+        "kind": "source_summary",
+        "section": "What is the differential diagnosis of basal cell carcinoma?"
+      },
+      {
+        "document_id": "EPMC:PMC13347383",
+        "kind": "literature_full_text",
+        "section": "正文"
+      },
+      {
+        "document_id": "PUB:e946b6782f86b5a0eafb35d6c61a6156aaa6339259b82dbb21af94dc3061a417",
+        "kind": "public_document",
+        "section": "第 6 页"
+      },
+      {
+        "document_id": "KG:DX:melanoma",
+        "kind": "source_summary",
+        "section": "Clinical features / Differential diagnosis"
+      }
+    ]
+  },
+  "病例确认线索": {
+    "案例性质": "隔离验收库中的合成病例",
+    "工具顺序": [
+      "xinfu_case",
+      "xinfu_evidence"
+    ],
+    "确认线索": [
+      {
+        "hpo_id": "HP:0000992",
+        "label": "皮肤光敏",
+        "status": "present"
+      }
+    ],
+    "检索执行": "DSH_bf49c70f7a1f446188b00f0e3f2a6373",
+    "旧入口前六条": [
+      {
+        "document_id": "KG:XP:clinical",
+        "kind": "source_summary",
+        "section": "Abstract · Clinical characteristics"
+      },
+      {
+        "document_id": "PUB:e946b6782f86b5a0eafb35d6c61a6156aaa6339259b82dbb21af94dc3061a417",
+        "kind": "public_document",
+        "section": "第 7 页"
+      },
+      {
+        "document_id": "KG:DX:ak",
+        "kind": "source_summary",
+        "section": "Clinical features / Differential diagnosis"
+      },
+      {
+        "document_id": "KG:DX:bcc-differential",
+        "kind": "source_summary",
+        "section": "What is the differential diagnosis of basal cell carcinoma?"
+      },
+      {
+        "document_id": "EPMC:PMC13347383",
+        "kind": "literature_full_text",
+        "section": "Ichthyosis with confetti (IWC)"
+      },
+      {
+        "document_id": "PUB:e946b6782f86b5a0eafb35d6c61a6156aaa6339259b82dbb21af94dc3061a417",
+        "kind": "public_document",
+        "section": "第 7 页"
+      }
+    ],
+    "草稿ID": "RPT_7c9bd8bc62ed",
+    "草稿编排": "DSH_749fc44eb2244dc1acb1375bd31821a3",
+    "关系与对应引用": [
+      {
+        "subject": "色素性干皮病",
+        "subject_id": "ORPHA:910",
+        "relation": "发生风险升高",
+        "object": "基底细胞癌",
+        "object_id": "DX:bcc",
+        "evidence_id": "GR1:xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12:fcd489dcf7d410aed906251e79f6d8",
+        "origin": "文献整理关系",
+        "claim_supported": true
+      },
+      {
+        "subject": "色素性干皮病",
+        "subject_id": "ORPHA:910",
+        "relation": "发生风险升高",
+        "object": "黑色素瘤",
+        "object_id": "DX:melanoma",
+        "evidence_id": "GR1:xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12:d2c0a1a036506787751eac5f998b56",
+        "origin": "文献整理关系",
+        "claim_supported": true
+      }
+    ],
+    "引用": [
+      {
+        "id": "EPMC:PMC13347383@be8a8d69e3e1515b#68b02521a544d3a1fdb9",
+        "document_id": "EPMC:PMC13347383",
+        "title": "The Role of RCM and LC-OCT in Genodermatoses Associated with Skin Cancer: A Narrative Review.",
+        "locator": "Xeroderma pigmentosum (XP)",
+        "page": "片段 9",
+        "version": "be8a8d69e3e1515b",
+        "index_version": "c4fa823ff780bd2e0f2d9385",
+        "origin": "公开文献原文",
+        "workbench_url": "/#knowledge?chunk=EPMC%3APMC13347383%40be8a8d69e3e1515b%2368b02521a544d3a1fdb9&index=c4fa823ff780bd2e0f2d9385",
+        "excerpt_chars": 655,
+        "excerpt_sha256": "1e04ed0b5da02ba7f6eb812858728e603cbd1beedbc93c3f008b65c1ed5bece5",
+        "source": "https://europepmc.org/articles/PMC13347383",
+        "read_api": "/v1/knowledge/chunks/EPMC%3APMC13347383%40be8a8d69e3e1515b%2368b02521a544d3a1fdb9?index_version=c4fa823ff780bd2e0f2d9385"
+      },
+      {
+        "id": "GR1:xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12:c5c157794a470f501d134845ac89f8",
+        "document_id": "https://pubmed.ncbi.nlm.nih.gov/20301571",
+        "title": "GeneReviews · Xeroderma Pigmentosum",
+        "locator": "Abstract · Clinical characteristics",
+        "page": "Abstract · Clinical characteristics",
+        "version": "2022-03-24",
+        "graph_version": "xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12",
+        "origin": "文献整理关系",
+        "workbench_url": "/#knowledge?evidence=XP%3Aclinical&version=xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12",
+        "excerpt_chars": 0,
+        "excerpt_sha256": null,
+        "source": "https://pubmed.ncbi.nlm.nih.gov/20301571/#abstract"
+      },
+      {
+        "id": "GR1:xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12:fcd489dcf7d410aed906251e79f6d8",
+        "document_id": "https://pubmed.ncbi.nlm.nih.gov/20301571",
+        "title": "GeneReviews · Xeroderma Pigmentosum",
+        "locator": "Abstract · Clinical characteristics",
+        "page": "Abstract · Clinical characteristics",
+        "version": "2022-03-24",
+        "graph_version": "xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12",
+        "origin": "文献整理关系",
+        "workbench_url": "/#knowledge?evidence=XP%3Arisk&version=xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12",
+        "excerpt_chars": 120,
+        "excerpt_sha256": "f8a30c912aee3285393e79678b856b9132e433890fa127b029e13375a7b64d44",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/20301571/#abstract"
+      },
+      {
+        "id": "GR1:xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12:d2c0a1a036506787751eac5f998b56",
+        "document_id": "https://pubmed.ncbi.nlm.nih.gov/20301571",
+        "title": "GeneReviews · Xeroderma Pigmentosum",
+        "locator": "Abstract · Clinical characteristics",
+        "page": "Abstract · Clinical characteristics",
+        "version": "2022-03-24",
+        "graph_version": "xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12",
+        "origin": "文献整理关系",
+        "workbench_url": "/#knowledge?evidence=XP%3Arisk&version=xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12",
+        "excerpt_chars": 120,
+        "excerpt_sha256": "f8a30c912aee3285393e79678b856b9132e433890fa127b029e13375a7b64d44",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/20301571/#abstract"
+      },
+      {
+        "id": "GR1:xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12:6b933615d20ca736c25754d71de93a",
+        "document_id": "https://pubmed.ncbi.nlm.nih.gov/20301571",
+        "title": "GeneReviews · Xeroderma Pigmentosum",
+        "locator": "Abstract · Clinical characteristics",
+        "page": "Abstract · Clinical characteristics",
+        "version": "2022-03-24",
+        "graph_version": "xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12",
+        "origin": "文献整理关系",
+        "workbench_url": "/#knowledge?evidence=XP%3Arisk&version=xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12",
+        "excerpt_chars": 0,
+        "excerpt_sha256": null,
+        "source": "https://pubmed.ncbi.nlm.nih.gov/20301571/#abstract"
+      },
+      {
+        "id": "GR1:xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12:cd064625b4399d5ffa3f4ef08f19db",
+        "document_id": "https://pubmed.ncbi.nlm.nih.gov/20301571",
+        "title": "GeneReviews · Xeroderma Pigmentosum",
+        "locator": "Abstract · Clinical characteristics",
+        "page": "Abstract · Clinical characteristics",
+        "version": "2022-03-24",
+        "graph_version": "xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12",
+        "origin": "文献整理关系",
+        "workbench_url": "/#knowledge?evidence=XP%3Aclinical&version=xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12",
+        "excerpt_chars": 0,
+        "excerpt_sha256": null,
+        "source": "https://pubmed.ncbi.nlm.nih.gov/20301571/#abstract"
+      },
+      {
+        "id": "GR1:xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12:b99a6f9d9f322cc5df38286e03fc41",
+        "document_id": "https://pubmed.ncbi.nlm.nih.gov/20301571",
+        "title": "GeneReviews · Xeroderma Pigmentosum",
+        "locator": "Abstract · Clinical characteristics",
+        "page": "Abstract · Clinical characteristics",
+        "version": "2022-03-24",
+        "graph_version": "xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12",
+        "origin": "文献整理关系",
+        "workbench_url": "/#knowledge?evidence=XP%3Aclinical&version=xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12",
+        "excerpt_chars": 0,
+        "excerpt_sha256": null,
+        "source": "https://pubmed.ncbi.nlm.nih.gov/20301571/#abstract"
+      }
+    ]
+  },
+  "版本回查": {
+    "exact_excerpt": true,
+    "missing_version": 404,
+    "simulated_new_active_index": "26a2cf368c8f0b2dfe71e37d",
+    "retained_index": "c4fa823ff780bd2e0f2d9385",
+    "retained_document_version": "be8a8d69e3e1515b",
+    "exact_excerpt_sha256": "1e04ed0b5da02ba7f6eb812858728e603cbd1beedbc93c3f008b65c1ed5bece5",
+    "活动版本测试": "在独立校验进程模拟切换到另一已留存版本",
+    "stale_case_source": "FAILED",
+    "historical_report_excerpt_http": 200
+  },
+  "就诊隔离HTTP结果": {
+    "no_encounter_permission": 403,
+    "other_case_proof": 404,
+    "different_clinician_case": 404,
+    "different_clinician_run": 403,
+    "different_clinician_report": 404
+  },
+  "权威来源实查": {
+    "Orphanet 权威记录": {
+      "id": "ORDO:ORPHA:178551",
+      "release": "xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12"
+    },
+    "HPO 权威注释": {
+      "id": "HPOA:2025-11-24:215833",
+      "release": "xinfu-2026.11.1-hpo-2025-11-24-ordo-4.8-orpha-2025-12"
+    }
+  },
+  "原文核对": [
+    "PMC13347383 的 Xeroderma pigmentosum (XP) 章节直接描述紫外线敏感",
+    "GeneReviews 的 Clinical characteristics 把基底细胞癌列入风险升高的肿瘤",
+    "同条图谱记录里只提及雀斑的摘录不进入其他表型关系的草稿证据"
+  ]
+}

@@ -1,0 +1,58 @@
+/* The Mantine portal sits over Dusk's dark page and has its own light surface. */
+.public-signin {
+  color-scheme: light;
+  color: var(--color-day-ink);
+  background: var(--color-card);
+  --mantine-color-text: var(--color-day-ink);
+  --mantine-color-placeholder: var(--color-well-muted);
+  --mantine-color-dimmed: var(--color-well-muted);
+}
+
+.public-signin .mantine-Modal-header {
+  color: inherit;
+  background: var(--color-card);
+}
+
+.public-signin .mantine-Modal-title {
+  color: inherit;
+  font: 600 1.375rem/1.35 var(--font-display);
+  letter-spacing: 0;
+}
+
+.public-signin .mantine-InputWrapper-label {
+  margin-bottom: .375rem;
+  color: var(--color-day-ink);
+  font-size: .9375rem;
+  font-weight: 600;
+}
+
+.public-signin .mantine-Input-input,
+.public-signin .mantine-PasswordInput-innerInput {
+  color: var(--color-day-ink);
+}
+
+.public-signin input::placeholder {
+  color: var(--color-well-muted);
+  opacity: 1;
+}
+
+.public-signin .mantine-Input-section,
+.public-signin .mantine-PasswordInput-visibilityToggle,
+.public-signin .mantine-Modal-close {
+  color: var(--color-day-muted);
+}
+
+.public-signin .mantine-PasswordInput-section[data-position="right"] {
+  left: auto;
+  right: 1px;
+}
+
+.public-signin :is(.mantine-Input-input:focus, .mantine-PasswordInput-input:focus-within) {
+  outline: 2px solid var(--color-accent-deep);
+  outline-offset: 1px;
+}
+
+.public-signin .mantine-Button-root:disabled {
+  background: var(--color-well-2);
+  color: var(--color-day-muted);
+}

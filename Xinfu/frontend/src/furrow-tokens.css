@@ -1,0 +1,47 @@
+/* Hallmark Furrow, MIT. tokens.css is the upstream theme, unchanged. */
+@import url("./furrow/tokens.css");
+@import url("/furrow/fonts.css");
+
+:root {
+  --color-grid: oklch(90% 0.014 85);
+  --color-grid-strong: oklch(85% 0.018 85);
+  --color-white: oklch(100% 0 0);
+  --color-sheet: oklch(99.3% 0.004 85);
+  --color-on-ink-muted: oklch(82% 0.01 85);
+  --shadow-lift: 0 1px 1px oklch(18% 0.006 60 / 0.10), 0 2px 4px -1px oklch(18% 0.006 60 / 0.10), 0 24px 44px -20px oklch(18% 0.006 60 / 0.42);
+  --button-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-white) 70%, transparent), 0 1px 1px color-mix(in oklab, var(--color-ink) 6%, transparent);
+  --button-shadow-primary: inset 0 1px 0 color-mix(in oklab, var(--color-white) 32%, transparent), inset 0 -1px 0 color-mix(in oklab, var(--color-ink) 10%, transparent), 0 1px 2px color-mix(in oklab, var(--color-ink) 14%, transparent);
+  --button-primary-hover: color-mix(in oklab, var(--color-accent) 92%, var(--color-ink));
+  --notebook: linear-gradient(var(--color-grid) 1px, transparent 1px) 0 0 / 8px 8px, linear-gradient(90deg, var(--color-grid) 1px, transparent 1px) 0 0 / 8px 8px;
+
+  --ink: var(--color-ink);
+  --muted: var(--color-muted);
+  --line: var(--color-rule);
+  --panel: var(--color-paper-2);
+  --soft: var(--color-paper-3);
+  --surface: var(--color-paper);
+  --rail: var(--color-paper-3);
+  --accent: var(--color-accent);
+  --accent-dark: color-mix(in oklab, var(--color-accent) 47%, var(--color-ink));
+  --accent-soft: var(--color-accent-soft);
+  --focus: var(--color-focus);
+  --danger: var(--color-error);
+  --color-danger: var(--color-error);
+  --color-danger-wash: color-mix(in oklab, var(--color-error) 9%, var(--color-paper-2));
+  --color-success-wash: var(--color-green-soft);
+  --color-book: var(--accent-dark);
+  --color-book-wash: var(--color-accent-soft);
+  --color-dna: var(--color-green);
+  --color-dna-wash: var(--color-green-soft);
+  --color-rule-2: color-mix(in oklab, var(--color-rule) 76%, var(--color-ink));
+  --overlay-scrim: oklch(18% 0.006 60 / .50);
+  --shadow-raised: var(--shadow-lift);
+  --font-mono: var(--font-outlier);
+  --radius: var(--radius-card);
+  --control-radius: var(--radius-pill);
+  --content-max: var(--container);
+  --ease: var(--ease-out);
+}
+
+@media (max-width: 60rem) { :root { --gutter: 24px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; } }

@@ -1,0 +1,20 @@
+services:
+  knowledge:
+    image: pgvector/pgvector:0.8.1-pg18
+    environment:
+      POSTGRES_USER: xinfu
+      POSTGRES_DB: xinfu_knowledge
+      POSTGRES_PASSWORD: ${XINFU_POSTGRES_PASSWORD:?Set XINFU_POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:55438:5432"
+    volumes:
+      - knowledge_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U xinfu -d xinfu_knowledge"]
+      interval: 3s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+volumes:
+  knowledge_data:

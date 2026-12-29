@@ -1,0 +1,16 @@
+[Unit]
+Description=Xinfu local BGE-M3 dense embedding
+
+[Service]
+Type=simple
+WorkingDirectory=@PROJECT_ROOT@
+ExecStart="@MODEL_PYTHON@" -B -m scripts.serve_embeddings "@MODEL_DIR@" --port 8101
+Environment=HF_HUB_OFFLINE=1
+Environment=TRANSFORMERS_OFFLINE=1
+NoNewPrivileges=yes
+UMask=0077
+Restart=on-failure
+RestartSec=4
+
+[Install]
+WantedBy=default.target

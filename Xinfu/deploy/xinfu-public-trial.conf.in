@@ -1,0 +1,6 @@
+[Unit]
+Wants=xinfu-trial-db.service
+After=xinfu-trial-db.service
+[Service]
+Environment=XINFU_TRIAL_ENABLED=1
+Environment="XINFU_TRIAL_PROJECT=@PROJECT@"

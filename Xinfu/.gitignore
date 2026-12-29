@@ -1,0 +1,73 @@
+.cache/
+.local/
+.run/
+logs/
+*.log
+*.pid
+*.tmp
+*.cache
+.conda/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+*.db
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.aws/
+.codex/
+.agents/
+.vscode/
+frontend/node_modules/
+frontend/dist/
+
+# Generated UI captures and retrieval diagnostics.
+artifacts/ui/
+artifacts/rag/
+
+# Review credentials and presentation authoring outputs are delivered separately.
+artifacts/review/
+artifacts/presentation/
+artifacts/presentation_redesign/
+artifacts/presentation-evidence/
+artifacts/presentations/
+artifacts/xinfu-skills/
+artifacts/小红书/
+artifacts/*.webm
+artifacts/graph-review/*.webm
+# Machine-local checkpoint and image paths. Replay files use portable image IDs.
+artifacts/training/pad_replay/*/config.json
+artifacts/training/pad_replay/*/predictions.csv
+artifacts/case_studies/
+
+# Runtime databases, uploaded cases, and local datasets.
+data/
+
+# Model parameters are versioned on Hugging Face, separately from source code.
+checkpoints/
+weights/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+
+# Local datasets, upstream archives, and generated feature caches.
+third_party/DermFM-Zero/data/
+third_party/DermFM-Zero/linear_probe.zip
+third_party/_archives/
+artifacts/case_study/
+artifacts/.fuse_hidden*
+artifacts/installers/
+
+# Generated archives and operating-system debris.
+*.zip
+!frontend/public/review/xinfu-review-cases.zip
+*.tar
+*.tar.gz
+*.7z
+.DS_Store
+Thumbs.db
